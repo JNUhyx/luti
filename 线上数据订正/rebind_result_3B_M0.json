@@ -1,0 +1,2804 @@
+{
+  "filter": "M0",
+  "filter_type": "module_index",
+  "module": "巩固强化工作纸",
+  "run_tag": "20261227_174802",
+  "counter": {
+    "done": 279,
+    "ok": 279,
+    "skip": 0,
+    "fail": 0
+  },
+  "results": [
+    {
+      "id": 163975,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21019,
+      "new_leaf": 41995,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.1A 角錐的體積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 163973,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21019,
+      "new_leaf": 41995,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.1A 角錐的體積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 163978,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21019,
+      "new_leaf": 41995,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.1A 角錐的體積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 163982,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21019,
+      "new_leaf": 41995,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.1A 角錐的體積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 163980,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21019,
+      "new_leaf": 41995,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.1A 角錐的體積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 163981,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21019,
+      "new_leaf": 41995,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.1A 角錐的體積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 163971,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21019,
+      "new_leaf": 41995,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.1A 角錐的體積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 163983,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21020,
+      "new_leaf": 41996,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.1B 角錐的總表面面積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 163984,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21020,
+      "new_leaf": 41996,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.1B 角錐的總表面面積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 163985,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21020,
+      "new_leaf": 41996,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.1B 角錐的總表面面積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 163986,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21020,
+      "new_leaf": 41996,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.1B 角錐的總表面面積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 163987,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21020,
+      "new_leaf": 41996,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.1B 角錐的總表面面積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 163989,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21021,
+      "new_leaf": 41997,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.2A 直立圓錐的體積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 163988,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21020,
+      "new_leaf": 41996,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.1B 角錐的總表面面積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 163990,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21021,
+      "new_leaf": 41997,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.2A 直立圓錐的體積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 163991,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21021,
+      "new_leaf": 41997,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.2A 直立圓錐的體積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 163993,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21021,
+      "new_leaf": 41997,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.2A 直立圓錐的體積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 163992,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21021,
+      "new_leaf": 41997,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.2A 直立圓錐的體積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 163994,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21021,
+      "new_leaf": 41997,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.2A 直立圓錐的體積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 163995,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21021,
+      "new_leaf": 41997,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.2A 直立圓錐的體積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 163997,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21022,
+      "new_leaf": 41998,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.2B 直立圓錐的總表面面積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 163996,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21021,
+      "new_leaf": 41997,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.2A 直立圓錐的體積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 163998,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21022,
+      "new_leaf": 41998,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.2B 直立圓錐的總表面面積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 163999,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21022,
+      "new_leaf": 41998,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.2B 直立圓錐的總表面面積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164000,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21022,
+      "new_leaf": 41998,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.2B 直立圓錐的總表面面積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164001,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21022,
+      "new_leaf": 41998,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.2B 直立圓錐的總表面面積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164002,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21022,
+      "new_leaf": 41998,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.2B 直立圓錐的總表面面積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164003,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21022,
+      "new_leaf": 41998,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.2B 直立圓錐的總表面面積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164004,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21022,
+      "new_leaf": 41998,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.2B 直立圓錐的總表面面積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164005,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21023,
+      "new_leaf": 41999,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.3 平截頭體",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164006,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21023,
+      "new_leaf": 41999,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.3 平截頭體",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164007,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21023,
+      "new_leaf": 41999,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.3 平截頭體",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164009,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21023,
+      "new_leaf": 41999,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.3 平截頭體",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164008,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21023,
+      "new_leaf": 41999,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.3 平截頭體",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164010,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21023,
+      "new_leaf": 41999,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.3 平截頭體",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164011,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21023,
+      "new_leaf": 41999,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.3 平截頭體",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164012,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21024,
+      "new_leaf": 42000,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.4A 球體的體積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164013,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21024,
+      "new_leaf": 42000,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.4A 球體的體積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164014,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21024,
+      "new_leaf": 42000,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.4A 球體的體積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164015,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21024,
+      "new_leaf": 42000,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.4A 球體的體積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164016,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21024,
+      "new_leaf": 42000,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.4A 球體的體積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164018,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21024,
+      "new_leaf": 42000,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.4A 球體的體積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164017,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21024,
+      "new_leaf": 42000,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.4A 球體的體積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164019,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21025,
+      "new_leaf": 42001,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.4B 球體的表面面積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164020,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21025,
+      "new_leaf": 42001,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.4B 球體的表面面積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164022,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21025,
+      "new_leaf": 42001,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.4B 球體的表面面積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164023,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21025,
+      "new_leaf": 42001,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.4B 球體的表面面積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164025,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21025,
+      "new_leaf": 42001,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.4B 球體的表面面積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164027,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21025,
+      "new_leaf": 42001,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.4B 球體的表面面積",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164031,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21026,
+      "new_leaf": 42002,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.5A 相似平面圖形",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164029,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21026,
+      "new_leaf": 42002,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.5A 相似平面圖形",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164033,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21026,
+      "new_leaf": 42002,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.5A 相似平面圖形",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164034,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21026,
+      "new_leaf": 42002,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.5A 相似平面圖形",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164036,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21026,
+      "new_leaf": 42002,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.5A 相似平面圖形",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164039,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21026,
+      "new_leaf": 42002,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.5A 相似平面圖形",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164041,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21026,
+      "new_leaf": 42002,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.5A 相似平面圖形",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164043,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21026,
+      "new_leaf": 42002,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.5A 相似平面圖形",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164045,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21027,
+      "new_leaf": 42003,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.5B 相似立體圖形",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164047,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21027,
+      "new_leaf": 42003,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.5B 相似立體圖形",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164049,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21027,
+      "new_leaf": 42003,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.5B 相似立體圖形",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164051,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21027,
+      "new_leaf": 42003,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.5B 相似立體圖形",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164053,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21027,
+      "new_leaf": 42003,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.5B 相似立體圖形",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164055,
+      "pdf": "EnhancedWS_3B07_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21027,
+      "new_leaf": 42003,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B07_Q_merged>巩固强化工作纸 7.5B 相似立體圖形",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164057,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21029,
+      "new_leaf": 42006,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.1 平面上任意兩點之間的距離",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164059,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21029,
+      "new_leaf": 42006,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.1 平面上任意兩點之間的距離",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164060,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21029,
+      "new_leaf": 42006,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.1 平面上任意兩點之間的距離",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164062,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21029,
+      "new_leaf": 42006,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.1 平面上任意兩點之間的距離",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164064,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21029,
+      "new_leaf": 42006,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.1 平面上任意兩點之間的距離",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164066,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21029,
+      "new_leaf": 42006,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.1 平面上任意兩點之間的距離",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164068,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21029,
+      "new_leaf": 42006,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.1 平面上任意兩點之間的距離",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164070,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21029,
+      "new_leaf": 42006,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.1 平面上任意兩點之間的距離",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164071,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21029,
+      "new_leaf": 42006,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.1 平面上任意兩點之間的距離",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164073,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21029,
+      "new_leaf": 42006,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.1 平面上任意兩點之間的距離",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164075,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21030,
+      "new_leaf": 42007,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.2 直線的斜率",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164078,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21030,
+      "new_leaf": 42007,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.2 直線的斜率",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164079,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21030,
+      "new_leaf": 42007,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.2 直線的斜率",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164081,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21030,
+      "new_leaf": 42007,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.2 直線的斜率",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164083,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21030,
+      "new_leaf": 42007,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.2 直線的斜率",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164085,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21030,
+      "new_leaf": 42007,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.2 直線的斜率",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164086,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21030,
+      "new_leaf": 42007,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.2 直線的斜率",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164087,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21030,
+      "new_leaf": 42007,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.2 直線的斜率",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164088,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21030,
+      "new_leaf": 42007,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.2 直線的斜率",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164089,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21030,
+      "new_leaf": 42007,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.2 直線的斜率",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164090,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21031,
+      "new_leaf": 42008,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.3A 平行線",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164091,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21031,
+      "new_leaf": 42008,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.3A 平行線",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164093,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21031,
+      "new_leaf": 42008,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.3A 平行線",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164092,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21031,
+      "new_leaf": 42008,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.3A 平行線",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164094,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21031,
+      "new_leaf": 42008,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.3A 平行線",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164095,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21031,
+      "new_leaf": 42008,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.3A 平行線",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164096,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21031,
+      "new_leaf": 42008,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.3A 平行線",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164097,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21031,
+      "new_leaf": 42008,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.3A 平行線",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164098,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21032,
+      "new_leaf": 42009,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.3B 垂直線",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164099,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21032,
+      "new_leaf": 42009,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.3B 垂直線",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164101,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21032,
+      "new_leaf": 42009,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.3B 垂直線",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164103,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21032,
+      "new_leaf": 42009,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.3B 垂直線",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164104,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21032,
+      "new_leaf": 42009,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.3B 垂直線",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164106,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21032,
+      "new_leaf": 42009,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.3B 垂直線",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164108,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21032,
+      "new_leaf": 42009,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.3B 垂直線",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164110,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21032,
+      "new_leaf": 42009,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.3B 垂直線",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164113,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21033,
+      "new_leaf": 42010,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.4A 中點",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164112,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21032,
+      "new_leaf": 42009,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.3B 垂直線",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164117,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21033,
+      "new_leaf": 42010,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.4A 中點",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164115,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21033,
+      "new_leaf": 42010,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.4A 中點",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164119,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21033,
+      "new_leaf": 42010,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.4A 中點",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164121,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21033,
+      "new_leaf": 42010,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.4A 中點",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164125,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21033,
+      "new_leaf": 42010,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.4A 中點",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164123,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21033,
+      "new_leaf": 42010,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.4A 中點",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164127,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21033,
+      "new_leaf": 42010,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.4A 中點",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164129,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21034,
+      "new_leaf": 42011,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.4B 線段的內分點",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164131,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21034,
+      "new_leaf": 42011,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.4B 線段的內分點",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164133,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21034,
+      "new_leaf": 42011,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.4B 線段的內分點",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164134,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21034,
+      "new_leaf": 42011,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.4B 線段的內分點",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164135,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21034,
+      "new_leaf": 42011,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.4B 線段的內分點",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164136,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21034,
+      "new_leaf": 42011,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.4B 線段的內分點",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164137,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21034,
+      "new_leaf": 42011,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.4B 線段的內分點",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164138,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21035,
+      "new_leaf": 42012,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.5 運用坐標幾何作簡單幾何證明",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164139,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21035,
+      "new_leaf": 42012,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.5 運用坐標幾何作簡單幾何證明",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164140,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21035,
+      "new_leaf": 42012,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.5 運用坐標幾何作簡單幾何證明",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164141,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21035,
+      "new_leaf": 42012,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.5 運用坐標幾何作簡單幾何證明",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164142,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21035,
+      "new_leaf": 42012,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.5 運用坐標幾何作簡單幾何證明",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164143,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21035,
+      "new_leaf": 42012,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.5 運用坐標幾何作簡單幾何證明",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164144,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21035,
+      "new_leaf": 42012,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.5 運用坐標幾何作簡單幾何證明",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164145,
+      "pdf": "EnhancedWS_3B08_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21035,
+      "new_leaf": 42012,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B08_Q_merged>8 直線的坐標幾何>巩固强化工作纸 8.5 運用坐標幾何作簡單幾何證明",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164147,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21037,
+      "new_leaf": 42015,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.1 特殊角的三角比",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164146,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21037,
+      "new_leaf": 42015,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.1 特殊角的三角比",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164148,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21037,
+      "new_leaf": 42015,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.1 特殊角的三角比",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164149,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21037,
+      "new_leaf": 42015,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.1 特殊角的三角比",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164150,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21037,
+      "new_leaf": 42015,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.1 特殊角的三角比",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164151,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21038,
+      "new_leaf": 42016,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.2 通過建立直角三角形來求三角比的值",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164152,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21038,
+      "new_leaf": 42016,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.2 通過建立直角三角形來求三角比的值",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164153,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21038,
+      "new_leaf": 42016,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.2 通過建立直角三角形來求三角比的值",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164154,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21038,
+      "new_leaf": 42016,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.2 通過建立直角三角形來求三角比的值",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164155,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21038,
+      "new_leaf": 42016,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.2 通過建立直角三角形來求三角比的值",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164156,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21038,
+      "new_leaf": 42016,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.2 通過建立直角三角形來求三角比的值",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164157,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21039,
+      "new_leaf": 42017,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.3A 基本的三角恆等式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164159,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21039,
+      "new_leaf": 42017,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.3A 基本的三角恆等式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164158,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21039,
+      "new_leaf": 42017,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.3A 基本的三角恆等式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164160,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21039,
+      "new_leaf": 42017,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.3A 基本的三角恆等式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164161,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21039,
+      "new_leaf": 42017,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.3A 基本的三角恆等式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164163,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21039,
+      "new_leaf": 42017,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.3A 基本的三角恆等式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164162,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21039,
+      "new_leaf": 42017,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.3A 基本的三角恆等式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164164,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21039,
+      "new_leaf": 42017,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.3A 基本的三角恆等式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164165,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21039,
+      "new_leaf": 42017,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.3A 基本的三角恆等式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164166,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21039,
+      "new_leaf": 42017,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.3A 基本的三角恆等式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164167,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21039,
+      "new_leaf": 42017,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.3A 基本的三角恆等式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164168,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21040,
+      "new_leaf": 42018,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.3B 餘角的三角比",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164169,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21040,
+      "new_leaf": 42018,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.3B 餘角的三角比",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164171,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21040,
+      "new_leaf": 42018,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.3B 餘角的三角比",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164173,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21040,
+      "new_leaf": 42018,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.3B 餘角的三角比",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164175,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21040,
+      "new_leaf": 42018,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.3B 餘角的三角比",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164179,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21040,
+      "new_leaf": 42018,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.3B 餘角的三角比",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164180,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21040,
+      "new_leaf": 42018,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.3B 餘角的三角比",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164177,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21040,
+      "new_leaf": 42018,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.3B 餘角的三角比",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164182,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21040,
+      "new_leaf": 42018,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.3B 餘角的三角比",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164184,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21041,
+      "new_leaf": 42019,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.3C 簡單三角恆等式的證明",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164185,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21041,
+      "new_leaf": 42019,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.3C 簡單三角恆等式的證明",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164190,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21041,
+      "new_leaf": 42019,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.3C 簡單三角恆等式的證明",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164187,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21041,
+      "new_leaf": 42019,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.3C 簡單三角恆等式的證明",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164192,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21041,
+      "new_leaf": 42019,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.3C 簡單三角恆等式的證明",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164194,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21041,
+      "new_leaf": 42019,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.3C 簡單三角恆等式的證明",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164196,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21041,
+      "new_leaf": 42019,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.3C 簡單三角恆等式的證明",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164197,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21043,
+      "new_leaf": 42022,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.1 斜率和傾角",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164189,
+      "pdf": "EnhancedWS_3B09_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21041,
+      "new_leaf": 42019,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B09_Q_merged>9 三角比的關係>巩固强化工作纸 9.3C 簡單三角恆等式的證明",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164199,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21043,
+      "new_leaf": 42022,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.1 斜率和傾角",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164201,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21043,
+      "new_leaf": 42022,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.1 斜率和傾角",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164203,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21043,
+      "new_leaf": 42022,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.1 斜率和傾角",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164205,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21043,
+      "new_leaf": 42022,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.1 斜率和傾角",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164207,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21043,
+      "new_leaf": 42022,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.1 斜率和傾角",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164209,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21043,
+      "new_leaf": 42022,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.1 斜率和傾角",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164211,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21043,
+      "new_leaf": 42022,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.1 斜率和傾角",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164215,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21044,
+      "new_leaf": 42023,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.2 仰角和俯角",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164213,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21044,
+      "new_leaf": 42023,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.2 仰角和俯角",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164217,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21044,
+      "new_leaf": 42023,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.2 仰角和俯角",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164219,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21044,
+      "new_leaf": 42023,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.2 仰角和俯角",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164221,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21044,
+      "new_leaf": 42023,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.2 仰角和俯角",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164223,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21044,
+      "new_leaf": 42023,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.2 仰角和俯角",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164225,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21044,
+      "new_leaf": 42023,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.2 仰角和俯角",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164227,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21044,
+      "new_leaf": 42023,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.2 仰角和俯角",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164230,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21045,
+      "new_leaf": 42024,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.3 方位角",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164229,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21045,
+      "new_leaf": 42024,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.3 方位角",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164232,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21045,
+      "new_leaf": 42024,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.3 方位角",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164234,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21045,
+      "new_leaf": 42024,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.3 方位角",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164236,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21045,
+      "new_leaf": 42024,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.3 方位角",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164235,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21045,
+      "new_leaf": 42024,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.3 方位角",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164237,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21045,
+      "new_leaf": 42024,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.3 方位角",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164238,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21045,
+      "new_leaf": 42024,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.3 方位角",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164241,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21046,
+      "new_leaf": 42025,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.4 三角學在直線圖形上的應用",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164239,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21045,
+      "new_leaf": 42024,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.3 方位角",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164240,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21045,
+      "new_leaf": 42024,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.3 方位角",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164242,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21046,
+      "new_leaf": 42025,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.4 三角學在直線圖形上的應用",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164243,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21046,
+      "new_leaf": 42025,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.4 三角學在直線圖形上的應用",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164244,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21046,
+      "new_leaf": 42025,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.4 三角學在直線圖形上的應用",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164245,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21046,
+      "new_leaf": 42025,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.4 三角學在直線圖形上的應用",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164247,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21046,
+      "new_leaf": 42025,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.4 三角學在直線圖形上的應用",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164249,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21046,
+      "new_leaf": 42025,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.4 三角學在直線圖形上的應用",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164252,
+      "pdf": "EnhancedWS_3B10_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21046,
+      "new_leaf": 42025,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B10_Q_merged>10 三角學的應用>巩固强化工作纸 10.4 三角學在直線圖形上的應用",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164254,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21048,
+      "new_leaf": 42028,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.2 平均數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164256,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21048,
+      "new_leaf": 42028,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.2 平均數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164258,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21048,
+      "new_leaf": 42028,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.2 平均數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164260,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21048,
+      "new_leaf": 42028,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.2 平均數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164262,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21048,
+      "new_leaf": 42028,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.2 平均數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164264,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21048,
+      "new_leaf": 42028,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.2 平均數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164268,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21048,
+      "new_leaf": 42028,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.2 平均數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164266,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21048,
+      "new_leaf": 42028,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.2 平均數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164270,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21048,
+      "new_leaf": 42028,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.2 平均數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164272,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21048,
+      "new_leaf": 42028,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.2 平均數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164274,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21048,
+      "new_leaf": 42028,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.2 平均數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164276,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21048,
+      "new_leaf": 42028,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.2 平均數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164278,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21048,
+      "new_leaf": 42028,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.2 平均數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164279,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21048,
+      "new_leaf": 42028,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.2 平均數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164281,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21048,
+      "new_leaf": 42028,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.2 平均數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164283,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21049,
+      "new_leaf": 42029,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.3 中位數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164286,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21049,
+      "new_leaf": 42029,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.3 中位數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164284,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21049,
+      "new_leaf": 42029,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.3 中位數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164287,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21049,
+      "new_leaf": 42029,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.3 中位數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164289,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21049,
+      "new_leaf": 42029,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.3 中位數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164291,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21049,
+      "new_leaf": 42029,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.3 中位數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164293,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21049,
+      "new_leaf": 42029,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.3 中位數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164295,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21049,
+      "new_leaf": 42029,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.3 中位數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164297,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21049,
+      "new_leaf": 42029,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.3 中位數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164299,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21050,
+      "new_leaf": 42030,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.4 眾數和眾數組",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164301,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21050,
+      "new_leaf": 42030,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.4 眾數和眾數組",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164303,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21050,
+      "new_leaf": 42030,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.4 眾數和眾數組",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164304,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21050,
+      "new_leaf": 42030,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.4 眾數和眾數組",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164306,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21050,
+      "new_leaf": 42030,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.4 眾數和眾數組",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164308,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21050,
+      "new_leaf": 42030,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.4 眾數和眾數組",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164310,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21050,
+      "new_leaf": 42030,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.4 眾數和眾數組",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164311,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21050,
+      "new_leaf": 42030,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.4 眾數和眾數組",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164312,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21050,
+      "new_leaf": 42030,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.4 眾數和眾數組",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164313,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21051,
+      "new_leaf": 42031,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.5A 平均值的應用",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164314,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21051,
+      "new_leaf": 42031,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.5A 平均值的應用",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164315,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21051,
+      "new_leaf": 42031,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.5A 平均值的應用",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164316,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21051,
+      "new_leaf": 42031,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.5A 平均值的應用",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164317,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21051,
+      "new_leaf": 42031,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.5A 平均值的應用",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164318,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21052,
+      "new_leaf": 42032,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.5B 平均值的誤用",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164319,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21052,
+      "new_leaf": 42032,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.5B 平均值的誤用",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164320,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21052,
+      "new_leaf": 42032,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.5B 平均值的誤用",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164321,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21052,
+      "new_leaf": 42032,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.5B 平均值的誤用",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164322,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21052,
+      "new_leaf": 42032,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.5B 平均值的誤用",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164323,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21052,
+      "new_leaf": 42032,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.5B 平均值的誤用",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164324,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21052,
+      "new_leaf": 42032,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.5B 平均值的誤用",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164325,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21052,
+      "new_leaf": 42032,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.5B 平均值的誤用",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164326,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21052,
+      "new_leaf": 42032,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.5B 平均值的誤用",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164327,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21053,
+      "new_leaf": 42033,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.6 數據變化對集中趨勢的影響",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164329,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21053,
+      "new_leaf": 42033,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.6 數據變化對集中趨勢的影響",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164328,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21053,
+      "new_leaf": 42033,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.6 數據變化對集中趨勢的影響",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164331,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21053,
+      "new_leaf": 42033,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.6 數據變化對集中趨勢的影響",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164330,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21053,
+      "new_leaf": 42033,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.6 數據變化對集中趨勢的影響",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164333,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21053,
+      "new_leaf": 42033,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.6 數據變化對集中趨勢的影響",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164332,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21053,
+      "new_leaf": 42033,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.6 數據變化對集中趨勢的影響",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164334,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21054,
+      "new_leaf": 42034,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.7 加權平均數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164335,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21054,
+      "new_leaf": 42034,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.7 加權平均數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164336,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21054,
+      "new_leaf": 42034,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.7 加權平均數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164337,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21054,
+      "new_leaf": 42034,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.7 加權平均數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164338,
+      "pdf": "EnhancedWS_3B11_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21054,
+      "new_leaf": 42034,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B11_Q_merged>11 集中趨勢的量度>巩固强化工作纸 11.7 加權平均數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164339,
+      "pdf": "EnhancedWS_3B12_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21056,
+      "new_leaf": 42037,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B12_Q_merged>12 概率簡介>巩固强化工作纸 12.1 概率的基本概念",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164340,
+      "pdf": "EnhancedWS_3B12_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21056,
+      "new_leaf": 42037,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B12_Q_merged>12 概率簡介>巩固强化工作纸 12.1 概率的基本概念",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164341,
+      "pdf": "EnhancedWS_3B12_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21056,
+      "new_leaf": 42037,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B12_Q_merged>12 概率簡介>巩固强化工作纸 12.1 概率的基本概念",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164343,
+      "pdf": "EnhancedWS_3B12_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21056,
+      "new_leaf": 42037,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B12_Q_merged>12 概率簡介>巩固强化工作纸 12.1 概率的基本概念",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164344,
+      "pdf": "EnhancedWS_3B12_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21056,
+      "new_leaf": 42037,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B12_Q_merged>12 概率簡介>巩固强化工作纸 12.1 概率的基本概念",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164345,
+      "pdf": "EnhancedWS_3B12_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21056,
+      "new_leaf": 42037,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B12_Q_merged>12 概率簡介>巩固强化工作纸 12.1 概率的基本概念",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164346,
+      "pdf": "EnhancedWS_3B12_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21056,
+      "new_leaf": 42037,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B12_Q_merged>12 概率簡介>巩固强化工作纸 12.1 概率的基本概念",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164347,
+      "pdf": "EnhancedWS_3B12_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21056,
+      "new_leaf": 42037,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B12_Q_merged>12 概率簡介>巩固强化工作纸 12.1 概率的基本概念",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164342,
+      "pdf": "EnhancedWS_3B12_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21056,
+      "new_leaf": 42037,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B12_Q_merged>12 概率簡介>巩固强化工作纸 12.1 概率的基本概念",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164348,
+      "pdf": "EnhancedWS_3B12_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21056,
+      "new_leaf": 42037,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B12_Q_merged>12 概率簡介>巩固强化工作纸 12.1 概率的基本概念",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164349,
+      "pdf": "EnhancedWS_3B12_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21057,
+      "new_leaf": 42038,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B12_Q_merged>12 概率簡介>巩固强化工作纸 12.2 較複雜的概率問題",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164350,
+      "pdf": "EnhancedWS_3B12_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21057,
+      "new_leaf": 42038,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B12_Q_merged>12 概率簡介>巩固强化工作纸 12.2 較複雜的概率問題",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164351,
+      "pdf": "EnhancedWS_3B12_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21057,
+      "new_leaf": 42038,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B12_Q_merged>12 概率簡介>巩固强化工作纸 12.2 較複雜的概率問題",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164352,
+      "pdf": "EnhancedWS_3B12_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21057,
+      "new_leaf": 42038,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B12_Q_merged>12 概率簡介>巩固强化工作纸 12.2 較複雜的概率問題",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164354,
+      "pdf": "EnhancedWS_3B12_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21057,
+      "new_leaf": 42038,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B12_Q_merged>12 概率簡介>巩固强化工作纸 12.2 較複雜的概率問題",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164355,
+      "pdf": "EnhancedWS_3B12_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21057,
+      "new_leaf": 42038,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B12_Q_merged>12 概率簡介>巩固强化工作纸 12.2 較複雜的概率問題",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164353,
+      "pdf": "EnhancedWS_3B12_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21057,
+      "new_leaf": 42038,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B12_Q_merged>12 概率簡介>巩固强化工作纸 12.2 較複雜的概率問題",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164356,
+      "pdf": "EnhancedWS_3B12_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21058,
+      "new_leaf": 42039,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B12_Q_merged>12 概率簡介>巩固强化工作纸 12.3 期望值",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164357,
+      "pdf": "EnhancedWS_3B12_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21058,
+      "new_leaf": 42039,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B12_Q_merged>12 概率簡介>巩固强化工作纸 12.3 期望值",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164358,
+      "pdf": "EnhancedWS_3B12_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21058,
+      "new_leaf": 42039,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B12_Q_merged>12 概率簡介>巩固强化工作纸 12.3 期望值",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164359,
+      "pdf": "EnhancedWS_3B12_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21058,
+      "new_leaf": 42039,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B12_Q_merged>12 概率簡介>巩固强化工作纸 12.3 期望值",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164360,
+      "pdf": "EnhancedWS_3B12_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21058,
+      "new_leaf": 42039,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B12_Q_merged>12 概率簡介>巩固强化工作纸 12.3 期望值",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164361,
+      "pdf": "EnhancedWS_3B12_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21058,
+      "new_leaf": 42039,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B12_Q_merged>12 概率簡介>巩固强化工作纸 12.3 期望值",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 164362,
+      "pdf": "EnhancedWS_3B12_Q_merged",
+      "module": "巩固强化工作纸",
+      "old_leaf": 21058,
+      "new_leaf": 42039,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3B（新版）>巩固强化工作纸>EnhancedWS_3B12_Q_merged>12 概率簡介>巩固强化工作纸 12.3 期望值",
+      "type": "short_answer",
+      "status": "updated"
+    }
+  ]
+}

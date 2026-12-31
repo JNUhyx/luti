@@ -1,0 +1,2263 @@
+{
+  "filter": "持續評核試卷套",
+  "filter_type": "module",
+  "run_tag": "20261227_170108",
+  "counter": {
+    "done": 225,
+    "ok": 225,
+    "skip": 0,
+    "fail": 0
+  },
+  "results": [
+    {
+      "id": 161704,
+      "pdf": "3A01_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20421,
+      "new_leaf": 41811,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 1 Quiz_C>3A01 分段小測 1.1 簡單因式分解重溫",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161703,
+      "pdf": "3A01_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20421,
+      "new_leaf": 41811,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 1 Quiz_C>3A01 分段小測 1.1 簡單因式分解重溫",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161705,
+      "pdf": "3A01_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20421,
+      "new_leaf": 41811,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 1 Quiz_C>3A01 分段小測 1.1 簡單因式分解重溫",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161706,
+      "pdf": "3A01_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20421,
+      "new_leaf": 41811,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 1 Quiz_C>3A01 分段小測 1.1 簡單因式分解重溫",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161702,
+      "pdf": "3A01_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20421,
+      "new_leaf": 41811,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 1 Quiz_C>3A01 分段小測 1.1 簡單因式分解重溫",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161707,
+      "pdf": "3A01_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20421,
+      "new_leaf": 41811,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 1 Quiz_C>3A01 分段小測 1.1 簡單因式分解重溫",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161708,
+      "pdf": "3A01_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20421,
+      "new_leaf": 41811,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 1 Quiz_C>3A01 分段小測 1.1 簡單因式分解重溫",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161710,
+      "pdf": "3A01_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20422,
+      "new_leaf": 41813,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 2 Quiz_C>3A01 分段小測 1.2 因式分解形式為 x^2 + qx + r 的二次多項式",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161709,
+      "pdf": "3A01_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20421,
+      "new_leaf": 41811,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 1 Quiz_C>3A01 分段小測 1.1 簡單因式分解重溫",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161711,
+      "pdf": "3A01_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20422,
+      "new_leaf": 41813,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 2 Quiz_C>3A01 分段小測 1.2 因式分解形式為 x^2 + qx + r 的二次多項式",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161712,
+      "pdf": "3A01_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20422,
+      "new_leaf": 41813,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 2 Quiz_C>3A01 分段小測 1.2 因式分解形式為 x^2 + qx + r 的二次多項式",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161713,
+      "pdf": "3A01_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20422,
+      "new_leaf": 41813,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 2 Quiz_C>3A01 分段小測 1.2 因式分解形式為 x^2 + qx + r 的二次多項式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161714,
+      "pdf": "3A01_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20422,
+      "new_leaf": 41813,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 2 Quiz_C>3A01 分段小測 1.2 因式分解形式為 x^2 + qx + r 的二次多項式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161715,
+      "pdf": "3A01_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20422,
+      "new_leaf": 41813,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 2 Quiz_C>3A01 分段小測 1.2 因式分解形式為 x^2 + qx + r 的二次多項式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161716,
+      "pdf": "3A01_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20422,
+      "new_leaf": 41813,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 2 Quiz_C>3A01 分段小測 1.2 因式分解形式為 x^2 + qx + r 的二次多項式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161717,
+      "pdf": "3A01_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20422,
+      "new_leaf": 41813,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 2 Quiz_C>3A01 分段小測 1.2 因式分解形式為 x^2 + qx + r 的二次多項式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161718,
+      "pdf": "3A01_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20422,
+      "new_leaf": 41813,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 2 Quiz_C>3A01 分段小測 1.2 因式分解形式為 x^2 + qx + r 的二次多項式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161719,
+      "pdf": "3A01_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20423,
+      "new_leaf": 41815,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 3 Quiz_C>3A01 分段小測 1.3 因式分解形式為 px^2 + qx + r 的二次多項式",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161720,
+      "pdf": "3A01_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20423,
+      "new_leaf": 41815,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 3 Quiz_C>3A01 分段小測 1.3 因式分解形式為 px^2 + qx + r 的二次多項式",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161722,
+      "pdf": "3A01_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20423,
+      "new_leaf": 41815,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 3 Quiz_C>3A01 分段小測 1.3 因式分解形式為 px^2 + qx + r 的二次多項式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161721,
+      "pdf": "3A01_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20423,
+      "new_leaf": 41815,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 3 Quiz_C>3A01 分段小測 1.3 因式分解形式為 px^2 + qx + r 的二次多項式",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161723,
+      "pdf": "3A01_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20423,
+      "new_leaf": 41815,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 3 Quiz_C>3A01 分段小測 1.3 因式分解形式為 px^2 + qx + r 的二次多項式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161724,
+      "pdf": "3A01_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20423,
+      "new_leaf": 41815,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 3 Quiz_C>3A01 分段小測 1.3 因式分解形式為 px^2 + qx + r 的二次多項式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161726,
+      "pdf": "3A01_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20423,
+      "new_leaf": 41815,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 3 Quiz_C>3A01 分段小測 1.3 因式分解形式為 px^2 + qx + r 的二次多項式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161725,
+      "pdf": "3A01_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20423,
+      "new_leaf": 41815,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 3 Quiz_C>3A01 分段小測 1.3 因式分解形式為 px^2 + qx + r 的二次多項式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161727,
+      "pdf": "3A01_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20423,
+      "new_leaf": 41815,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 3 Quiz_C>3A01 分段小測 1.3 因式分解形式為 px^2 + qx + r 的二次多項式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161728,
+      "pdf": "3A01_Section 4 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20424,
+      "new_leaf": 41817,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 4 Quiz_C>3A01 分段小測 1.4 二元二次多項式的因式分解",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161729,
+      "pdf": "3A01_Section 4 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20424,
+      "new_leaf": 41817,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 4 Quiz_C>3A01 分段小測 1.4 二元二次多項式的因式分解",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161730,
+      "pdf": "3A01_Section 4 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20424,
+      "new_leaf": 41817,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 4 Quiz_C>3A01 分段小測 1.4 二元二次多項式的因式分解",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161731,
+      "pdf": "3A01_Section 4 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20424,
+      "new_leaf": 41817,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 4 Quiz_C>3A01 分段小測 1.4 二元二次多項式的因式分解",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161732,
+      "pdf": "3A01_Section 4 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20424,
+      "new_leaf": 41817,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 4 Quiz_C>3A01 分段小測 1.4 二元二次多項式的因式分解",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161733,
+      "pdf": "3A01_Section 4 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20424,
+      "new_leaf": 41817,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 4 Quiz_C>3A01 分段小測 1.4 二元二次多項式的因式分解",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161734,
+      "pdf": "3A01_Section 4 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20424,
+      "new_leaf": 41817,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 4 Quiz_C>3A01 分段小測 1.4 二元二次多項式的因式分解",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161735,
+      "pdf": "3A01_Section 4 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20424,
+      "new_leaf": 41817,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 4 Quiz_C>3A01 分段小測 1.4 二元二次多項式的因式分解",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161736,
+      "pdf": "3A01_Section 5 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20425,
+      "new_leaf": 41819,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 5 Quiz_C>3A01 分段小測 1.5 更多涉及因式分解的問題",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161737,
+      "pdf": "3A01_Section 5 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20425,
+      "new_leaf": 41819,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 5 Quiz_C>3A01 分段小測 1.5 更多涉及因式分解的問題",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161738,
+      "pdf": "3A01_Section 5 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20425,
+      "new_leaf": 41819,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 5 Quiz_C>3A01 分段小測 1.5 更多涉及因式分解的問題",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161739,
+      "pdf": "3A01_Section 5 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20425,
+      "new_leaf": 41819,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 5 Quiz_C>3A01 分段小測 1.5 更多涉及因式分解的問題",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161740,
+      "pdf": "3A01_Section 5 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20425,
+      "new_leaf": 41819,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 5 Quiz_C>3A01 分段小測 1.5 更多涉及因式分解的問題",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161742,
+      "pdf": "3A01_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20426,
+      "new_leaf": 41821,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Test_C>3A01 第 1 章 每章測驗 續多項式的因式分解",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161741,
+      "pdf": "3A01_Section 5 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20425,
+      "new_leaf": 41819,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Section 5 Quiz_C>3A01 分段小測 1.5 更多涉及因式分解的問題",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161743,
+      "pdf": "3A01_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20426,
+      "new_leaf": 41821,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Test_C>3A01 第 1 章 每章測驗 續多項式的因式分解",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161744,
+      "pdf": "3A01_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20426,
+      "new_leaf": 41821,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Test_C>3A01 第 1 章 每章測驗 續多項式的因式分解",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161746,
+      "pdf": "3A01_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20426,
+      "new_leaf": 41821,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Test_C>3A01 第 1 章 每章測驗 續多項式的因式分解",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161745,
+      "pdf": "3A01_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20426,
+      "new_leaf": 41821,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Test_C>3A01 第 1 章 每章測驗 續多項式的因式分解",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161747,
+      "pdf": "3A01_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20426,
+      "new_leaf": 41821,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Test_C>3A01 第 1 章 每章測驗 續多項式的因式分解",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161748,
+      "pdf": "3A01_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20426,
+      "new_leaf": 41821,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Test_C>3A01 第 1 章 每章測驗 續多項式的因式分解",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161749,
+      "pdf": "3A01_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20426,
+      "new_leaf": 41821,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Test_C>3A01 第 1 章 每章測驗 續多項式的因式分解",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161750,
+      "pdf": "3A01_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20426,
+      "new_leaf": 41821,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Test_C>3A01 第 1 章 每章測驗 續多項式的因式分解",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161751,
+      "pdf": "3A01_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20426,
+      "new_leaf": 41821,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Test_C>3A01 第 1 章 每章測驗 續多項式的因式分解",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161752,
+      "pdf": "3A01_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20426,
+      "new_leaf": 41821,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Test_C>3A01 第 1 章 每章測驗 續多項式的因式分解",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161753,
+      "pdf": "3A01_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20426,
+      "new_leaf": 41821,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A01_Test_C>3A01 第 1 章 每章測驗 續多項式的因式分解",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161754,
+      "pdf": "3A02_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20427,
+      "new_leaf": 41823,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 1 Quiz_C>3A02 分段小測 2.1 正整數指數律",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161755,
+      "pdf": "3A02_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20427,
+      "new_leaf": 41823,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 1 Quiz_C>3A02 分段小測 2.1 正整數指數律",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161756,
+      "pdf": "3A02_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20427,
+      "new_leaf": 41823,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 1 Quiz_C>3A02 分段小測 2.1 正整數指數律",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161758,
+      "pdf": "3A02_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20427,
+      "new_leaf": 41823,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 1 Quiz_C>3A02 分段小測 2.1 正整數指數律",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161757,
+      "pdf": "3A02_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20427,
+      "new_leaf": 41823,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 1 Quiz_C>3A02 分段小測 2.1 正整數指數律",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161759,
+      "pdf": "3A02_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20427,
+      "new_leaf": 41823,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 1 Quiz_C>3A02 分段小測 2.1 正整數指數律",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161760,
+      "pdf": "3A02_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20427,
+      "new_leaf": 41823,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 1 Quiz_C>3A02 分段小測 2.1 正整數指數律",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161761,
+      "pdf": "3A02_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20427,
+      "new_leaf": 41823,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 1 Quiz_C>3A02 分段小測 2.1 正整數指數律",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161762,
+      "pdf": "3A02_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20427,
+      "new_leaf": 41823,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 1 Quiz_C>3A02 分段小測 2.1 正整數指數律",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161763,
+      "pdf": "3A02_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20428,
+      "new_leaf": 41825,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 2 Quiz_C>3A02 分段小測 2.2 零指數和負整數指數",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161764,
+      "pdf": "3A02_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20428,
+      "new_leaf": 41825,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 2 Quiz_C>3A02 分段小測 2.2 零指數和負整數指數",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161766,
+      "pdf": "3A02_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20428,
+      "new_leaf": 41825,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 2 Quiz_C>3A02 分段小測 2.2 零指數和負整數指數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161767,
+      "pdf": "3A02_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20428,
+      "new_leaf": 41825,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 2 Quiz_C>3A02 分段小測 2.2 零指數和負整數指數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161765,
+      "pdf": "3A02_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20428,
+      "new_leaf": 41825,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 2 Quiz_C>3A02 分段小測 2.2 零指數和負整數指數",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161768,
+      "pdf": "3A02_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20428,
+      "new_leaf": 41825,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 2 Quiz_C>3A02 分段小測 2.2 零指數和負整數指數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161769,
+      "pdf": "3A02_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20428,
+      "new_leaf": 41825,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 2 Quiz_C>3A02 分段小測 2.2 零指數和負整數指數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161770,
+      "pdf": "3A02_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20428,
+      "new_leaf": 41825,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 2 Quiz_C>3A02 分段小測 2.2 零指數和負整數指數",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161771,
+      "pdf": "3A02_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20429,
+      "new_leaf": 41827,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 3 Quiz_C>3A02 分段小測 2.3 科學記數法",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161772,
+      "pdf": "3A02_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20429,
+      "new_leaf": 41827,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 3 Quiz_C>3A02 分段小測 2.3 科學記數法",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161774,
+      "pdf": "3A02_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20429,
+      "new_leaf": 41827,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 3 Quiz_C>3A02 分段小測 2.3 科學記數法",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161775,
+      "pdf": "3A02_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20429,
+      "new_leaf": 41827,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 3 Quiz_C>3A02 分段小測 2.3 科學記數法",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161773,
+      "pdf": "3A02_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20429,
+      "new_leaf": 41827,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 3 Quiz_C>3A02 分段小測 2.3 科學記數法",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161776,
+      "pdf": "3A02_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20429,
+      "new_leaf": 41827,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 3 Quiz_C>3A02 分段小測 2.3 科學記數法",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161777,
+      "pdf": "3A02_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20429,
+      "new_leaf": 41827,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 3 Quiz_C>3A02 分段小測 2.3 科學記數法",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161778,
+      "pdf": "3A02_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20429,
+      "new_leaf": 41827,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 3 Quiz_C>3A02 分段小測 2.3 科學記數法",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161779,
+      "pdf": "3A02_Section 4 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20430,
+      "new_leaf": 41829,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 4 Quiz_C>3A02 分段小測 2.4 不同進制的記數法 非基礎",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161780,
+      "pdf": "3A02_Section 4 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20430,
+      "new_leaf": 41829,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 4 Quiz_C>3A02 分段小測 2.4 不同進制的記數法 非基礎",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161781,
+      "pdf": "3A02_Section 4 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20430,
+      "new_leaf": 41829,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 4 Quiz_C>3A02 分段小測 2.4 不同進制的記數法 非基礎",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161782,
+      "pdf": "3A02_Section 4 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20430,
+      "new_leaf": 41829,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 4 Quiz_C>3A02 分段小測 2.4 不同進制的記數法 非基礎",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161783,
+      "pdf": "3A02_Section 4 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20430,
+      "new_leaf": 41829,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 4 Quiz_C>3A02 分段小測 2.4 不同進制的記數法 非基礎",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161784,
+      "pdf": "3A02_Section 4 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20430,
+      "new_leaf": 41829,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 4 Quiz_C>3A02 分段小測 2.4 不同進制的記數法 非基礎",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161785,
+      "pdf": "3A02_Section 4 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20430,
+      "new_leaf": 41829,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Section 4 Quiz_C>3A02 分段小測 2.4 不同進制的記數法 非基礎",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161786,
+      "pdf": "3A02_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20431,
+      "new_leaf": 41831,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Test_C>3A02 第 2 章 每章測驗 整數指數律",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161787,
+      "pdf": "3A02_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20431,
+      "new_leaf": 41831,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Test_C>3A02 第 2 章 每章測驗 整數指數律",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161788,
+      "pdf": "3A02_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20431,
+      "new_leaf": 41831,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Test_C>3A02 第 2 章 每章測驗 整數指數律",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161789,
+      "pdf": "3A02_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20431,
+      "new_leaf": 41831,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Test_C>3A02 第 2 章 每章測驗 整數指數律",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161790,
+      "pdf": "3A02_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20431,
+      "new_leaf": 41831,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Test_C>3A02 第 2 章 每章測驗 整數指數律",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161791,
+      "pdf": "3A02_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20431,
+      "new_leaf": 41831,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Test_C>3A02 第 2 章 每章測驗 整數指數律",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161792,
+      "pdf": "3A02_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20431,
+      "new_leaf": 41831,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Test_C>3A02 第 2 章 每章測驗 整數指數律",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161793,
+      "pdf": "3A02_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20431,
+      "new_leaf": 41831,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Test_C>3A02 第 2 章 每章測驗 整數指數律",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161794,
+      "pdf": "3A02_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20431,
+      "new_leaf": 41831,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Test_C>3A02 第 2 章 每章測驗 整數指數律",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161795,
+      "pdf": "3A02_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20431,
+      "new_leaf": 41831,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A02_Test_C>3A02 第 2 章 每章測驗 整數指數律",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161796,
+      "pdf": "3A03_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20432,
+      "new_leaf": 41833,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A03_Section 1 Quiz_C>3A03 分段小測 3.1 不等式的概念",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161798,
+      "pdf": "3A03_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20432,
+      "new_leaf": 41833,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A03_Section 1 Quiz_C>3A03 分段小測 3.1 不等式的概念",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161797,
+      "pdf": "3A03_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20432,
+      "new_leaf": 41833,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A03_Section 1 Quiz_C>3A03 分段小測 3.1 不等式的概念",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161799,
+      "pdf": "3A03_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20432,
+      "new_leaf": 41833,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A03_Section 1 Quiz_C>3A03 分段小測 3.1 不等式的概念",
+      "type": "fill_blank",
+      "status": "updated"
+    },
+    {
+      "id": 161800,
+      "pdf": "3A03_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20432,
+      "new_leaf": 41833,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A03_Section 1 Quiz_C>3A03 分段小測 3.1 不等式的概念",
+      "type": "fill_blank",
+      "status": "updated"
+    },
+    {
+      "id": 161801,
+      "pdf": "3A03_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20432,
+      "new_leaf": 41833,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A03_Section 1 Quiz_C>3A03 分段小測 3.1 不等式的概念",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161802,
+      "pdf": "3A03_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20433,
+      "new_leaf": 41835,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A03_Section 2 Quiz_C>3A03 分段小測 3.2 不等式的基本性質及一元一次不等式",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161803,
+      "pdf": "3A03_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20433,
+      "new_leaf": 41835,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A03_Section 2 Quiz_C>3A03 分段小測 3.2 不等式的基本性質及一元一次不等式",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161804,
+      "pdf": "3A03_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20433,
+      "new_leaf": 41835,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A03_Section 2 Quiz_C>3A03 分段小測 3.2 不等式的基本性質及一元一次不等式",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161805,
+      "pdf": "3A03_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20433,
+      "new_leaf": 41835,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A03_Section 2 Quiz_C>3A03 分段小測 3.2 不等式的基本性質及一元一次不等式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161806,
+      "pdf": "3A03_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20433,
+      "new_leaf": 41835,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A03_Section 2 Quiz_C>3A03 分段小測 3.2 不等式的基本性質及一元一次不等式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161807,
+      "pdf": "3A03_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20433,
+      "new_leaf": 41835,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A03_Section 2 Quiz_C>3A03 分段小測 3.2 不等式的基本性質及一元一次不等式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161808,
+      "pdf": "3A03_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20433,
+      "new_leaf": 41835,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A03_Section 2 Quiz_C>3A03 分段小測 3.2 不等式的基本性質及一元一次不等式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161810,
+      "pdf": "3A03_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20434,
+      "new_leaf": 41837,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A03_Test_C>3A03 第 3 章 每章測驗 一元一次不等式",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161809,
+      "pdf": "3A03_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20434,
+      "new_leaf": 41837,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A03_Test_C>3A03 第 3 章 每章測驗 一元一次不等式",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161811,
+      "pdf": "3A03_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20434,
+      "new_leaf": 41837,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A03_Test_C>3A03 第 3 章 每章測驗 一元一次不等式",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161812,
+      "pdf": "3A03_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20434,
+      "new_leaf": 41837,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A03_Test_C>3A03 第 3 章 每章測驗 一元一次不等式",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161814,
+      "pdf": "3A03_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20434,
+      "new_leaf": 41837,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A03_Test_C>3A03 第 3 章 每章測驗 一元一次不等式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161813,
+      "pdf": "3A03_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20434,
+      "new_leaf": 41837,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A03_Test_C>3A03 第 3 章 每章測驗 一元一次不等式",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161815,
+      "pdf": "3A03_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20434,
+      "new_leaf": 41837,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A03_Test_C>3A03 第 3 章 每章測驗 一元一次不等式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161816,
+      "pdf": "3A03_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20434,
+      "new_leaf": 41837,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A03_Test_C>3A03 第 3 章 每章測驗 一元一次不等式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161817,
+      "pdf": "3A03_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20434,
+      "new_leaf": 41837,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A03_Test_C>3A03 第 3 章 每章測驗 一元一次不等式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161819,
+      "pdf": "3A03_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20434,
+      "new_leaf": 41837,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A03_Test_C>3A03 第 3 章 每章測驗 一元一次不等式",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161820,
+      "pdf": "3A04_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20435,
+      "new_leaf": 41839,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Section 1 Quiz_C>3A04 分段小測 4.1 續百份變化",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161822,
+      "pdf": "3A04_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20435,
+      "new_leaf": 41839,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Section 1 Quiz_C>3A04 分段小測 4.1 續百份變化",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161821,
+      "pdf": "3A04_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20435,
+      "new_leaf": 41839,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Section 1 Quiz_C>3A04 分段小測 4.1 續百份變化",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161823,
+      "pdf": "3A04_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20435,
+      "new_leaf": 41839,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Section 1 Quiz_C>3A04 分段小測 4.1 續百份變化",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161824,
+      "pdf": "3A04_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20435,
+      "new_leaf": 41839,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Section 1 Quiz_C>3A04 分段小測 4.1 續百份變化",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161825,
+      "pdf": "3A04_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20435,
+      "new_leaf": 41839,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Section 1 Quiz_C>3A04 分段小測 4.1 續百份變化",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161826,
+      "pdf": "3A04_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20436,
+      "new_leaf": 41841,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Section 2 Quiz_C>3A04 分段小測 4.2 以固定的率增加或減少",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161827,
+      "pdf": "3A04_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20436,
+      "new_leaf": 41841,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Section 2 Quiz_C>3A04 分段小測 4.2 以固定的率增加或減少",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161829,
+      "pdf": "3A04_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20436,
+      "new_leaf": 41841,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Section 2 Quiz_C>3A04 分段小測 4.2 以固定的率增加或減少",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161828,
+      "pdf": "3A04_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20436,
+      "new_leaf": 41841,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Section 2 Quiz_C>3A04 分段小測 4.2 以固定的率增加或減少",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161830,
+      "pdf": "3A04_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20436,
+      "new_leaf": 41841,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Section 2 Quiz_C>3A04 分段小測 4.2 以固定的率增加或減少",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161831,
+      "pdf": "3A04_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20436,
+      "new_leaf": 41841,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Section 2 Quiz_C>3A04 分段小測 4.2 以固定的率增加或減少",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161832,
+      "pdf": "3A04_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20437,
+      "new_leaf": 41843,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Section 3 Quiz_C>3A04 分段小測 4.3 單利息",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161833,
+      "pdf": "3A04_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20437,
+      "new_leaf": 41843,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Section 3 Quiz_C>3A04 分段小測 4.3 單利息",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161834,
+      "pdf": "3A04_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20437,
+      "new_leaf": 41843,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Section 3 Quiz_C>3A04 分段小測 4.3 單利息",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161835,
+      "pdf": "3A04_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20437,
+      "new_leaf": 41843,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Section 3 Quiz_C>3A04 分段小測 4.3 單利息",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161836,
+      "pdf": "3A04_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20437,
+      "new_leaf": 41843,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Section 3 Quiz_C>3A04 分段小測 4.3 單利息",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161837,
+      "pdf": "3A04_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20437,
+      "new_leaf": 41843,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Section 3 Quiz_C>3A04 分段小測 4.3 單利息",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161838,
+      "pdf": "3A04_Section 4 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20438,
+      "new_leaf": 41845,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Section 4 Quiz_C>3A04 分段小測 4.4 複利息",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161839,
+      "pdf": "3A04_Section 4 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20438,
+      "new_leaf": 41845,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Section 4 Quiz_C>3A04 分段小測 4.4 複利息",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161840,
+      "pdf": "3A04_Section 4 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20438,
+      "new_leaf": 41845,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Section 4 Quiz_C>3A04 分段小測 4.4 複利息",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161841,
+      "pdf": "3A04_Section 4 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20438,
+      "new_leaf": 41845,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Section 4 Quiz_C>3A04 分段小測 4.4 複利息",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161842,
+      "pdf": "3A04_Section 4 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20438,
+      "new_leaf": 41845,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Section 4 Quiz_C>3A04 分段小測 4.4 複利息",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161843,
+      "pdf": "3A04_Section 4 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20438,
+      "new_leaf": 41845,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Section 4 Quiz_C>3A04 分段小測 4.4 複利息",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161846,
+      "pdf": "3A04_Section 5 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20439,
+      "new_leaf": 41847,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Section 5 Quiz_C>3A04 分段小測 4.5 薪俸稅",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161845,
+      "pdf": "3A04_Section 5 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20439,
+      "new_leaf": 41847,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Section 5 Quiz_C>3A04 分段小測 4.5 薪俸稅",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161844,
+      "pdf": "3A04_Section 5 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20439,
+      "new_leaf": 41847,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Section 5 Quiz_C>3A04 分段小測 4.5 薪俸稅",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161847,
+      "pdf": "3A04_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20440,
+      "new_leaf": 41849,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Test_C>3A04 第 4 章 每章測驗 百分法（二）",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161849,
+      "pdf": "3A04_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20440,
+      "new_leaf": 41849,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Test_C>3A04 第 4 章 每章測驗 百分法（二）",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161850,
+      "pdf": "3A04_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20440,
+      "new_leaf": 41849,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Test_C>3A04 第 4 章 每章測驗 百分法（二）",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161848,
+      "pdf": "3A04_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20440,
+      "new_leaf": 41849,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Test_C>3A04 第 4 章 每章測驗 百分法（二）",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161851,
+      "pdf": "3A04_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20440,
+      "new_leaf": 41849,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Test_C>3A04 第 4 章 每章測驗 百分法（二）",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161853,
+      "pdf": "3A04_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20440,
+      "new_leaf": 41849,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Test_C>3A04 第 4 章 每章測驗 百分法（二）",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161852,
+      "pdf": "3A04_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20440,
+      "new_leaf": 41849,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Test_C>3A04 第 4 章 每章測驗 百分法（二）",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161854,
+      "pdf": "3A04_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20440,
+      "new_leaf": 41849,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Test_C>3A04 第 4 章 每章測驗 百分法（二）",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161855,
+      "pdf": "3A04_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20440,
+      "new_leaf": 41849,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Test_C>3A04 第 4 章 每章測驗 百分法（二）",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161856,
+      "pdf": "3A04_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20440,
+      "new_leaf": 41849,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Test_C>3A04 第 4 章 每章測驗 百分法（二）",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161857,
+      "pdf": "3A04_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20440,
+      "new_leaf": 41849,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A04_Test_C>3A04 第 4 章 每章測驗 百分法（二）",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161858,
+      "pdf": "3A05_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20441,
+      "new_leaf": 41851,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Section 1 Quiz_C>3A05 分段小測 5.1 平行四邊形的性質",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161859,
+      "pdf": "3A05_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20441,
+      "new_leaf": 41851,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Section 1 Quiz_C>3A05 分段小測 5.1 平行四邊形的性質",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161860,
+      "pdf": "3A05_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20441,
+      "new_leaf": 41851,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Section 1 Quiz_C>3A05 分段小測 5.1 平行四邊形的性質",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161861,
+      "pdf": "3A05_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20441,
+      "new_leaf": 41851,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Section 1 Quiz_C>3A05 分段小測 5.1 平行四邊形的性質",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161862,
+      "pdf": "3A05_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20441,
+      "new_leaf": 41851,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Section 1 Quiz_C>3A05 分段小測 5.1 平行四邊形的性質",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161863,
+      "pdf": "3A05_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20441,
+      "new_leaf": 41851,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Section 1 Quiz_C>3A05 分段小測 5.1 平行四邊形的性質",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161864,
+      "pdf": "3A05_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20442,
+      "new_leaf": 41853,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Section 2 Quiz_C>3A05 分段小測 5.2 平行四邊形的判定條件 非基礎",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161866,
+      "pdf": "3A05_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20442,
+      "new_leaf": 41853,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Section 2 Quiz_C>3A05 分段小測 5.2 平行四邊形的判定條件 非基礎",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161865,
+      "pdf": "3A05_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20442,
+      "new_leaf": 41853,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Section 2 Quiz_C>3A05 分段小測 5.2 平行四邊形的判定條件 非基礎",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161867,
+      "pdf": "3A05_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20442,
+      "new_leaf": 41853,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Section 2 Quiz_C>3A05 分段小測 5.2 平行四邊形的判定條件 非基礎",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161868,
+      "pdf": "3A05_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20442,
+      "new_leaf": 41853,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Section 2 Quiz_C>3A05 分段小測 5.2 平行四邊形的判定條件 非基礎",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161869,
+      "pdf": "3A05_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20443,
+      "new_leaf": 41855,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Section 3 Quiz_C>3A05 分段小測 5.3 其他特殊四邊形的性質",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161870,
+      "pdf": "3A05_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20443,
+      "new_leaf": 41855,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Section 3 Quiz_C>3A05 分段小測 5.3 其他特殊四邊形的性質",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161871,
+      "pdf": "3A05_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20443,
+      "new_leaf": 41855,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Section 3 Quiz_C>3A05 分段小測 5.3 其他特殊四邊形的性質",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161872,
+      "pdf": "3A05_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20443,
+      "new_leaf": 41855,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Section 3 Quiz_C>3A05 分段小測 5.3 其他特殊四邊形的性質",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161873,
+      "pdf": "3A05_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20443,
+      "new_leaf": 41855,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Section 3 Quiz_C>3A05 分段小測 5.3 其他特殊四邊形的性質",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161874,
+      "pdf": "3A05_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20443,
+      "new_leaf": 41855,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Section 3 Quiz_C>3A05 分段小測 5.3 其他特殊四邊形的性質",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161875,
+      "pdf": "3A05_Section 4 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20444,
+      "new_leaf": 41857,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Section 4 Quiz_C>3A05 分段小測 5.4 關於四邊形的幾何證明 非基礎",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161876,
+      "pdf": "3A05_Section 4 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20444,
+      "new_leaf": 41857,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Section 4 Quiz_C>3A05 分段小測 5.4 關於四邊形的幾何證明 非基礎",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161877,
+      "pdf": "3A05_Section 4 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20444,
+      "new_leaf": 41857,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Section 4 Quiz_C>3A05 分段小測 5.4 關於四邊形的幾何證明 非基礎",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161878,
+      "pdf": "3A05_Section 4 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20444,
+      "new_leaf": 41857,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Section 4 Quiz_C>3A05 分段小測 5.4 關於四邊形的幾何證明 非基礎",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161879,
+      "pdf": "3A05_Section 5 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20445,
+      "new_leaf": 41859,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Section 5 Quiz_C>3A05 分段小測 5.5 中點定理 非基礎",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161880,
+      "pdf": "3A05_Section 5 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20445,
+      "new_leaf": 41859,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Section 5 Quiz_C>3A05 分段小測 5.5 中點定理 非基礎",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161881,
+      "pdf": "3A05_Section 5 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20445,
+      "new_leaf": 41859,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Section 5 Quiz_C>3A05 分段小測 5.5 中點定理 非基礎",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161882,
+      "pdf": "3A05_Section 5 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20445,
+      "new_leaf": 41859,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Section 5 Quiz_C>3A05 分段小測 5.5 中點定理 非基礎",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161883,
+      "pdf": "3A05_Section 6 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20446,
+      "new_leaf": 41861,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Section 6 Quiz_C>3A05 分段小測 5.6 截線定理 非基礎",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161884,
+      "pdf": "3A05_Section 6 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20446,
+      "new_leaf": 41861,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Section 6 Quiz_C>3A05 分段小測 5.6 截線定理 非基礎",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161885,
+      "pdf": "3A05_Section 6 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20446,
+      "new_leaf": 41861,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Section 6 Quiz_C>3A05 分段小測 5.6 截線定理 非基礎",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161886,
+      "pdf": "3A05_Section 6 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20446,
+      "new_leaf": 41861,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Section 6 Quiz_C>3A05 分段小測 5.6 截線定理 非基礎",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161887,
+      "pdf": "3A05_Section 6 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20446,
+      "new_leaf": 41861,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Section 6 Quiz_C>3A05 分段小測 5.6 截線定理 非基礎",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161888,
+      "pdf": "3A05_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20447,
+      "new_leaf": 41863,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Test_C>3A05 第 5 章 每章測驗 四邊形",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161889,
+      "pdf": "3A05_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20447,
+      "new_leaf": 41863,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Test_C>3A05 第 5 章 每章測驗 四邊形",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161890,
+      "pdf": "3A05_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20447,
+      "new_leaf": 41863,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Test_C>3A05 第 5 章 每章測驗 四邊形",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161891,
+      "pdf": "3A05_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20447,
+      "new_leaf": 41863,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Test_C>3A05 第 5 章 每章測驗 四邊形",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161893,
+      "pdf": "3A05_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20447,
+      "new_leaf": 41863,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Test_C>3A05 第 5 章 每章測驗 四邊形",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161892,
+      "pdf": "3A05_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20447,
+      "new_leaf": 41863,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Test_C>3A05 第 5 章 每章測驗 四邊形",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161894,
+      "pdf": "3A05_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20447,
+      "new_leaf": 41863,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Test_C>3A05 第 5 章 每章測驗 四邊形",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161895,
+      "pdf": "3A05_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20447,
+      "new_leaf": 41863,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Test_C>3A05 第 5 章 每章測驗 四邊形",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161897,
+      "pdf": "3A05_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20447,
+      "new_leaf": 41863,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Test_C>3A05 第 5 章 每章測驗 四邊形",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161896,
+      "pdf": "3A05_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20447,
+      "new_leaf": 41863,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Test_C>3A05 第 5 章 每章測驗 四邊形",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161898,
+      "pdf": "3A05_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20447,
+      "new_leaf": 41863,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A05_Test_C>3A05 第 5 章 每章測驗 四邊形",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161899,
+      "pdf": "3A06_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20448,
+      "new_leaf": 41865,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A06_Section 1 Quiz_C>3A06 分段小測 6.1 角平分線及垂直平分線",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161901,
+      "pdf": "3A06_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20448,
+      "new_leaf": 41865,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A06_Section 1 Quiz_C>3A06 分段小測 6.1 角平分線及垂直平分線",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161900,
+      "pdf": "3A06_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20448,
+      "new_leaf": 41865,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A06_Section 1 Quiz_C>3A06 分段小測 6.1 角平分線及垂直平分線",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161902,
+      "pdf": "3A06_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20448,
+      "new_leaf": 41865,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A06_Section 1 Quiz_C>3A06 分段小測 6.1 角平分線及垂直平分線",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161903,
+      "pdf": "3A06_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20448,
+      "new_leaf": 41865,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A06_Section 1 Quiz_C>3A06 分段小測 6.1 角平分線及垂直平分線",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161904,
+      "pdf": "3A06_Section 1 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20448,
+      "new_leaf": 41865,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A06_Section 1 Quiz_C>3A06 分段小測 6.1 角平分線及垂直平分線",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161905,
+      "pdf": "3A06_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20449,
+      "new_leaf": 41867,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A06_Section 2 Quiz_C>3A06 分段小測 6.2 三角形的內心及外心",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161906,
+      "pdf": "3A06_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20449,
+      "new_leaf": 41867,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A06_Section 2 Quiz_C>3A06 分段小測 6.2 三角形的內心及外心",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161907,
+      "pdf": "3A06_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20449,
+      "new_leaf": 41867,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A06_Section 2 Quiz_C>3A06 分段小測 6.2 三角形的內心及外心",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161908,
+      "pdf": "3A06_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20449,
+      "new_leaf": 41867,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A06_Section 2 Quiz_C>3A06 分段小測 6.2 三角形的內心及外心",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161909,
+      "pdf": "3A06_Section 2 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20449,
+      "new_leaf": 41867,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A06_Section 2 Quiz_C>3A06 分段小測 6.2 三角形的內心及外心",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161912,
+      "pdf": "3A06_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20450,
+      "new_leaf": 41869,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A06_Section 3 Quiz_C>3A06 分段小測 6.3 三角形的形心及垂心",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161913,
+      "pdf": "3A06_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20450,
+      "new_leaf": 41869,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A06_Section 3 Quiz_C>3A06 分段小測 6.3 三角形的形心及垂心",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161910,
+      "pdf": "3A06_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20450,
+      "new_leaf": 41869,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A06_Section 3 Quiz_C>3A06 分段小測 6.3 三角形的形心及垂心",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161914,
+      "pdf": "3A06_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20450,
+      "new_leaf": 41869,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A06_Section 3 Quiz_C>3A06 分段小測 6.3 三角形的形心及垂心",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161915,
+      "pdf": "3A06_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20450,
+      "new_leaf": 41869,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A06_Section 3 Quiz_C>3A06 分段小測 6.3 三角形的形心及垂心",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161916,
+      "pdf": "3A06_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20451,
+      "new_leaf": 41871,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A06_Test_C>3A06 第 6 章 每章測驗 三角形的一些特殊的線和中心",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161911,
+      "pdf": "3A06_Section 3 Quiz_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20450,
+      "new_leaf": 41869,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A06_Section 3 Quiz_C>3A06 分段小測 6.3 三角形的形心及垂心",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161917,
+      "pdf": "3A06_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20451,
+      "new_leaf": 41871,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A06_Test_C>3A06 第 6 章 每章測驗 三角形的一些特殊的線和中心",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161918,
+      "pdf": "3A06_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20451,
+      "new_leaf": 41871,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A06_Test_C>3A06 第 6 章 每章測驗 三角形的一些特殊的線和中心",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161919,
+      "pdf": "3A06_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20451,
+      "new_leaf": 41871,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A06_Test_C>3A06 第 6 章 每章測驗 三角形的一些特殊的線和中心",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161922,
+      "pdf": "3A06_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20451,
+      "new_leaf": 41871,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A06_Test_C>3A06 第 6 章 每章測驗 三角形的一些特殊的線和中心",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161921,
+      "pdf": "3A06_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20451,
+      "new_leaf": 41871,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A06_Test_C>3A06 第 6 章 每章測驗 三角形的一些特殊的線和中心",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161923,
+      "pdf": "3A06_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20451,
+      "new_leaf": 41871,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A06_Test_C>3A06 第 6 章 每章測驗 三角形的一些特殊的線和中心",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161920,
+      "pdf": "3A06_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20451,
+      "new_leaf": 41871,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A06_Test_C>3A06 第 6 章 每章測驗 三角形的一些特殊的線和中心",
+      "type": "single_choice",
+      "status": "updated"
+    },
+    {
+      "id": 161924,
+      "pdf": "3A06_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20451,
+      "new_leaf": 41871,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A06_Test_C>3A06 第 6 章 每章測驗 三角形的一些特殊的線和中心",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161925,
+      "pdf": "3A06_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20451,
+      "new_leaf": 41871,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A06_Test_C>3A06 第 6 章 每章測驗 三角形的一些特殊的線和中心",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161926,
+      "pdf": "3A06_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20451,
+      "new_leaf": 41871,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A06_Test_C>3A06 第 6 章 每章測驗 三角形的一些特殊的線和中心",
+      "type": "short_answer",
+      "status": "updated"
+    },
+    {
+      "id": 161927,
+      "pdf": "3A06_Test_C",
+      "module": "持續評核試卷套",
+      "old_leaf": 20451,
+      "new_leaf": 41871,
+      "new_path": "培生 初中數學與生活【教师资源 中文版】 3A（新版）>持續評核試卷套>3A06_Test_C>3A06 第 6 章 每章測驗 三角形的一些特殊的線和中心",
+      "type": "short_answer",
+      "status": "updated"
+    }
+  ]
+}

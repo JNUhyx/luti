@@ -1,0 +1,1591 @@
+{
+  "subject_id": 9,
+  "subject_name": "必修数学",
+  "based_on_chapter_version_id": 327,
+  "based_on_chapter_version_name": "培生 初中數學與生活【教师资源 中文版】 3A",
+  "proposed_new_chapter_version_name": null,
+  "proposed_new_chapter_version_name_note": "待确认命名后创建; 现有86个版本名无重复, 不建议与327同名",
+  "change": {
+    "type": "insert_pdf_sections_for_all_runs",
+    "rule": "每个有题 run 的 pdf 名 (project.json pdfPath 文件名去扩展名) 作为一节, 插入到其模块节点之下、原有子树之上; 原有结构 (章/程度/§/甲乙丙部等) 全部保留",
+    "pdf_sections_added": 67,
+    "special_case": "額外重温練習 的共用叶子 多項選擇題 (74题, 旧叶子id见 manifest) 按题干精确匹配拆为6个新叶子 (每份 Add_Rev pdf 一份: 10/12/13/11/14/14), 匹配相似度均为1.0",
+    "nodes_before": 219,
+    "nodes_after": 291,
+    "leaves_before": 173,
+    "leaves_after": 178,
+    "questions_total": 4071,
+    "questions_path_changed": 4071,
+    "questions_content_changed": 0
+  },
+  "tree": [
+    {
+      "name": "TSA 類型題目",
+      "mark": "",
+      "children": [
+        {
+          "name": "3A01_TSA_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "續多項式的因式分解",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A02_TSA_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "NA10-1～NA10-4",
+              "mark": "",
+              "children": [
+                {
+                  "name": "甲部",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "乙部",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "丙部",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "3A03_TSA_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "NA14-1～NA14-5",
+              "mark": "",
+              "children": [
+                {
+                  "name": "甲部",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "乙部",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "3A04_TSA_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "NA05-3～NA05-5",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A05_TSA_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "MSS23-1～MSS23-2",
+              "mark": "",
+              "children": [
+                {
+                  "name": "甲部",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "乙部",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "丙部",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "3A06_TSA_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "三角形的一些特殊的線和中心",
+              "mark": "",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "挑戰題練習",
+      "mark": "",
+      "children": [
+        {
+          "name": "Challenging_3A01_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "續多項式的因式分解",
+              "mark": "",
+              "children": [
+                {
+                  "name": "問答題",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "多項選擇題",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Challenging_3A02_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "整數指數律",
+              "mark": "",
+              "children": [
+                {
+                  "name": "問答題",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "多項選擇題",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Challenging_3A03_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "一元一次不等式",
+              "mark": "",
+              "children": [
+                {
+                  "name": "問答題",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "多項選擇題",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Challenging_3A04_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "百分法（二）",
+              "mark": "",
+              "children": [
+                {
+                  "name": "問答題",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "多項選擇題",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Challenging_3A05_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "四邊形",
+              "mark": "",
+              "children": [
+                {
+                  "name": "問答題",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "多項選擇題",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Challenging_3A06_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "三角形的一些特殊的線和中心",
+              "mark": "",
+              "children": [
+                {
+                  "name": "問答題",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "多項選擇題",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "額外重温練習",
+      "mark": "",
+      "children": [
+        {
+          "name": "Add_Rev_3A01_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "額外重溫練習 1 續多項式的因式分解",
+              "mark": "",
+              "children": []
+            },
+            {
+              "name": "多項選擇題",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Add_Rev_3A02_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "額外重温練習 2 整數指數律",
+              "mark": "",
+              "children": []
+            },
+            {
+              "name": "多項選擇題",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Add_Rev_3A03_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "額外重溫練習 一元一次不等式",
+              "mark": "",
+              "children": []
+            },
+            {
+              "name": "多項選擇題",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Add_Rev_3A04_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "額外重溫練習 4 百分法（二）",
+              "mark": "",
+              "children": []
+            },
+            {
+              "name": "多項選擇題",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Add_Rev_3A05_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "額外重溫練習 四邊形",
+              "mark": "",
+              "children": []
+            },
+            {
+              "name": "多項選擇題",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Add_Rev_3A06_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "額外重溫練習 6 三角形的一些特殊的線和中心",
+              "mark": "",
+              "children": []
+            },
+            {
+              "name": "多項選擇題",
+              "mark": "",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "基础工作纸",
+      "mark": "",
+      "children": [
+        {
+          "name": "BasicWS3A01",
+          "mark": "",
+          "children": [
+            {
+              "name": "第1章 續多項式的因式分解",
+              "mark": "",
+              "children": [
+                {
+                  "name": "基础工作纸 1.1 簡單因式分解重温",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "基础工作纸 1.2A 因式分解形式為 x2 + qx + r",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "基础工作纸 1.2B 因式分解形式為 px2 + qx + r",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "基础工作纸 1.2C 二元二次多項式的因式分解",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "基础工作纸 1.3 更多涉及因式分解的問題",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "BasicWS3A02",
+          "mark": "",
+          "children": [
+            {
+              "name": "第2章 整數指數律",
+              "mark": "",
+              "children": [
+                {
+                  "name": "基础工作纸 2.1 正整數指數律",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "基础工作纸 2.2 零指數和負整數指數",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "基础工作纸 2.3 科學記數法",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "基础工作纸 2.4 不同進制的記數法",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "BasicWS3A03",
+          "mark": "",
+          "children": [
+            {
+              "name": "第3章 一元一次不等式",
+              "mark": "",
+              "children": [
+                {
+                  "name": "基础工作纸 3.1 不等式的概念",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "基础工作纸 3.2 不等式的基本性質",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "基础工作纸 3.3 一元一次不等式",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "BasicWS3A04",
+          "mark": "",
+          "children": [
+            {
+              "name": "第4章 百分法 (二)",
+              "mark": "",
+              "children": [
+                {
+                  "name": "基础工作纸 4.1 續百分變化",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "基础工作纸 4.2 以固定的率增加或減少",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "基础工作纸 4.3A 單利息",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "基础工作纸 4.3B 複利息",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "基础工作纸 4.4 薪俸税",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "BasicWS3A05",
+          "mark": "",
+          "children": [
+            {
+              "name": "第5章 四邊形",
+              "mark": "",
+              "children": [
+                {
+                  "name": "基础工作纸 5.2A 平行四邊形的性質",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "基础工作纸 5.2B 平行四邊形的判定條件",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "基础工作纸 5.3A 菱形",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "基础工作纸 5.3B 長方形",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "基础工作纸 5.3C 正方形",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "基础工作纸 5.4 與四邊形相關的演繹證明",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "基础工作纸 5.5A 中點定理",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "基础工作纸 5.5B 截線定理",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "BasicWS3A06",
+          "mark": "",
+          "children": [
+            {
+              "name": "第6章 三角形的一些特殊的線和中心",
+              "mark": "",
+              "children": [
+                {
+                  "name": "基础工作纸 6.1A 角平分線",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "基础工作纸 6.1B 垂直平分線",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "基础工作纸 6.2 三角形的內心及外心",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "基础工作纸 6.3 三角形的形心及垂心",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "持續評核試卷套",
+      "mark": "",
+      "children": [
+        {
+          "name": "3A01_Section 1 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3A01 分段小測 1.1 簡單因式分解重溫",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A01_Section 2 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3A01 分段小測 1.2 因式分解形式為 x^2 + qx + r 的二次多項式",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A01_Section 3 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3A01 分段小測 1.3 因式分解形式為 px^2 + qx + r 的二次多項式",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A01_Section 4 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3A01 分段小測 1.4 二元二次多項式的因式分解",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A01_Section 5 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3A01 分段小測 1.5 更多涉及因式分解的問題",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A01_Test_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3A01 第 1 章 每章測驗 續多項式的因式分解",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A02_Section 1 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3A02 分段小測 2.1 正整數指數律",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A02_Section 2 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3A02 分段小測 2.2 零指數和負整數指數",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A02_Section 3 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3A02 分段小測 2.3 科學記數法",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A02_Section 4 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3A02 分段小測 2.4 不同進制的記數法 非基礎",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A02_Test_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3A02 第 2 章 每章測驗 整數指數律",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A03_Section 1 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3A03 分段小測 3.1 不等式的概念",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A03_Section 2 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3A03 分段小測 3.2 不等式的基本性質及一元一次不等式",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A03_Test_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3A03 第 3 章 每章測驗 一元一次不等式",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A04_Section 1 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3A04 分段小測 4.1 續百份變化",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A04_Section 2 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3A04 分段小測 4.2 以固定的率增加或減少",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A04_Section 3 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3A04 分段小測 4.3 單利息",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A04_Section 4 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3A04 分段小測 4.4 複利息",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A04_Section 5 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3A04 分段小測 4.5 薪俸稅",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A04_Test_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3A04 第 4 章 每章測驗 百分法（二）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A05_Section 1 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3A05 分段小測 5.1 平行四邊形的性質",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A05_Section 2 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3A05 分段小測 5.2 平行四邊形的判定條件 非基礎",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A05_Section 3 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3A05 分段小測 5.3 其他特殊四邊形的性質",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A05_Section 4 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3A05 分段小測 5.4 關於四邊形的幾何證明 非基礎",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A05_Section 5 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3A05 分段小測 5.5 中點定理 非基礎",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A05_Section 6 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3A05 分段小測 5.6 截線定理 非基礎",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A05_Test_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3A05 第 5 章 每章測驗 四邊形",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A06_Section 1 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3A06 分段小測 6.1 角平分線及垂直平分線",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A06_Section 2 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3A06 分段小測 6.2 三角形的內心及外心",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A06_Section 3 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3A06 分段小測 6.3 三角形的形心及垂心",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3A06_Test_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3A06 第 6 章 每章測驗 三角形的一些特殊的線和中心",
+              "mark": "",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "巩固强化工作纸",
+      "mark": "",
+      "children": [
+        {
+          "name": "WS3A01_Q",
+          "mark": "",
+          "children": [
+            {
+              "name": "1 續多項式的因式分解",
+              "mark": "",
+              "children": [
+                {
+                  "name": "強化工作紙 1.1 簡單因式分解重温",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "強化工作紙 1.2A 因式分解形式為 x2+qx+r 的二次多項式",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "強化工作紙 1.2B 因式分解形式為 px2+qx+r 的二次多項式",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "強化工作紙 1.2C 二元二次多項式的因式分解",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "強化工作紙 1.3 更多涉及因式分解的問題",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "WS3A02_Q",
+          "mark": "",
+          "children": [
+            {
+              "name": "2 整數指數律",
+              "mark": "",
+              "children": [
+                {
+                  "name": "強化工作紙 2.1 正整數指數律",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "強化工作紙 2.2 零指數和負整數指數",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "強化工作紙 2.3 科學記數法",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "強化工作紙 2.4 不同進制的記數法",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "WS3A03_Q",
+          "mark": "",
+          "children": [
+            {
+              "name": "3 一元一次不等式",
+              "mark": "",
+              "children": [
+                {
+                  "name": "強化工作紙 3.1 不等式的概念",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "強化工作紙 3.2 不等式的基本性質",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "強化工作紙 3.3 一元一次不等式",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "WS3A04_Q",
+          "mark": "",
+          "children": [
+            {
+              "name": "4 百分法（二）",
+              "mark": "",
+              "children": [
+                {
+                  "name": "強化工作紙 4.1 續百分變化",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "強化工作紙 4.2 以固定的率增加或減少",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "強化工作紙 4.3A 單利息",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "強化工作紙 4.3B 複利息",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "強化工作紙 4.4 薪俸税",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "WS3A05_Q",
+          "mark": "",
+          "children": [
+            {
+              "name": "5 四邊形",
+              "mark": "",
+              "children": [
+                {
+                  "name": "強化工作紙 5.2A 平行四邊形的性質",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "強化工作紙 5.2B 平行四邊形的判定條件",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "強化工作紙 5.3A 菱形",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "強化工作紙 5.3B 長方形",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "強化工作紙 5.3C 正方形",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "強化工作紙 5.4 與四邊形相關的演繹證明",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "強化工作紙 5.5A 中點定理",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "強化工作紙 5.5B 截線定理",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "WS3A06_Q",
+          "mark": "",
+          "children": [
+            {
+              "name": "6 三角形的一些特殊的線和中心",
+              "mark": "",
+              "children": [
+                {
+                  "name": "強化工作紙 6.1A 角平分線",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "強化工作紙 6.1B 垂直平分線",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "強化工作紙 6.2 三角形的內心及外心",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "強化工作紙 6.3 三角形的形心及垂心",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "題目庫",
+      "mark": "",
+      "children": [
+        {
+          "name": "QBW_3ACh06_Q_Sol",
+          "mark": "",
+          "children": [
+            {
+              "name": "第 6 章 三角形的一些特殊的線和中心",
+              "mark": "",
+              "children": [
+                {
+                  "name": "程度一題目",
+                  "mark": "",
+                  "children": [
+                    {
+                      "name": "§6.1 角平分線及垂直平分線",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§6.2 三角形的內心及外心",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§6.3 三角形的形心及垂心",
+                      "mark": "",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "程度二題目",
+                  "mark": "",
+                  "children": [
+                    {
+                      "name": "§6.1 角平分線及垂直平分線",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§6.2 三角形的內心及外心",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§6.3 三角形的形心及垂心",
+                      "mark": "",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "程度三題目",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "多項選擇題",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "QBW_3ACh01_Q_Sol",
+          "mark": "",
+          "children": [
+            {
+              "name": "第 1 章 續多項式的因式分解",
+              "mark": "",
+              "children": [
+                {
+                  "name": "程度一題目",
+                  "mark": "",
+                  "children": [
+                    {
+                      "name": "§1.1 簡單因式分解重溫",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§1.2 利用十字相乘法進行因式分解",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§1.3 更多涉及因式分解的問題",
+                      "mark": "",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "程度二題目",
+                  "mark": "",
+                  "children": [
+                    {
+                      "name": "§1.1 簡單因式分解重溫",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§1.2 利用十字相乘法進行因式分解",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§1.3 更多涉及因式分解的問題",
+                      "mark": "",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "程度三題目",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "多項選擇題",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "QBW_3ACh02_Q_Sol",
+          "mark": "",
+          "children": [
+            {
+              "name": "第 2 章 整數指數律",
+              "mark": "",
+              "children": [
+                {
+                  "name": "程度一題目",
+                  "mark": "",
+                  "children": [
+                    {
+                      "name": "§2.1 正整數指數律",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§2.2 零指數和負整數指數",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§2.3 科學記數法",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§2.4 不同進制的記數法",
+                      "mark": "",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "程度二題目",
+                  "mark": "",
+                  "children": [
+                    {
+                      "name": "§2.1 正整數指數律",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§2.2 零指數和負整數指數",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§2.3 科學記數法",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§2.4 不同進制的記數法",
+                      "mark": "",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "程度三題目",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "多項選擇題",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "QBW_3ACh03_Q_Sol",
+          "mark": "",
+          "children": [
+            {
+              "name": "第 3 章 一元一次不等式",
+              "mark": "",
+              "children": [
+                {
+                  "name": "程度一题目",
+                  "mark": "",
+                  "children": [
+                    {
+                      "name": "§3.1 不等式的概念",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§3.2 不等式的基本性質",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§3.3 一元一次不等式",
+                      "mark": "",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "程度二題目",
+                  "mark": "",
+                  "children": [
+                    {
+                      "name": "§3.1 不等式的概念",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§3.2 不等式的基本性質",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§3.3 一元一次不等式",
+                      "mark": "",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "程度三題目",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "多項選擇題",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "QBW_3ACh04_Q_Sol",
+          "mark": "",
+          "children": [
+            {
+              "name": "第 4 章 百分法（二）",
+              "mark": "",
+              "children": [
+                {
+                  "name": "程度一題目",
+                  "mark": "",
+                  "children": [
+                    {
+                      "name": "§4.1 續百分變化",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§4.2 以固定的率增加或減少",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§4.3 利息",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§4.4 薪俸稅",
+                      "mark": "",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "程度二題目",
+                  "mark": "",
+                  "children": [
+                    {
+                      "name": "§4.1 續百分變化",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§4.2 以固定的率增加或減少",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§4.3 利息",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§4.4 薪俸税",
+                      "mark": "",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "程度三題目",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "多項選擇題",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "QBW_3ACh05_Q_Sol",
+          "mark": "",
+          "children": [
+            {
+              "name": "第 5 章 四邊形",
+              "mark": "",
+              "children": [
+                {
+                  "name": "程度一題目",
+                  "mark": "",
+                  "children": [
+                    {
+                      "name": "§5.2 平行四邊形",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§5.3 其他特殊四邊形的性質",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§5.4 與四邊形相關的演繹證明",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§5.5 中點定理及截線定理",
+                      "mark": "",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "程度二題目",
+                  "mark": "",
+                  "children": [
+                    {
+                      "name": "§5.2 平行四邊形",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§5.3 其他特殊四邊形的性質",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§5.4 與四邊形相關的演繹證明",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§5.5 中點定理及截線定理",
+                      "mark": "",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "程度三題目",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "多項選擇題",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

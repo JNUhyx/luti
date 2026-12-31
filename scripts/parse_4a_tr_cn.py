@@ -16,6 +16,7 @@ Chinese Pearson HKDSE Mathematics in Action (3E) 4A teacher resources:
   09 補底工作紙 (remedial): 51 unique TE sheets with inline worked equations & underlines
 """
 import collections
+import copy
 import hashlib
 import json
 import math
@@ -33,7 +34,8 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import fitz
 import parse_1a_tr as base
-from weixue_builder import ChapterBuilder, register_book_manifest, split_parts
+from weixue_builder import ChapterBuilder, register_book_manifest, split_parts, table_to_pt, text_to_pt
+from reviewed_4a_parts import apply_reviewed_parts
 
 BOOK_ID = "4A_TR_CN"
 BOOK_NAME = "培生 高中數學與生活【教师资源 中文版】 4A"
@@ -165,6 +167,9 @@ def _clean_text_core(s: str) -> tuple[str, list[str], bool]:
     s = base.DRAWING_TAG_RE.sub("", s)
     s = base.CHECK_TAG_RE.sub("", s)
     s = base.EQ_CHK_RE.sub("", s)
+    # Strip any multi-line split unclosed `[[DRAWING ...` / `...]]` fragments so zero bad_markers survive
+    s = re.sub(r"\[\[DRAWING[^\]]*$", "", s, flags=re.M)
+    s = re.sub(r"\[\[IMG:[^\]]*$", "", s, flags=re.M)
     s = s.replace("\t", " ")
     s = re.sub(r"[ \u00a0]+", " ", s).strip()
     s = re.sub(r"\s*\(\d+\s*marks?\)\s*$", "", s, flags=re.I).strip()
@@ -305,7 +310,7 @@ SEC_ORDER = list(SEC_TITLES.keys())
 
 Q_START_RE = base.Q_START_RE
 OPT_LINE_RE = base.OPT_LINE_RE
-TAG_RE = re.compile(r"\[\[[^\]]*\]\]")
+TAG_RE = re.compile(r"\[\[(?!NATIVETBL:)[^\]]*\]\]")
 BADGE_TAG_RE = re.compile(
     r"\[\[DRAWING(?:\s+(?:NF|非基礎|教師版||~\s*例題[^\]]*|由課本[^\]]*|由教學例題[^\]]*|"
     r"由即時練習[^\]]*|\d+\s*(?:\|\s*分數)?|進階\s*MCQ[^\]]*|MCQ\s*特訓班[^\]]*|"
@@ -402,10 +407,16 @@ def strip_mark_tokens(text: str, is_analysis: bool = False) -> str:
         return ""
     lines = []
     for ln in text.splitlines():
+        if not is_analysis and re.match(r"^\s*(?:評分標準|評分準則|情況\s*[12]\s*(?:附有|未附有))", ln):
+            break
         ln = re.sub(r"\t+(?:for\s+(?:both|each|all)|給(?:兩項|每項|所有|正確|任何)|可接受|或接受|全對|接受).*$", "", ln)
-        if re.match(r"^\s*(?:[1-9][AM](?:\s*[+,]\s*[1-9][AM])*|\(\d+\s*(?:marks?|分)\)|（\d+\s*分）|1M\s+for\b.*)\s*$", ln, re.I):
+        if re.match(r"^\s*(?:[1-9][AM](?:\s*[+,]\s*[1-9][AM])*|\(\d+\s*(?:marks?|分)\)|（\d+\s*分）|1M\s+for\b.*|1[AM]\s*(?:任何一項|給全部正確|必須顯示理由|可接受).*)\s*$", ln, re.I):
             continue
-        ln = re.sub(r"(?:\t+|\s+)[1-9][AM](?:\s*[+,]\s*[1-9][AM])*(?:\s+.*?(?:正確|接受|全對|給分))?\s*$", "", ln)
+        ln = re.sub(r"(?:\t+|\s+)\b[1-9]\s*[AM](?:\s*[+,]\s*[1-9]\s*[AM])*(?:\s*(?:必須顯示理由|或等價|任何一項\*?|給全部正確|給兩[項者](?:皆)?正確|全對|給分|可接受|給正確[^\n]*|給利用[^\n]*))?\]*\s*$", "", ln)
+        if not is_analysis:
+            ln = re.sub(r"\s+\b[1-9]\s*[AM](?:\s*[+,]\s*[1-9]\s*[AM])*\s*(?:任何一項\*?|給全部正確|必須顯示理由|給兩[項者](?:皆)?正確)?(?=\s|$|或|；|;)", " ", ln)
+            ln = re.sub(r"\s*(?:任何一項\*?|給全部正確|必須顯示理由)\s*", " ", ln)
+            ln = re.sub(r"(?<=[。])\s+[1-9]\s*$", "", ln)
         ln = re.sub(r"(?:\t+|\s+)[（(]\d+\s*(?:marks?|分)[)）]\s*$", "", ln, flags=re.I)
         if is_analysis:
             ln = re.sub(r"\s+[1-9][AM](?:\s*\+\s*[1-9][AM])*(?=\s*$)", "", ln)
@@ -515,8 +526,11 @@ def _replace_underlines(text: str) -> str:
 
 
 def _aligned_last_cand(s: str) -> str:
-    """Extract the final step of an aligned/cases block as a clean answer."""
+    """Extract the final step of an aligned/cases block as a clean answer (preserving bordered array tables & multi-line `或`/`及` roots!)."""
     t = s.strip()
+    # NEVER split a bordered KaTeX `\begin{array}{|c|...}\hline ...\end{array}` table on `\\`!
+    if r"\begin{array}" in t and r"\hline" in t:
+        return t if t.startswith("$") else f"$${t}$$"
     t = re.sub(r"^\$\$?\s*", "", t)
     t = re.sub(r"\s*\$\$?$", "", t)
     t = re.sub(r"\\begin\{aligned\}", "", t)
@@ -525,45 +539,251 @@ def _aligned_last_cand(s: str) -> str:
     t = re.sub(r"\\end\{cases\}", "", t)
     t = re.sub(r"\\begin\{array\}\{[^}]*\}", "", t)
     t = re.sub(r"\\end\{array\}", "", t)
-    subs = [x.strip() for x in t.split("\\\\") if x.strip()]
+    subs = [
+        x.strip() for x in t.split("\\\\")
+        if x.strip() and not re.fullmatch(r"[1-9][AM](?:\s*[+,]\s*[1-9][AM])*|\\hline", x.strip())
+    ]
     if not subs:
         return ""
-    cand = subs[-1]
-    cand = re.sub(r"^\s*[=&]+\s*", "", cand)
-    cand = re.sub(r"\s*[1-9][AM]\s*$", "", cand).strip()
-    cand = cand.rstrip("\\").strip()
-    if not cand:
-        return ""
-    m_cjk = re.search(r"[\u4e00-\u9fff]", cand)
-    if m_cjk and cand[: m_cjk.start()].strip():
-        math_part = cand[: m_cjk.start()].strip()
-        rest = re.sub(r"\s*[1-9][AM]\s*$", "", cand[m_cjk.start():]).strip()
-        return f"${math_part}$ {rest}".strip()
-    if cand.startswith("$") and cand.endswith("$") and len(cand) >= 2:
-        return cand
-    return f"${cand}$"
+    # If the final subline is a continuation (`或 -1.28 ...` / `及 ...` / `和 ...`), merge with preceding root subline!
+    chosen = [subs[-1]]
+    k = len(subs) - 1
+    while k > 0 and re.match(r"^(?:或|及|和|or\b|and\b)", chosen[0], re.I):
+        k -= 1
+        chosen.insert(0, subs[k])
+    formatted = []
+    for part in chosen:
+        cand = re.sub(r"^\s*[=&]+\s*", "", part)
+        cand = re.sub(r"\s*[1-9][AM](?:\s*[+,]\s*[1-9][AM])*(?:\s*(?:任何一項\*?|給全部正確|必須顯示理由))?\s*$", "", cand).strip()
+        cand = cand.rstrip("\\").strip()
+        if not cand:
+            continue
+        m_cjk = re.search(r"[\u4e00-\u9fff]", cand)
+        if m_cjk and cand[: m_cjk.start()].strip():
+            math_part = cand[: m_cjk.start()].strip()
+            rest = re.sub(r"\s*[1-9][AM]\s*$", "", cand[m_cjk.start():]).strip()
+            formatted.append(f"${math_part}$ {rest}".strip())
+        elif m_cjk:
+            # Leading Chinese conj like `或 -1.28 (準確至三位有效數字)`
+            m_lead = re.match(r"^((?:或|及|和)\s*)([-+]?\d[^\u4e00-\u9fff()]*)(.*)$", cand)
+            if m_lead:
+                formatted.append(f"{m_lead.group(1).strip()} ${m_lead.group(2).strip()}$ {m_lead.group(3).strip()}".strip())
+            else:
+                formatted.append(cand)
+        elif cand.startswith("$") and cand.endswith("$") and len(cand) >= 2:
+            formatted.append(cand)
+        else:
+            formatted.append(f"${cand}$")
+    return " ".join(formatted).strip()
 
 
-def _segment_answer(seg_text: str) -> str:
+_PREMISE_ONLY_RE = re.compile(
+    r"^(?:設\s|把\s|代入\s|考慮\s|利用\s|令\s|在\s*△|∵|因為|對於\s+.*[,，]\s*$|\.{2,}|\.$|\(?\d+\)?\s*$)"
+)
+
+
+def _clean_derived_ans_val(s: str) -> str:
+    s = (s or "").strip()
+    s = re.sub(r"^\s*(?:∴|因此[，,]?|故[，,]?|所以[，,]?|答案(?:是|為|[:：]))\s*", "", s).strip()
+    s = re.sub(r"(?:\s+)[1-9]\s*[AM](?:\s*[+,]\s*[1-9]\s*[AM])*(?:\s*(?:任何一項\*?|給全部正確|必須顯示理由))?\s*$", "", s).strip()
+    s = re.sub(r"(?<=[。])\s+[1-9]\s*$", "", s).strip()
+    s = re.sub(r"^\.{2,}\s*", "", s).strip()
+    # Unwrap single-number TE fill-in parens like `(3)` -> `3` or `$(3)$` -> `$3$` (never coordinates `(1, 2)`)
+    m_tp = re.fullmatch(r"\((-?\d+(?:\.\d+)?)\)", s)
+    if m_tp:
+        return m_tp.group(1)
+    m_tp2 = re.fullmatch(r"\$\((-?\d+(?:\.\d+)?)\)\$", s)
+    if m_tp2:
+        return m_tp2.group(1)
+    return s
+
+
+def _stitch_conclusion(lines: list[str], idx: int, base_str: str) -> str:
+    res = base_str.strip()
+    j = idx + 1
+    while j < len(lines) and j <= idx + 2 and re.search(r"[，,、：:；;]$|(?:及|和|與|或|為)$", res):
+        nxt = re.sub(r"^\s*(?:∴|因此[，,]?|故[，,]?|所以[，,]?)\s*", "", lines[j]).strip()
+        if not nxt or re.match(r"^(?:∵|設\s|把\s|評分|情況)", nxt):
+            break
+        res = (res + " " + nxt).strip() if (res[-1] in "及和與或為" and not nxt.startswith(("(", "（"))) else (res + nxt).strip()
+        j += 1
+    return _clean_derived_ans_val(res)
+
+
+def _extract_multi_value_ans(lines: list[str], stem_hint: str) -> str | None:
+    if not stem_hint or not lines:
+        return None
+    flat_lines = []
+    for ln in lines:
+        cleaned = _replace_underlines(ln)
+        if "\\begin{aligned}" in cleaned or "\\\\" in cleaned:
+            inner = re.sub(r"^\$\$?\s*|\s*\$\$?$", "", cleaned)
+            inner = re.sub(r"\\begin\{aligned\}|\\end\{aligned\}", "", inner)
+            for sub in inner.split("\\\\"):
+                ss = sub.strip()
+                if ss:
+                    flat_lines.append(f"${ss}$" if ("\\" in ss or "^" in ss or "_" in ss) and not ss.startswith("$") else ss)
+        else:
+            flat_lines.append(cleaned)
+    joined = "\n".join(flat_lines)
+
+    # 1. 商式 + 餘式
+    if re.search(r"商式\s*[及和與]\s*餘式", stem_hint):
+        q_val, r_val = None, None
+        for ln in reversed(flat_lines):
+            mq = re.search(r"商式\s*=?\s*([^\n，,；;]+)", ln)
+            if mq and not q_val and "餘式" not in mq.group(1):
+                q_val = _clean_derived_ans_val(mq.group(1).strip().rstrip("。"))
+            elif mq and not q_val and "餘式" in mq.group(1):
+                q_part, _, r_part = mq.group(1).partition("餘式")
+                q_val = _clean_derived_ans_val(q_part.strip().rstrip("，,；;。"))
+                if not r_val:
+                    r_val = _clean_derived_ans_val(r_part.lstrip("=：: ").strip().rstrip("。"))
+            mr = re.search(r"餘式\s*=?\s*([^\n，,；;]+)", ln)
+            if mr and not r_val:
+                r_val = _clean_derived_ans_val(mr.group(1).strip().rstrip("。"))
+        if q_val and r_val:
+            return f"商式 $= {q_val.strip('$')}$，餘式 $= {r_val.strip('$')}$"
+
+    # 2. H.C.F. + L.C.M.
+    if re.search(r"H\.?C\.?F\.?\s*[及和與]\s*L\.?C\.?M\.?", stem_hint, re.I):
+        h_val, l_val = None, None
+        for idx_l in range(len(flat_lines) - 1, -1, -1):
+            ln = flat_lines[idx_l]
+            if not h_val and re.search(r"H\.?C\.?F\.?", ln, re.I):
+                mh = re.search(r"H\.?C\.?F\.?\s*=\s*([^\n；;]+)", ln, re.I)
+                if mh:
+                    raw_h = re.split(r"\s+L\.?C\.?M\.?", mh.group(1), maxsplit=1)[0]
+                    h_val = _clean_derived_ans_val(raw_h.strip().rstrip("。，,"))
+                else:
+                    for k_n in range(idx_l + 1, min(len(flat_lines), idx_l + 5)):
+                        nxt = flat_lines[k_n]
+                        if re.search(r"L\.?C\.?M\.?", nxt, re.I):
+                            break
+                        if "=" in nxt and "\\end{" not in nxt and "\\begin{" not in nxt and "。" not in nxt:
+                            h_val = _clean_derived_ans_val(nxt.split("=")[-1].strip().strip("$").rstrip("。，,"))
+            if not l_val and re.search(r"L\.?C\.?M\.?", ln, re.I):
+                ml = re.search(r"L\.?C\.?M\.?\s*=\s*([^\n；;]+)", ln, re.I)
+                if ml and "\\end{" not in ml.group(1):
+                    l_val = _clean_derived_ans_val(ml.group(1).strip().rstrip("。，,"))
+                else:
+                    for k_n in range(idx_l + 1, min(len(flat_lines), idx_l + 5)):
+                        nxt = flat_lines[k_n]
+                        if "=" in nxt and "\\end{" not in nxt and "\\begin{" not in nxt and "。" not in nxt:
+                            l_val = _clean_derived_ans_val(nxt.split("=")[-1].strip().strip("$").rstrip("。，,"))
+        if h_val and l_val and "\\end{" not in h_val and "\\end{" not in l_val:
+            return f"$\\text{{H.C.F.}} = {h_val.strip('$')}$，$\\text{{L.C.M.}} = {l_val.strip('$')}$"
+
+    # 3. 斜率 / x 截距 / y 截距 multi-ask
+    if re.search(r"(?:斜率.*截距|x\s*截距\s*[及和與]\s*y\s*截距)", stem_hint, re.I):
+        picks = []
+        want_slope = "斜率" in stem_hint
+        want_x = bool(re.search(r"x\s*截距", stem_hint, re.I))
+        want_y = bool(re.search(r"y\s*截距", stem_hint, re.I))
+        for want, label, rx in [
+            (want_slope, "斜率", r"(?:斜率)\s*=\s*([^\n，,；;。]+)"),
+            (want_x, "$x$ 截距", r"(?:x\s*截距)\s*=\s*([^\n，,；;。]+)"),
+            (want_y, "$y$ 截距", r"(?:y\s*截距)\s*=\s*([^\n，,；;。]+)"),
+        ]:
+            if not want:
+                continue
+            val = None
+            for idx_l in range(len(flat_lines) - 1, -1, -1):
+                ln = flat_lines[idx_l]
+                m = re.search(rx, ln, re.I)
+                if m:
+                    cand = _clean_derived_ans_val(m.group(1))
+                    if cand and not re.search(r"-\s*\\frac\{[ABC]\}", cand) and "的" not in cand:
+                        # If cand is chained `= expr1 = final`, keep the final value after last `=`
+                        if "=" in cand:
+                            cand = cand.split("=")[-1].strip()
+                        val = _clean_derived_ans_val(cand)
+                        break
+                elif label.replace("$", "") in ln and idx_l + 1 < len(flat_lines):
+                    nxt_c = _clean_derived_ans_val(flat_lines[idx_l + 1].lstrip("= "))
+                    if nxt_c and re.fullmatch(r"\$?[-\d\\frac\{\}\(\)\.\s]+\$?", nxt_c):
+                        val = _clean_derived_ans_val(nxt_c)
+                        break
+            if val:
+                picks.append(f"{label} $= {val.strip('$')}$")
+        if len(picks) >= 2:
+            return "，".join(picks)
+
+    # 4. Two named unknowns: 求 a 及 b / 求 p 和 q / 求 m, n / 求 A 和 B
+    m2 = re.search(r"(?:求|寫出|找出)\s*([a-zA-Zαβ])\s*[及和與、,]\s*([a-zA-Zαβ])(?:\s*的值)?", stem_hint)
+    if m2 and m2.group(1) != m2.group(2) and m2.group(1) not in ("x", "y"):
+        v1, v2 = m2.group(1), m2.group(2)
+        found = {}
+        for v in (v1, v2):
+            v_rx = re.compile(rf"(?<![A-Za-z\\]){re.escape(v)}\s*=\s*([^=,\n；;。]+)")
+            for ln in reversed(flat_lines):
+                if re.match(r"^(?:設|把|當|若|已知)", ln):
+                    continue
+                ms = list(v_rx.finditer(ln))
+                if ms:
+                    cand = _clean_derived_ans_val(ms[-1].group(1).strip().replace("$", "").strip())
+                    # Must be a resolved value (contains a digit or \sqrt or \pi, no Chinese prose/punctuation, not in the other var)
+                    if (
+                        cand
+                        and re.search(r"\d|\\sqrt|\\pi", cand)
+                        and len(cand) <= 45
+                        and "\\end{" not in cand
+                        and "\\begin{" not in cand
+                        and "...." not in cand
+                        and not re.search(r"[，。；：、]|[\u4e00-\u9fff]{2,}", cand)
+                        and not re.search(rf"(?<![A-Za-z\\]){re.escape(v2 if v == v1 else v1)}(?![A-Za-z])", cand)
+                    ):
+                        found[v] = cand
+                        break
+        if v1 in found and v2 in found:
+            return f"${v1} = {found[v1]}$，${v2} = {found[v2]}$"
+    return None
+
+
+def _segment_answer(seg_text: str, stem_hint: str = "") -> str:
     """Derive a clean final answer from one Chinese/English solution segment."""
     lines = [ln.strip() for ln in seg_text.splitlines() if ln.strip()]
     if not lines:
         return ""
+    # Drop trailing HKDSE grading rubrics before picking answer
+    cut = len(lines)
+    for i, ln in enumerate(lines):
+        if re.match(r"^(?:評分標準|評分準則|情況\s*[12]\s*(?:附有|未附有))", ln):
+            cut = i
+            break
+    if cut > 0:
+        lines = lines[:cut]
+    if not lines:
+        return ""
+    # Check multi-value ask (商式+餘式, H.C.F.+L.C.M., 2 unknowns, slope+intercepts) first!
+    multi = _extract_multi_value_ans(lines, stem_hint)
+    if multi:
+        return multi
     ul_idx = [i for i, ln in enumerate(lines) if "\\underline{" in ln]
     if ul_idx:
         li = ul_idx[-1]
-        ans = _replace_underlines(lines[li])
+        raw_ul = lines[li]
+        # If multiple \\-sublines in the underlined aligned block carry \underline{}, preserve all underlined sublines!
+        if "\\\\" in raw_ul:
+            inner_u = re.sub(r"^\$\$?\s*|\s*\$\$?$", "", raw_ul.strip())
+            inner_u = re.sub(r"\\begin\{aligned\}|\\end\{aligned\}", "", inner_u)
+            usubs = [x.strip() for x in inner_u.split("\\\\") if x.strip()]
+            ul_subs = [x for x in usubs if "\\underline{" in x]
+            if len(ul_subs) >= 2:
+                joined_u = _aligned_last_cand(_replace_underlines(" \\\\ ".join(ul_subs)))
+                if joined_u:
+                    return _clean_derived_ans_val(joined_u)
+        ans = _replace_underlines(raw_ul)
         _m_eq = re.fullmatch(r"\$\s*=\s*(.+?)\s*\$", ans.strip())
         if _m_eq:
             ans = f"${_m_eq.group(1)}$"
         else:
             ans = re.sub(r"^\s*\$\s*=\s*", "$", ans)
             ans = re.sub(r"^\s*[=∴∵]\s*", "", ans).strip()
-        # Underlined line is the last step of a whole aligned block: answer is that step only
         if "\\begin{aligned}" in ans or "\\\\" in ans:
             _cand = _aligned_last_cand(ans)
             if _cand:
-                return _cand
+                return _clean_derived_ans_val(_cand)
         for nxt in lines[li + 1: li + 3]:
             if re.match(r"^(?:∴|因此|故|所以|它是|該數是)", nxt) and ("是" in nxt or "為" in nxt):
                 tail = re.sub(r"^\s*(?:∴|因此[，,]?|故[，,]?|所以[，,]?)\s*", "", nxt)
@@ -572,30 +792,41 @@ def _segment_answer(seg_text: str) -> str:
                 if tail and len(tail) <= 24:
                     ans = f"{ans}；{tail}"
                 break
-        return ans
-    # Check multiline aligned/latex block ending with "= ans" or final line inside $...$
-    last = lines[-1]
+        return _stitch_conclusion(lines, li, ans)
+    # Search backwards for a conclusion line (`∴` / `因此` / `故` / `所以`) before falling back
+    for li in range(len(lines) - 1, -1, -1):
+        ln = lines[li]
+        if re.match(r"^(?:∴|因此|所以|故)", ln):
+            cleaned_c = re.sub(r"^\s*(?:∴|因此[，,]?|故[，,]?|所以[，,]?)\s*", "", ln).strip()
+            if "\\begin{aligned}" in cleaned_c or "\\\\" in cleaned_c:
+                _cand = _aligned_last_cand(cleaned_c)
+                if _cand:
+                    return _clean_derived_ans_val(_cand)
+            return _stitch_conclusion(lines, li, cleaned_c)
+    # Pick last non-premise line if possible
+    non_prem_idxs = [i for i, ln in enumerate(lines) if not _PREMISE_ONLY_RE.match(ln) and not ln.endswith(("可得：", "可得:"))]
+    last_i = non_prem_idxs[-1] if non_prem_idxs else len(lines) - 1
+    last = lines[last_i]
     if last.startswith("$") and last.endswith("$") and "\\\\" in last:
         _cand = _aligned_last_cand(last)
         if _cand:
-            return _cand
+            return _clean_derived_ans_val(_cand)
     plain_first = re.sub(r"\$[^$]*\$", " ", lines[0])
-    # Guard: a first line starting with ∵/因為 is the premise, never the answer
-    # (e.g. "∵ 方程 ... 有兩個相異實根。∴ Δ>0 ... ∴ k<49/24" must yield the last line).
+    # Guard: a first line starting with ∵/因為/把/對於 is the premise, never the answer
     if (
         len(lines) >= 2
         and len(plain_first.strip()) <= 50
+        and not _PREMISE_ONLY_RE.match(lines[0])
+        and not lines[0].endswith(("可得：", "可得:", "，", ","))
         and not re.match(r"^\s*(?:\([a-z]+\))?\s*(?:∵|因為)", lines[0])
         and "\\begin{aligned}" not in lines[0]
         and "\\\\" not in lines[0]
         and re.match(r"^(?:對於|∵|設|由|根據|利用|∴|因為)", lines[1])
     ):
-        # Multi-conclusion sub-part (e.g. "(i) 寫出 A 和 B 的坐標" with two ∴ lines):
-        # join all ∴ conclusions instead of returning only the first working line.
         _concl = [re.sub(r"^∴\s*", "", ln).rstrip("。") for ln in lines[1:] if ln.startswith("∴")]
         if len(_concl) >= 2 and "=" in lines[0]:
-            return "；".join(_concl[:4])
-        return re.sub(r"^\s*\([a-z]\)\s*", "", lines[0]).strip()
+            return _clean_derived_ans_val("；".join(_concl[:4]))
+        return _clean_derived_ans_val(re.sub(r"^\s*\([a-z]\)\s*", "", lines[0]).strip())
 
     def _strip_lead_eq(s: str) -> str:
         s = re.sub(r"^\s*\$\s*=\s*", "$", s)
@@ -607,14 +838,14 @@ def _segment_answer(seg_text: str) -> str:
         line = re.sub(r"^\s*(?:答案(?:是|為|[:：])|∴|因此[，,]?|故[，,]?|所以[，,]?)\s*", "", line).strip()
         res = _strip_lead_eq(line)
         if "\\begin{aligned}" in res or "\\\\" in res:
-            return _aligned_last_cand(res) or res
-        return res
+            return _clean_derived_ans_val(_aligned_last_cand(res) or res)
+        return _clean_derived_ans_val(res)
     last = re.sub(r"^\s*\([a-z]\)\s*", "", last).strip()
     last = re.sub(r"^\s*(?:答案(?:是|為|[:：])|∴|因此[，,]?|故[，,]?|所以[，,]?)\s*", "", last).strip()
     res = _strip_lead_eq(last)
     if "\\begin{aligned}" in res or "\\\\" in res:
-        return _aligned_last_cand(res) or res
-    return res
+        return _clean_derived_ans_val(_aligned_last_cand(res) or res)
+    return _stitch_conclusion(lines, last_i, res)
 
 
 _ROMAN_LINE_RE = re.compile(r"(?m)^[ \t]*\((i{1,3}|iv|v)\)[ \t]*")
@@ -668,7 +899,7 @@ def derive_answer(seg_text: str, stem_clean: str) -> str:
     if not seg_text or not seg_text.strip():
         return ""
     cleaned_probe, _, _ = clean_text_4a_cn(seg_text)
-    _, stem_parts = split_parts(stem_clean or "")
+    stem_pfx, stem_parts = split_parts(stem_clean or "")
     if stem_parts:
         _, seg_parts = split_parts(cleaned_probe)
         _stem_labels = {lbl for lbl, _ in stem_parts}
@@ -687,11 +918,11 @@ def derive_answer(seg_text: str, stem_clean: str) -> str:
         parts_out = []
         for lbl, _seg in stem_parts:
             raw_seg = raw_segs.get(lbl, "")
-            a = _segment_answer(raw_seg) if raw_seg else ""
+            a = _segment_answer(raw_seg, stem_hint=(stem_pfx + " " + _seg).strip()) if raw_seg else ""
             parts_out.append(f"({lbl}) {a}".rstrip() if a else f"({lbl})")
         if any(re.sub(r"^\([a-z]\)\s*", "", p).strip() for p in parts_out) or raw_segs:
             return "\n".join(parts_out)
-    return _segment_answer(seg_text)
+    return _segment_answer(seg_text, stem_hint=stem_clean or "")
 
 
 def _normalize_ans_parts(stem_txt: str, ans_txt: str) -> str:
@@ -732,6 +963,10 @@ def _fill_ans_from_sol(stem_txt: str, ans_txt: str, sol_txt: str) -> str:
         return ans_txt
     _, ans_parts = split_parts(ans_txt) if ans_txt else (ans_txt, [])
     ans_map = {lbl: re.sub(r"^\([a-z]\)\s*", "", seg).strip() for lbl, seg in ans_parts}
+    if not ans_map and ans_txt:
+        _m_single = re.match(r"^\s*\(([a-z])\)\s*([\s\S]+)$", ans_txt.strip())
+        if _m_single and not re.search(r"(?m)^\s*\([a-z]\)", _m_single.group(2)):
+            ans_map[_m_single.group(1)] = _m_single.group(2).strip()
     _, sol_parts = split_parts(sol_txt)
     sol_map = {lbl: re.sub(r"^\([a-z]\)\s*", "", seg).strip() for lbl, seg in sol_parts}
 
@@ -751,7 +986,10 @@ def _fill_ans_from_sol(stem_txt: str, ans_txt: str, sol_txt: str) -> str:
     for lbl, _seg in stem_parts:
         cur = ans_map.get(lbl, "")
         if not cur and sol_map.get(lbl):
-            derived = _segment_answer(sol_map[lbl])
+            if "[[NATIVETBL:" in sol_map[lbl]:
+                derived = "\n".join(re.findall(r"\[\[NATIVETBL:\d+\]\]", sol_map[lbl]))
+            else:
+                derived = _segment_answer(sol_map[lbl], stem_hint=_seg)
             if derived:
                 cur = derived
                 changed = True
@@ -796,8 +1034,340 @@ def match_text_of(raw: str) -> str:
     return TAG_RE.sub("", raw).strip()
 
 
+# ---------------------------------------------------------------------------
+# Native Weixue Portable Text Table Registry (`_type: "table"` via table_to_pt)
+# ---------------------------------------------------------------------------
+_TABLE_REGISTRY: dict[str, dict] = {}
+_TABLE_SEQ = 0
+_NATIVE_TBL_RE = re.compile(r"\[\[NATIVETBL:(\d+)\]\]")
+
+
+def _register_native_table(rows: list[list[str]], header_rows: int = 1, header_cols: int = 1, spans=None) -> str:
+    global _TABLE_SEQ
+    _TABLE_SEQ += 1
+    tid = str(_TABLE_SEQ)
+    cleaned = []
+    for r in rows:
+        cr = []
+        for c in r:
+            s = (c or "").replace("\n", " ").strip()
+            if s:
+                s, _, _ = clean_text_4a_cn(s, strip_underline=True)
+            cr.append(s)
+        cleaned.append(cr)
+    _TABLE_REGISTRY[tid] = {
+        "rows": cleaned,
+        "header_rows": header_rows,
+        "header_cols": header_cols,
+        "spans": spans or {},
+    }
+    return f"[[NATIVETBL:{tid}]]"
+
+
+def _table_plain_summary(tid: str) -> str:
+    spec = _TABLE_REGISTRY.get(tid)
+    if not spec:
+        return ""
+    return " ; ".join(" ".join(c for c in r if c) for r in spec["rows"] if any(r))
+
+
+def _materialize_table_blocks(blocks: list, qid: str, field: str) -> list:
+    if not isinstance(blocks, list):
+        return blocks
+    out = []
+    tbl_idx = 0
+    for bi, blk in enumerate(blocks):
+        if not isinstance(blk, dict) or blk.get("_type") != "block":
+            out.append(blk)
+            continue
+        ch = blk.get("children") or []
+        raw_joined = "".join(c.get("text", "") for c in ch if isinstance(c, dict) and c.get("_type") == "span")
+        if "[[NATIVETBL:" not in raw_joined:
+            out.append(blk)
+            continue
+        # Rebuild full line text (preserving inline latexFormula if any appeared alongside the marker)
+        pieces = []
+        for c in ch:
+            if not isinstance(c, dict):
+                continue
+            if c.get("_type") == "span":
+                pieces.append(c.get("text", ""))
+            elif c.get("_type") == "latexFormula":
+                pieces.append(f"${c.get('latex', '')}$")
+        full_line = "".join(pieces)
+        parts = _NATIVE_TBL_RE.split(full_line)
+        for pi, seg in enumerate(parts):
+            if pi % 2 == 0:
+                seg_s = seg.strip()
+                if seg_s:
+                    out.extend(text_to_pt(seg_s, f"{qid}_{field}_tb{bi}_{pi}"))
+            else:
+                spec = _TABLE_REGISTRY.get(seg)
+                if spec:
+                    tbl_idx += 1
+                    out.append(
+                        table_to_pt(
+                            spec["rows"],
+                            f"{qid}_{field}_t{tbl_idx}",
+                            header_rows=spec["header_rows"],
+                            header_cols=spec["header_cols"],
+                            spans=spec["spans"] or None,
+                        )
+                    )
+    return out
+
+
+def _materialize_item_tables(it: dict, qid: str):
+    it["content"] = _materialize_table_blocks(it.get("content", []), qid, "content")
+    for si, sq in enumerate(it.get("exercise", {}).get("item_list", []), 1):
+        sq["text"] = _materialize_table_blocks(sq.get("text", []), qid, f"sq{si}_text")
+        if isinstance(sq.get("answer"), list):
+            sq["answer"] = _materialize_table_blocks(sq.get("answer", []), qid, f"sq{si}_ans")
+        sq["analysis"] = _materialize_table_blocks(sq.get("analysis", []), qid, f"sq{si}_ana")
+        for oi, opt in enumerate(sq.get("options") or [], 1):
+            t_blocks = _materialize_table_blocks(opt.get("text", []), qid, f"sq{si}_opt{oi}")
+            opt["text"] = t_blocks
+            opt["text_json"] = t_blocks
+        for pf in ("plain_text", "search_text"):
+            if pf in sq and isinstance(sq[pf], str) and "[[NATIVETBL:" in sq[pf]:
+                sq[pf] = _NATIVE_TBL_RE.sub(lambda m: _table_plain_summary(m.group(1)), sq[pf]).strip()
+
+
+_RUBRIC_CELL_RE = re.compile(
+    r"^\s*(?:[1-9][AM](?:\s*[+,]\s*[1-9][AM])*(?:\s*(?:給全部正確|給兩[項者](?:皆)?正確|全對|可接受|必須顯示理由|任何一項\*?|給正確[^\n]*|給利用[^\n]*))?|[（(]\d+\s*(?:marks?|分)[)）])\s*$",
+    re.I,
+)
+
+
+def _strip_cell_rubric(s: str) -> str:
+    if not s:
+        return ""
+    if _RUBRIC_CELL_RE.match(s):
+        return ""
+    return re.sub(
+        r"(?:\s+)[1-9][AM](?:\s*[+,]\s*[1-9][AM])*\s*(?:給全部正確|給兩[項者](?:皆)?正確|全對|可接受|必須顯示理由|任何一項\*?)\s*$",
+        "",
+        s,
+    ).strip()
+
+
+def _reconstruct_merged_headers(rows: list[list[str]]) -> tuple[list[list[str]], int, int, dict]:
+    """Reconstruct merged multi-row header layouts (colspan/rowspan) when docx_extract outputs ragged header rows."""
+    if len(rows) < 2:
+        return rows, 1, 1, {}
+    r0 = rows[0]
+    r1 = rows[1]
+    # Pattern A: Polynomial coefficients table — row 0 has '係數', row 1 has x^3/x^2/x or x^4/x^3/x^2/x
+    if (
+        len(rows) >= 3
+        and any("係數" in c for c in r0)
+        and len(r1) > len(r0)
+        and any(("x^" in c or "x$" in c or "x{" in c) for c in r1)
+    ):
+        ci_coef = next(i for i, c in enumerate(r0) if "係數" in c)
+        k = sum(1 for c in r1 if c.strip())
+        if k >= 2 and len(r0) + (k - 1) == len(r1):
+            exp_r0 = list(r0[:ci_coef + 1]) + [""] * (k - 1) + list(r0[ci_coef + 1:])
+            width = len(exp_r0)
+            out = [exp_r0, list(r1) + [""] * (width - len(r1))]
+            for r in rows[2:]:
+                out.append(list(r) + [""] * (width - len(r)))
+            spans = {(0, ci_coef): (1, k)}
+            for c in range(width):
+                if c < ci_coef or c >= ci_coef + k:
+                    if not out[1][c]:
+                        spans[(0, c)] = (2, 1)
+            return out, 2, 1, spans
+    # Pattern B: Slope / y-intercept / intersections table — row 0 has '斜率', 'y 截距', '交點數目'
+    if (
+        len(rows) >= 3
+        and any("斜率" in c for c in r0)
+        and any("交點數目" in c for c in r0)
+        and len(r1) == len(r0) + 4
+    ):
+        ci_m = next(i for i, c in enumerate(r0) if "斜率" in c)
+        exp_r0 = list(r0[:ci_m]) + ["斜率", "", "y 截距", "", "交點數目", "", ""]
+        if len(exp_r0) == len(r1):
+            width = len(exp_r0)
+            out = [exp_r0, list(r1)]
+            for r in rows[2:]:
+                out.append(list(r) + [""] * (width - len(r)))
+            spans = {
+                (0, ci_m): (1, 2),
+                (0, ci_m + 2): (1, 2),
+                (0, ci_m + 4): (1, 3),
+            }
+            for c in range(ci_m):
+                if not out[1][c]:
+                    spans[(0, c)] = (2, 1)
+            return out, 2, 1, spans
+    # Pattern C: Nature of roots table — row 0 ends with '根的性質', row 1 adds 3 sub-headers
+    if (
+        len(rows) >= 3
+        and any("根的性質" in c for c in r0)
+        and len(r1) == len(r0) + 2
+    ):
+        ci_nat = next(i for i, c in enumerate(r0) if "根的性質" in c)
+        exp_r0 = list(r0[:ci_nat + 1]) + ["", ""] + list(r0[ci_nat + 1:])
+        if len(exp_r0) == len(r1):
+            width = len(exp_r0)
+            out = [exp_r0, list(r1)]
+            for r in rows[2:]:
+                out.append(list(r) + [""] * (width - len(r)))
+            spans = {(0, ci_nat): (1, 3)}
+            for c in range(width):
+                if c < ci_nat or c >= ci_nat + 3:
+                    if not out[1][c]:
+                        spans[(0, c)] = (2, 1)
+            return out, 2, 1, spans
+    return rows, 0, 0, {}
+
+
+def _trim_and_register_table(padded: list[list[str]], spans: dict | None = None, hr: int = 0, hc: int = 0) -> str:
+    # Drop trailing pure marking-scheme rubric columns (e.g. `1A 給全部正確`, `2A`)
+    max_cols = len(padded[0]) if padded else 0
+    while max_cols > 1:
+        col_vals = [r[-1] for r in padded if r[-1]]
+        if col_vals and all(_RUBRIC_CELL_RE.match(v) for v in col_vals):
+            padded = [r[:-1] for r in padded]
+            max_cols -= 1
+            if spans:
+                spans = {k: v for k, v in spans.items() if k[1] + v[1] <= max_cols}
+        else:
+            break
+    # Drop leading/trailing all-empty columns (only when no spans reference them)
+    if not spans:
+        while max_cols > 1 and all(not r[0] for r in padded):
+            padded = [r[1:] for r in padded]
+            max_cols -= 1
+        while max_cols > 1 and all(not r[-1] for r in padded):
+            padded = [r[:-1] for r in padded]
+            max_cols -= 1
+    else:
+        while max_cols > 1 and all(not r[0] for r in padded):
+            padded = [r[1:] for r in padded]
+            max_cols -= 1
+            spans = {(rr, cc - 1): v for (rr, cc), v in spans.items() if cc > 0}
+        while max_cols > 1 and all(not r[-1] for r in padded):
+            padded = [r[:-1] for r in padded]
+            max_cols -= 1
+            spans = {k: v for k, v in spans.items() if k[1] + v[1] <= max_cols}
+    if max_cols < 2:
+        return "\n".join(r[0] for r in padded if r[0])
+    # Clean any inline rubric tail inside data cells
+    padded = [[_strip_cell_rubric(c) for c in r] for r in padded]
+    if not hr:
+        c00 = padded[0][0].strip()
+        if len(padded) == 2 and re.match(r"^(?:[xtnNa]|x\s*[–-]\s*a|mx\s*[–-]\s*n|直線|t\s*\(|a\s*\()", c00, re.I):
+            hr, hc = 1, 1
+        elif not c00:
+            hr, hc = 1, 1
+        elif re.match(r"^(?:多項式|二次方程|直線|斜率|開口方向|項目|組別)", c00):
+            hr, hc = 1, 0
+        else:
+            hr, hc = 1, 1 if len(padded) <= 3 else 0
+    return _register_native_table(padded, header_rows=hr, header_cols=hc, spans=spans or None)
+
+
 def _table_text(blk: dict) -> str:
-    return "\n".join(" | ".join(c.replace("\n", " ").strip() for c in r) for r in blk.get("rows") or [])
+    rows = blk.get("rows") or []
+    if not rows:
+        return ""
+    # 0. Single-row layout table holding paired `(a) <img/text> | (b) <img/text>` (e.g. qb_qb_15_07):
+    #    preserve each subpart label paired with its image on separate lines!
+    if len(rows) == 1:
+        raw_cells = [(c or "").replace("\n", " ").strip() for c in rows[0]]
+        lbl_idxs = [ci for ci, c in enumerate(raw_cells) if re.match(r"^\([a-f]\)(?:\s|$)", c)]
+        if len(lbl_idxs) >= 2:
+            lines_out = []
+            for li, start_ci in enumerate(lbl_idxs):
+                end_ci = lbl_idxs[li + 1] if li + 1 < len(lbl_idxs) else len(raw_cells)
+                seg = " ".join(c for c in raw_cells[start_ci:end_ci] if c).strip()
+                if seg:
+                    lines_out.append(seg)
+            return "\n".join(lines_out)
+    # Extract any embedded [[IMG:...]] / [[DRAWING...]] tags out of table cells so the grid stays pure data
+    extra_media = []
+    cleaned_rows = []
+    for r in rows:
+        cr = []
+        for c in r:
+            cs = (c or "").replace("\n", " ").strip()
+            for im in re.findall(r"\[\[IMG:[^\]]+\]\]", cs):
+                extra_media.append(im)
+            cs = re.sub(r"\[\[(?:IMG|DRAWING)[^\]]*\]\]", "", cs).strip()
+            cr.append(cs)
+        if any(cr):
+            cleaned_rows.append(cr)
+    if not cleaned_rows:
+        return "\n".join(extra_media)
+    # 1. Detect 2-column question-part layout table (e.g. BasicWS 1.1 Q5: `(a) ... | (b) ...` / `(c) ... | (d) ...`)
+    #    where cells hold independent sub-questions rather than a data table -> flatten into paragraphs!
+    non_empty_cells = [c for r in cleaned_rows for c in r if c]
+    if non_empty_cells and sum(1 for c in non_empty_cells if re.match(r"^\([a-f]\)\s+\S", c)) >= 2:
+        if all(re.match(r"^\([a-f]\)\s+\S", c) or re.search(r"有理數|無理數|____", c) for c in non_empty_cells):
+            lines_out = []
+            for r in cleaned_rows:
+                for c in r:
+                    if c:
+                        lines_out.append(c)
+            if extra_media:
+                lines_out.extend(extra_media)
+            return "\n".join(lines_out)
+    # 2. Detect single-row/trivial layout fragment like `['(d)', '']`
+    if len(cleaned_rows) == 1:
+        line = " ".join(c for c in cleaned_rows[0] if c).strip()
+        if extra_media:
+            return (line + "\n" + "\n".join(extra_media)).strip()
+        return line
+    # 3. Strip lone question-number prefix in top-left cell (e.g. `2.` in LessonWS_4A05_Ans_c) when col 0 is blank below
+    if (
+        len(cleaned_rows[0]) >= 3
+        and re.fullmatch(r"\d{1,3}\.", cleaned_rows[0][0])
+        and all(len(r) == 0 or not r[0] for r in cleaned_rows[1:])
+    ):
+        cleaned_rows[0] = [""] + cleaned_rows[0][1:]
+    # 4. Reconstruct merged multi-row headers (Pattern A/B/C) BEFORE padding uneven rows!
+    merged_rows, m_hr, m_hc, m_spans = _reconstruct_merged_headers(cleaned_rows)
+    if m_spans:
+        tok = _trim_and_register_table(merged_rows, spans=m_spans, hr=m_hr, hc=m_hc)
+        return ("\n".join([tok] + extra_media)).strip()
+    max_cols = max(len(r) for r in cleaned_rows)
+    padded = [r + [""] * (max_cols - len(r)) for r in cleaned_rows]
+    # Trim leading all-empty columns BEFORE checking for `(a)` / `(b)` leading subpart labels!
+    while max_cols > 1 and all(not r[0] for r in padded):
+        padded = [r[1:] for r in padded]
+        max_cols -= 1
+    # 5. Detect side-by-side `(a)` & `(b)` sub-tables in one Word table (e.g. BasicWS 3.1 Q3) -> split into TWO native tables!
+    if (
+        max_cols >= 6
+        and re.fullmatch(r"\(a\)", padded[0][0])
+        and all(not r[0] for r in padded[1:])
+    ):
+        b_col = next((ci for ci in range(2, max_cols - 1) if re.fullmatch(r"\(b\)", padded[0][ci]) and all(not r[ci] for r in padded[1:])), None)
+        if b_col is not None:
+            left_rows = [r[1:b_col] for r in padded]
+            right_rows = [r[b_col + 1:] for r in padded]
+            tok_a = _trim_and_register_table(left_rows)
+            tok_b = _trim_and_register_table(right_rows)
+            parts_out = [f"(a) {tok_a}".strip(), f"(b) {tok_b}".strip()] + extra_media
+            return "\n".join(p for p in parts_out if p)
+    # Check if col 0 holds ONLY a single leading subpart label like `(a)`/`(b)` at (0,0) with blank below -> pull label outside!
+    lead_lbl = ""
+    if max_cols >= 3 and re.fullmatch(r"\([a-f]\)", padded[0][0]) and all(not r[0] for r in padded[1:]):
+        lead_lbl = padded[0][0]
+        padded = [r[1:] for r in padded]
+        max_cols -= 1
+    tok = _trim_and_register_table(padded)
+    parts_out = []
+    if lead_lbl and tok:
+        parts_out.append(f"{lead_lbl} {tok}")
+    elif lead_lbl:
+        parts_out.append(lead_lbl)
+    elif tok:
+        parts_out.append(tok)
+    parts_out.extend(extra_media)
+    return "\n".join(parts_out)
 
 
 def _expand_mcq_group_tables(blocks: list[dict], group_headers) -> list[dict]:
@@ -924,6 +1494,41 @@ def _split_two_col_paras(blocks: list[dict]) -> list[dict]:
     return out
 
 
+def _extract_table_mcq_opts(blk: dict) -> dict | None:
+    """If a Word table encodes MCQ choices (rows starting with A., B., C., D.), extract clean 4-option dict."""
+    rows = blk.get("rows") or []
+    if len(rows) < 4:
+        return None
+    hdr = None
+    data_rows = rows
+    c0_first = match_text_of(rows[0][0]) if rows[0] else ""
+    if not re.match(r"^A\.$", c0_first):
+        hdr = [match_text_of(c).replace("\n", " ").strip() for c in rows[0]]
+        data_rows = rows[1:]
+    if len(data_rows) != 4:
+        return None
+    opts = {}
+    for idx, r in enumerate(data_rows):
+        if not r:
+            return None
+        lbl = match_text_of(r[0])
+        exp = f"{chr(ord('A') + idx)}."
+        if lbl != exp:
+            return None
+        vals = [c.replace("\n", " ").strip() for c in r[1:]]
+        if hdr and len(hdr) >= len(r):
+            parts = []
+            for h, v in zip(hdr[1:], vals):
+                if h and v:
+                    parts.append(f"{h} = {v}")
+                elif v:
+                    parts.append(v)
+            opts[exp[0]] = "，".join(parts)
+        else:
+            opts[exp[0]] = "；".join(v for v in vals if v)
+    return opts if len(opts) == 4 else None
+
+
 def parse_numbered_stems(blocks: list[dict], group_headers=None) -> list[dict]:
     blocks = _expand_mcq_group_tables(blocks, group_headers)
     blocks = _expand_numbered_tables(blocks)
@@ -935,7 +1540,8 @@ def parse_numbered_stems(blocks: list[dict], group_headers=None) -> list[dict]:
     last_qn = 0
     group = "main"
     group_changed = False
-    active_instr = None  # (text, lo, hi)
+    active_instr = None  # [text, lo, hi]
+    collecting_instr = False
     pending = []
     in_objectives = False
 
@@ -948,9 +1554,13 @@ def parse_numbered_stems(blocks: list[dict], group_headers=None) -> list[dict]:
     for blk in pre:
         if blk.get("type") == "tbl":
             if cur is not None:
-                tt = _table_text(blk)
-                if tt.strip():
-                    cur["stem_lines"].append(tt)
+                tbl_opts = _extract_table_mcq_opts(blk) if not cur["opts"] else None
+                if tbl_opts:
+                    cur["opts"].update(tbl_opts)
+                else:
+                    tt = _table_text(blk)
+                    if tt.strip():
+                        cur["stem_lines"].append(tt)
             continue
         raw = blk.get("text", "")
         mt = match_text_of(raw)
@@ -987,16 +1597,21 @@ def parse_numbered_stems(blocks: list[dict], group_headers=None) -> list[dict]:
         if CUSTOM_SKIP_RE.match(mt) or base.HEADER_SKIP_RE.match(mt):
             continue
         if in_objectives and cur is None and not items:
-            # Skip objective / Key Points bullets like "1. 理解...", "1. 因式定理", "1. 由直線方程...", "1. 重温..."
-            if re.match(r"^\d{1,2}\.\s*(?:理解|討論|認識|掌握|學會|探究|運用|繪畫|解|求|判斷|找出|了解|知道|由直線|因式定理|餘式定理|重温)", mt) and "下列" not in mt and "考慮" not in mt and "設 " not in mt and "已知" not in mt:
-                continue
-            if re.match(r"^\([a-z]\)\s*(?:若\s*f|反過來說)", mt):
-                continue
-            if Q_START_RE.match(mt) or re.match(r"^\d{1,3}\.\s*$", mt):
+            # Exit objectives immediately if an instruction range header like `對於給定的... (1 - 2)` appears!
+            if INSTR_RANGE_RE.match(mt) and len(mt) >= 6:
                 in_objectives = False
             else:
-                continue
-        if cur is None and not items and re.match(r"^\d{1,2}\.\s*(?:理解|討論|認識|掌握|學會|探究|了解|知道|重温)", mt) and "$" not in mt and "下列" not in mt:
+                # Skip ALL objective / Key Points bullets (never skip real questions containing `給定`/`下列`/`考慮`/`設 `/`已知`/`圖像`)
+                if re.match(r"^\d{1,2}\.\s*(?:理解|討論|認識|掌握|學會|學習|探究|運用|利用|繪畫|解|求|判斷|找出|了解|知道|由直線|因式定理|餘式定理|重温|點斜式|兩點式|斜截式)", mt) and not any(k in mt for k in ("下列", "考慮", "設 ", "已知", "給定")):
+                    continue
+                if re.match(r"^\([a-z]\)\s*(?:若\s*f|反過來說|\(i\)\s*y\s*截距)", mt):
+                    continue
+                # Only exit objectives when a real Question 1 starts!
+                if re.match(r"^1\.\s+", mt) or re.match(r"^1\.\s*$", mt):
+                    in_objectives = False
+                else:
+                    continue
+        if cur is None and not items and re.match(r"^\d{1,2}\.\s*(?:理解|討論|認識|掌握|學會|學習|探究|利用|了解|知道|重温|解與)", mt) and "$" not in mt and not any(k in mt for k in ("下列", "給定")):
             continue
         if re.match(r"^(?:Solution\s*){1,2}$", mt, re.I) or re.match(r"^(?:解|題解)\s*[:：]?\s*$", mt):
             continue
@@ -1004,13 +1619,25 @@ def parse_numbered_stems(blocks: list[dict], group_headers=None) -> list[dict]:
             continue
         m_instr = INSTR_RANGE_RE.match(mt)
         if m_instr and len(m_instr.group(1)) >= 4 and not Q_START_RE.match(mt):
-            active_instr = (mt, int(m_instr.group(2)), int(m_instr.group(3)))
+            active_instr = [mt, int(m_instr.group(2)), int(m_instr.group(3))]
+            collecting_instr = True
+            continue
+        if active_instr and collecting_instr and re.match(r"^\([a-z]\)\s+\S", mt):
+            active_instr[0] = active_instr[0] + "\n" + raw.strip()
             continue
         first_line = mt.split("\n")[0]
         m_q = Q_START_RE.match(first_line)
-        m_bare = None if m_q else re.match(r"^(\d{1,3})\.\s*$", first_line)
-        if m_q or m_bare:
-            qn = int((m_q or m_bare).group(1))
+        m_nodot = None
+        if not m_q:
+            # Handle publisher typo missing "." after question number (e.g. `56\t設 k 為一個常數...` in Add_Rev 4A05)
+            # Guard: require Chinese prose in body so stem-and-leaf rows like `11\t0 1 1 3 4 5` or `12\t4 8` are never split!
+            m_nd = re.match(r"^(\d{1,3})\t+(?=\S)(.*)$", first_line)
+            if m_nd and int(m_nd.group(1)) == last_qn + 1 and re.search(r"[\u4e00-\u9fff]{2,}", m_nd.group(2)):
+                m_nodot = m_nd
+        m_bare = None if (m_q or m_nodot) else re.match(r"^(\d{1,3})\.\s*$", first_line)
+        if m_q or m_nodot or m_bare:
+            m_hit = m_q or m_nodot or m_bare
+            qn = int(m_hit.group(1))
             accept = (
                 cur is None
                 or qn == last_qn + 1
@@ -1020,12 +1647,13 @@ def parse_numbered_stems(blocks: list[dict], group_headers=None) -> list[dict]:
             if accept:
                 flush()
                 in_objectives = False
+                collecting_instr = False
                 seed_lines = []
                 if active_instr and active_instr[1] <= qn <= active_instr[2]:
                     seed_lines.append(active_instr[0])
                 seed_lines.extend(pending)
                 pending = []
-                rest = m_q.group(2).strip() if m_q else ""
+                rest = (m_q or m_nodot).group(2).strip() if (m_q or m_nodot) else ""
                 tags = "".join(re.findall(r"\[\[(?:IMG|DRAWING)[^\]]*\]\]", raw))
                 seed_lines.append((tags + rest).strip() if tags and "[[DRAWING]]" != tags.strip() else rest)
                 for extra in mt.split("\n")[1:]:
@@ -1073,6 +1701,7 @@ def parse_numbered_map(blocks: list[dict], group_headers=None) -> dict:
     cur_key = None
     group = "main"
     group_changed = False
+    dup_shift = 0  # Auto-increments when publisher prints duplicate consecutive qnum (e.g. `1, 2, 2, 3, 4, 5` -> `1..6`)
 
     def key_for(qn):
         return (group, qn) if group_headers else qn
@@ -1086,44 +1715,21 @@ def parse_numbered_map(blocks: list[dict], group_headers=None) -> dict:
                 # Accept "4." and "4. (a)" first-cell forms (the latter starts a
                 # new numbered solution whose table header row carries the x-values;
                 # missing it would swallow the whole table into the previous item).
-                m_tn = re.match(r"^(\d{1,3})\.\s*(?:\([a-z]\))?\s*$", c0)
+                m_tn = re.match(r"^(\d{1,3})\.\s*(?:\(([a-z])\))?\s*$", c0)
                 if m_tn:
                     qn = int(m_tn.group(1))
+                    part_lbl = m_tn.group(2)
                     cur_key = key_for(qn)
                     out.setdefault(cur_key, [])
-                    # Convert each labeled/data row into "(a) ..." or pipe text
-                    hdr = [match_text_of(c).replace("\n", " ") for c in rows[0][1:]]
-                    data_rows = rows[1:]
-                    # Check if row 1 is a sub-header row (e.g. Basic 5.1: ['', '', 'x^4', 'x^3', ...])
-                    if data_rows and all(not match_text_of(c) for c in data_rows[0][:2]) and any("x$" in c or "x^" in c for c in data_rows[0]):
-                        data_rows = data_rows[1:]
-                    for ri, r in enumerate(data_rows):
-                        cells = [c.replace("\n", " ").strip() for c in r]
-                        # Find part label like (a), (b) in col 0 or col 1
-                        lbl = None
-                        vals = []
-                        if cells and re.match(r"^\([a-z]\)$", match_text_of(cells[0])):
-                            lbl = match_text_of(cells[0])
-                            vals = [c for c in cells[1:] if c != ""]
-                        elif len(cells) >= 2 and re.match(r"^\([a-z]\)$", match_text_of(cells[1])):
-                            lbl = match_text_of(cells[1])
-                            vals = [c for c in cells[2:] if c != ""]
+                    # Preserve the answer/solution table as a native `_type: "table"` (strip question number from [0][0])
+                    tbl_rows = [list(r) for r in rows]
+                    tbl_rows[0][0] = ""
+                    tt = _table_text({"type": "tbl", "rows": tbl_rows})
+                    if tt.strip():
+                        if part_lbl:
+                            out[cur_key].append(f"({part_lbl}) {tt}")
                         else:
-                            non_empty = [c for c in cells if c != ""]
-                            if non_empty:
-                                _m_lbl = re.search(r"\(([a-z])\)", c0)
-                                lbl = f"({_m_lbl.group(1)})" if (_m_lbl and ri == 0) else f"({chr(ord('a') + ri)})"
-                                vals = [v for v in non_empty if not re.fullmatch(r"[1-9][AM](?:\+[1-9][AM])*", v.strip())]
-                        if lbl and vals:
-                            # If it's a check-mark table (L1 // L2, L1 ⊥ L2), convert ✓ to explicit label
-                            if len(cells) == 5 and ("L$_{1}$ //" in " ".join(hdr) or "L_1 //" in " ".join(hdr)):
-                                rel = "L₁ // L₂" if cells[3].strip() else ("L₁ ⊥ L₂" if cells[4].strip() else "")
-                                out[cur_key].append(f"{lbl} L₁ 斜率 = {cells[1]}，L₂ 斜率 = {cells[2]}，{rel}")
-                            elif vals and re.fullmatch(r"[xyXY]", vals[0].strip()):
-                                # x/y value-table row: "(a) y：7，3，1，1，3，7"
-                                out[cur_key].append(f"{lbl} {vals[0].strip()}：" + "，".join(vals[1:]))
-                            else:
-                                out[cur_key].append(f"{lbl} " + "；".join(vals))
+                            out[cur_key].append(tt)
                     group_changed = False
                     continue
             if cur_key is not None:
@@ -1151,19 +1757,35 @@ def parse_numbered_map(blocks: list[dict], group_headers=None) -> dict:
         if CUSTOM_SKIP_RE.match(mt) or base.HEADER_SKIP_RE.match(mt):
             continue
         first_line = mt.split("\n")[0]
+        # Handle publisher omitting question number on MCQ solution line (e.g. `答案：B` right after Q9 in Add_Rev_4A05_Sol)
+        if group_headers and group == "MCQ" and cur_key is not None and re.match(r"^答案[:：]\s*[A-D]\s*$", first_line):
+            prev_lines = out.get(cur_key) or []
+            if any(re.match(r"^答案[:：]\s*[A-D]\b", pl.strip()) for pl in prev_lines):
+                cur_qn = cur_key[1] if isinstance(cur_key, tuple) else cur_key
+                cur_key = key_for((cur_qn or 0) + 1)
+                out.setdefault(cur_key, []).append(first_line)
+                continue
         m_q = Q_START_RE.match(first_line)
         m_bare = None if m_q else re.match(r"^(\d{1,3})\.\s*$", first_line)
         if m_q or m_bare:
-            qn = int((m_q or m_bare).group(1))
+            raw_qn = int((m_q or m_bare).group(1))
             cur_qn = cur_key[1] if isinstance(cur_key, tuple) else cur_key
+            if not group_headers and cur_qn is not None and raw_qn == 1 and cur_qn >= 2:
+                dup_shift = 0
+            elif not group_headers and cur_qn is not None and (raw_qn + dup_shift) == cur_qn and out.get(cur_key):
+                # Publisher misnumbered next question with same number as previous (e.g. 4A01 Sec 2 Quiz Marking: 1, 2, 2, 3, 4, 5)
+                dup_shift += 1
+            qn = raw_qn + (dup_shift if not group_headers else 0)
             accept = (
                 cur_key is None
                 or group_changed
                 or qn == (cur_qn or 0) + 1
-                or (qn == 1 and (cur_qn or 0) >= 2)
+                or (raw_qn == 1 and (cur_qn or 0) >= 2)
                 or (cur_qn is not None and cur_qn < qn <= cur_qn + 5 and out.get(cur_key))
             )
             if accept:
+                if raw_qn == 1 and (cur_qn or 0) >= 2:
+                    qn = 1
                 base_text = m_q.group(2).strip() if m_q else ""
                 if m_bare:
                     seed_raw = re.sub(r"^\s*\d{1,3}\.\s*", "", raw).strip()
@@ -1327,63 +1949,10 @@ def items_from_stems_and_marking(stem_blocks, marking_blocks):
                  "has_drawing": s.get("has_drawing", False)} for s in stems]
     segmap = parse_numbered_map(marking_blocks)
 
-    def _eq_tokens(text: str):
-        t = re.sub(r"\\[a-zA-Z]+", " ", text or "")
-        t = re.sub(r"[^a-z0-9\u4e00-\u9fff]+", " ", t.lower())
-        toks = []
-        for w in t.split():
-            if re.search(r"[\u4e00-\u9fff]", w):
-                toks.extend(w[i:i + 2] for i in range(max(1, len(w) - 1)))
-            else:
-                toks.append(w)
-        return toks[:18]
-
-    def _seg_score(stem_lines, seg_lines):
-        st = _eq_tokens("\n".join(stem_lines))
-        sg = _eq_tokens("\n".join(seg_lines[:3]))
-        if not st or not sg:
-            return 0.0
-        inter = len(set(st) & set(sg))
-        return inter / max(1, min(len(set(st)), len(set(sg))))
-
-    used_segs = set()
-    mcq_assignment = {}
-    for si, s in enumerate(stems):
-        if s["opts"] and s["orig_qnum"] in segmap:
-            mcq_assignment[si] = segmap[s["orig_qnum"]]
-            used_segs.add(s["orig_qnum"])
-    short_assignment = {}
-    _pairs = []
-    for si, s in enumerate(stems):
-        if s["opts"]:
-            continue
-        for cand_qn, cand_lines in segmap.items():
-            if cand_qn in used_segs:
-                continue
-            sc = _seg_score(s["stem_lines"], cand_lines)
-            if cand_qn == s["orig_qnum"]:
-                sc += 0.15
-            _pairs.append((sc, si, cand_qn))
-    _pairs.sort(reverse=True)
-    _assigned_stems = set()
-    for sc, si, cand_qn in _pairs:
-        if sc < 0.25 or si in _assigned_stems or cand_qn in used_segs:
-            continue
-        short_assignment[si] = segmap[cand_qn]
-        _assigned_stems.add(si)
-        used_segs.add(cand_qn)
-
     out = []
-    for si, s in enumerate(stems):
-        if s["opts"]:
-            seg_lines = mcq_assignment.get(si) or []
-        elif si in short_assignment:
-            seg_lines = short_assignment[si]
-        elif s["orig_qnum"] in segmap and s["orig_qnum"] not in used_segs:
-            seg_lines = segmap.get(s["orig_qnum"]) or []
-            used_segs.add(s["orig_qnum"])
-        else:
-            seg_lines = []
+    for s in stems:
+        # Strict 1-to-1 orig_qnum pairing (NEVER fuzzy-swap question numbers across Marking!)
+        seg_lines = segmap.get(s["orig_qnum"]) or []
         mc_letter = None
         sol_lines = seg_lines
         if seg_lines:
@@ -1397,8 +1966,17 @@ def items_from_stems_and_marking(stem_blocks, marking_blocks):
             m_ans = re.search(r"(?:答案(?:是|為|[:：])|answer\s+is)\s*([A-D])\b", sol_raw, re.I)
             if m_ans:
                 mc_letter = m_ans.group(1).upper()
+        stem_lines = list(s["stem_lines"])
+        opts = dict(s["opts"])
+        # Handle Paper II MCQs whose 4 choices had Word auto-numbering omitted (e.g. `2025 Paper II Q5`: 只有 I 及 II / III / ...)
+        if mc_letter and not opts and len(stem_lines) >= 5:
+            cand = stem_lines[-4:]
+            if all(len(match_text_of(x)) <= 60 and not re.match(r"^(?:I|II|III)\.", match_text_of(x)) for x in cand):
+                if any("只有" in x or "及" in x for x in cand):
+                    opts = {chr(ord("A") + i): re.sub(r"^\[\[DRAWING\]\]\s*", "", cand[i]).strip() for i in range(4)}
+                    stem_lines = stem_lines[:-4]
         out.append({
-            "orig_qnum": s["orig_qnum"], "stem_lines": s["stem_lines"], "opts": s["opts"],
+            "orig_qnum": s["orig_qnum"], "stem_lines": stem_lines, "opts": opts,
             "ans_raw": None, "sol_raw": sol_raw or None, "mc_letter": mc_letter,
             "has_drawing": s.get("has_drawing", False), "_derive_from_sol": mc_letter is None,
         })
@@ -1424,9 +2002,13 @@ def items_qbw(qs_sol_blocks, default_ch: int = 1):
     for blk in pre:
         if blk.get("type") == "tbl":
             if cur is not None:
-                tt = _table_text(blk)
-                if tt.strip():
-                    (cur["stem_lines"] if state == "stem" else cur["sol_lines"]).append(tt)
+                tbl_opts = _extract_table_mcq_opts(blk) if (state == "stem" and not cur["opts"]) else None
+                if tbl_opts:
+                    cur["opts"].update(tbl_opts)
+                else:
+                    tt = _table_text(blk)
+                    if tt.strip():
+                        (cur["stem_lines"] if state == "stem" else cur["sol_lines"]).append(tt)
             continue
         raw = blk.get("text", "")
         mt = match_text_of(raw)
@@ -1528,7 +2110,16 @@ def _mcq_answers_map(blocks) -> dict:
 
 
 def items_mcq_training(q_blocks, ans_blocks, sol_blocks):
-    pre = p1b._preprocess_blocks_for_parse(strip_badge_blocks(q_blocks))
+    # Expand soft line breaks inside paragraphs so `第 4 題 ...\n已知...` splits cleanly into question header + stem!
+    expanded_q = []
+    for blk in q_blocks:
+        if blk.get("type") == "p" and "\n" in (blk.get("text") or ""):
+            for ln in blk["text"].split("\n"):
+                if ln.strip():
+                    expanded_q.append({"type": "p", "text": ln.strip()})
+        else:
+            expanded_q.append(blk)
+    pre = p1b._preprocess_blocks_for_parse(strip_badge_blocks(expanded_q))
     ans_map = _mcq_answers_map(ans_blocks) if ans_blocks else {}
     sol_map = parse_numbered_map(sol_blocks) if sol_blocks else {}
     groups = []
@@ -1579,7 +2170,9 @@ def items_mcq_training(q_blocks, ans_blocks, sol_blocks):
                 opt_raws = expanded
                 stem_lines = []
         for idx, ov in enumerate(opt_raws[:4]):
-            opts[chr(ord("A") + idx)] = ov
+            # Strip any leading `A.\t` / `B. ` prefix so options never render as `A. A. ...`
+            ov_clean = re.sub(r"^\s*[A-D]\.\s+", "", ov.strip())
+            opts[chr(ord("A") + idx)] = ov_clean
         seg = sol_map.get(qn) or []
         mc_letter = ans_map.get(qn)
         sol_lines = seg
@@ -1631,9 +2224,84 @@ def items_grouped(stem_blocks, ans_blocks, sol_blocks, group_headers):
     return out
 
 
+def _strip_student_scaffold(lines: list[str]) -> list[str]:
+    """Strip repeated student-work fill-in scaffolds (e.g. second `(a)...(b)...`, lines after `解`, `( )` fill-ins, and `____` answer blanks) from WS stems."""
+    expanded = []
+    for raw_ln in lines:
+        for ln in raw_ln.split("\n"):
+            s = ln.strip()
+            if not s:
+                continue
+            if "[[" not in s and re.search(r"\([a-e]\)\s+\S.*\s+\([b-f]\)\s+\S", s):
+                parts = re.split(r"(?=\([b-f]\)\s+\S)", s)
+                expanded.extend(p.strip() for p in parts if p.strip())
+            else:
+                expanded.append(s)
+    out = []
+    seen_parts = set()
+    in_scaffold = False
+    for ln in expanded:
+        mt = match_text_of(ln)
+        if re.match(r"^(?:解|題解|Solution)(?:\s+(?:解|題解|Solution))*\s*[:：]?\s*$", mt, re.I):
+            in_scaffold = True
+            continue
+        if re.match(r"^(?:∵|∴|即\s*\(|根據(?:除法算式|餘式定理|因式定理)|設\s+[pf]\s*\(x\)\s*(?:=|為所求)|對於二次方程\s+.*[,，]\s*$)", mt):
+            if (
+                "( )" in mt
+                or "( > / = / < )" in mt
+                or "____" in mt
+                or re.search(r"\\frac\{\(\s*\)\}", ln)
+                or re.search(r"p\(\s*\)\s*=", ln)
+                or re.match(r"^(?:∵|根據(?:除法算式|餘式定理)|設\s+p\s*\(x\)\s*為所求)", mt)
+            ):
+                in_scaffold = True
+                continue
+        if re.match(r"^(?:根[:：]|斜率\s*=|傾角\s*θ\s*=|L(?:\$\_\{[^}]+\}\$)?[:：]|交點的坐標[:：]|它是\s*\(有理數|y\s*=.*圖像的\s*x\s*截距是\s*_|因此[，,].*的根是\s*_|\(?[i]{1,3}\)?\s*_{4,}|_{4,})", mt):
+            continue
+        if re.match(r"^\(準確至(?:三位有效數字|二位小數|一位小數)\)(?:\s*\(準確至[^\)]+\))*\s*$", mt):
+            continue
+        # Clean inline trailing answer blanks like `(a) 2-5i _____ _____` -> `(a) 2-5i` or `= ____` -> ``
+        if "____" in ln and "[[" not in ln:
+            cleaned_b = re.sub(r"(?:\s*=\s*)?_{4,}(?:\s+_{4,})*", "", ln).strip()
+            if not cleaned_b:
+                continue
+            ln = cleaned_b
+            mt = match_text_of(ln)
+        # Clean `basic_enhanced_24_01..06` student fill-in `\\ =` inside single-expression aligned math
+        if "\\\\" in ln and re.search(r"\\\\\s*=\s*(?:\\end\{aligned\})?\$*\s*$", ln):
+            ln = re.sub(r"\s*\\\\\s*=\s*(?=(?:\\end\{aligned\})?\$*\s*$)", "", ln)
+            mt = match_text_of(ln)
+        m_p = re.match(r"^\(([a-f])\)(?:\s+(.*)|\s*$)", mt)
+        if m_p:
+            lbl = m_p.group(1)
+            body = (m_p.group(2) or "").strip()
+            if lbl in seen_parts:
+                in_scaffold = True
+                continue
+            if in_scaffold:
+                if body and not re.match(r"^(?:∵|∴|設\s|把\s|解|即|由|根據|_+|\(i\)\s*_)", body):
+                    in_scaffold = False
+                    seen_parts.add(lbl)
+                    out.append(ln)
+                continue
+            seen_parts.add(lbl)
+            out.append(ln)
+            continue
+        if in_scaffold:
+            continue
+        out.append(ln)
+    return out
+
+
 def items_basic_enhanced(stem_blocks, ans_blocks, sol_blocks, sec_code):
     group_headers = [(re.compile(r"^(?:鞏固|基礎|強化)工作紙\s*(\d\.\d)\b"), lambda m: m.group(1))]
     stems = parse_numbered_stems(stem_blocks)
+    # If front-matter formula/concept bullets produced an earlier `1..k` before real Q1..QN, slice from the LAST `orig_qnum == 1`!
+    one_idxs = [i for i, s in enumerate(stems) if s["orig_qnum"] == 1]
+    if len(one_idxs) >= 2:
+        stems = stems[one_idxs[-1]:]
+    elif one_idxs and one_idxs[0] > 0:
+        stems = stems[one_idxs[0]:]
     ans_map = parse_numbered_map(ans_blocks, group_headers=group_headers) if ans_blocks else {}
     sol_map = parse_numbered_map(sol_blocks, group_headers=group_headers) if sol_blocks else {}
     out = []
@@ -1641,8 +2309,9 @@ def items_basic_enhanced(stem_blocks, ans_blocks, sol_blocks, sec_code):
         qn = s["orig_qnum"]
         ans_lines = ans_map.get((sec_code, qn)) or []
         sol_lines = sol_map.get((sec_code, qn)) or []
+        clean_stem = _strip_student_scaffold(s["stem_lines"])
         out.append({
-            "orig_qnum": qn, "stem_lines": s["stem_lines"], "opts": s["opts"],
+            "orig_qnum": qn, "stem_lines": clean_stem or s["stem_lines"], "opts": s["opts"],
             "ans_raw": ("\n".join(ans_lines).strip() or None) if ans_lines else None,
             "sol_raw": (strip_mark_tokens("\n".join(sol_lines), is_analysis=True) or None) if sol_lines else None,
             "mc_letter": None, "has_drawing": s.get("has_drawing", False),
@@ -1742,11 +2411,23 @@ def _strip_inline_answers(text: str) -> str:
 
 
 def _parse_try_cell(cell_text: str):
-    lines = [ln.rstrip() for ln in cell_text.split("\n")]
+    raw_lines = [ln.rstrip() for ln in cell_text.split("\n")]
+    # Split inline `(a) ... (b) ...` on the same line onto separate lines
+    lines = []
+    for ln in raw_lines:
+        s = ln.strip()
+        if "[[" not in s and re.search(r"\(a\)\s+\S.*\s+\(b\)\s+\S", s):
+            lines.extend(p.strip() for p in re.split(r"(?=\([b-f]\)\s+\S)", s) if p.strip())
+        else:
+            lines.append(ln)
     token = None
     stem_lines = []
     segs = []
+    seen_lbls = set()
     cur_seg = None
+    in_work_repeat = False
+    work_segs = {}
+    cur_work_lbl = None
     for ln in lines:
         stripped = ln.strip()
         m_try = re.search(r"做一做\s*(\d+(?:\.\d+)?)", stripped)
@@ -1755,8 +2436,22 @@ def _parse_try_cell(cell_text: str):
             continue
         m_part = re.match(r"^\(([a-z])\)\s*(.*)$", stripped)
         if m_part:
-            cur_seg = (m_part.group(1), [m_part.group(2).strip()] if m_part.group(2).strip() else [])
+            lbl = m_part.group(1)
+            rest = m_part.group(2).strip()
+            if lbl in seen_lbls or in_work_repeat:
+                in_work_repeat = True
+                cur_work_lbl = lbl
+                work_segs.setdefault(lbl, [])
+                if rest:
+                    work_segs[lbl].append(rest)
+                continue
+            seen_lbls.add(lbl)
+            cur_seg = (lbl, [rest] if rest else [])
             segs.append(cur_seg)
+            continue
+        if in_work_repeat:
+            if cur_work_lbl and stripped:
+                work_segs.setdefault(cur_work_lbl, []).append(stripped)
             continue
         if cur_seg is None:
             if stripped:
@@ -1782,7 +2477,7 @@ def _parse_try_cell(cell_text: str):
     stem_out = list(stem_lines)
     for lbl, seg_lines in segs:
         expr_lines = []
-        sol_lines = []
+        sol_lines = list(work_segs.get(lbl) or [])
         in_sol = False
         for ln in seg_lines:
             if not in_sol:
@@ -1806,7 +2501,8 @@ def _parse_try_cell(cell_text: str):
         expr = " ".join(x.strip() for x in expr_lines if x.strip())
         stem_out.append(f"({lbl}) {expr}".rstrip())
         sol_text = "\n".join(x for x in sol_lines if x.strip())
-        sol_out.append(f"({lbl}) {sol_text}".rstrip() if sol_text.strip() else f"({lbl})")
+        if sol_text.strip():
+            sol_out.append(f"({lbl}) {sol_text}".rstrip())
     return token, stem_out, sol_out
 
 
@@ -1850,12 +2546,32 @@ def items_lesson_te(te_blocks, ans_by_sec, sec_code):
         stem_lines = []
         for b in check_buf:
             if b.get("type") == "tbl":
-                for row in b.get("rows") or []:
-                    cells = [c.strip() for c in row]
-                    if len(cells) >= 2:
-                        stem_lines.append(" ".join(c for c in cells[:2] if c))
-                    elif cells and cells[0]:
-                        stem_lines.append(cells[0])
+                rows = b.get("rows") or []
+                max_c = max((len(r) for r in rows), default=0)
+                is_fill_tbl = (
+                    len(rows) >= 3
+                    and max_c >= 5
+                    and not re.match(r"^\(a\)", (rows[0][0] or "").strip())
+                    and any(re.match(r"^\(a\)", (r[0] or "").strip()) for r in rows[1:])
+                )
+                if is_fill_tbl:
+                    # Keep header rows intact; blank TE answer columns (col >= 2) on data rows (a), (b), ...
+                    blanked = []
+                    for row in rows:
+                        if row and re.match(r"^\([a-f]\)$", (row[0] or "").strip()):
+                            blanked.append([row[0], row[1] if len(row) > 1 else ""] + [""] * max(0, len(row) - 2))
+                        else:
+                            blanked.append(list(row))
+                    tt = _table_text({"type": "tbl", "rows": blanked})
+                    if tt.strip():
+                        stem_lines.append(tt)
+                else:
+                    for row in rows:
+                        cells = [c.strip() for c in row]
+                        if len(cells) >= 2:
+                            stem_lines.append(" ".join(c for c in cells[:2] if c))
+                        elif cells and cells[0]:
+                            stem_lines.append(cells[0])
             else:
                 t = b.get("text", "").strip()
                 if t:
@@ -1969,7 +2685,7 @@ def items_lesson_te(te_blocks, ans_by_sec, sec_code):
             if tail:
                 check_buf.append({"type": "p", "text": tail})
             continue
-        if re.match(r"^(?:要點提示|重點[:：])\b", mt):
+        if re.match(r"^(?:要點提示|重點[:：]|例題\s*\d+)\b", mt):
             flush_check()
             continue
         if check_buf is not None:
@@ -2098,8 +2814,54 @@ def items_remedial(blocks):
 
     for blk in pre:
         if blk.get("type") == "tbl":
+            tbl_rows = blk.get("rows") or []
+            # Detect 2-column `(a) stem | (b) stem` + next-row working table (e.g. RemedialWS 17 & 64):
+            # pair each subpart label column with its corresponding working cell vertically instead of row-by-row!
+            tbl_has_qnum = any(
+                any(
+                    c and CELL_NUM_RE.match(LEAD_TAG_RE.sub("", _take_float_sols(c.strip(), []))) and not re.match(r"^\d+\.\d", c.strip())
+                    for c in r
+                )
+                for r in tbl_rows
+            )
+            if not tbl_has_qnum and cur is not None and len(tbl_rows) >= 2:
+                _lbl_rows = []
+                for ri, r in enumerate(tbl_rows):
+                    lbls = [
+                        (ci, re.match(r"^\(([a-f])\)(?:\s+(.*)|\s*$)", (c or "").strip()))
+                        for ci, c in enumerate(r)
+                    ]
+                    lbls = [(ci, m.group(1), (m.group(2) or "").strip()) for ci, m in lbls if m]
+                    if len(lbls) >= 2:
+                        _lbl_rows.append((ri, lbls))
+                if _lbl_rows:
+                    for li_idx, (r_start, lbls) in enumerate(_lbl_rows):
+                        r_end = _lbl_rows[li_idx + 1][0] if li_idx + 1 < len(_lbl_rows) else len(tbl_rows)
+                        hdr_row = tbl_rows[r_start]
+                        sub_rows = tbl_rows[r_start + 1:r_end]
+                        for l_pos, (ci, lbl, inline_stem) in enumerate(lbls):
+                            next_ci = lbls[l_pos + 1][0] if l_pos + 1 < len(lbls) else len(hdr_row)
+                            if inline_stem:
+                                stem_c = inline_stem
+                                work_cols = list(range(ci, next_ci))
+                            else:
+                                stem_parts = [
+                                    _take_float_sols((hdr_row[k] or "").strip(), float_pool).strip()
+                                    for k in range(ci + 1, next_ci)
+                                    if (hdr_row[k] or "").strip()
+                                ]
+                                stem_c = " ".join(stem_parts)
+                                work_cols = list(range(ci, next_ci))
+                            cur["lines"].append(f"({lbl}) {stem_c}".strip())
+                            for sr in sub_rows:
+                                for wk in work_cols:
+                                    if wk < len(sr):
+                                        wc = _take_float_sols((sr[wk] or "").strip(), float_pool).strip()
+                                        if wc:
+                                            cur["lines"].append(wc)
+                    continue
             prev_items = {}
-            for row in blk.get("rows") or []:
+            for row in tbl_rows:
                 row_items = {}
                 cores = [_take_float_sols((cell or "").strip(), float_pool).strip() for cell in row]
                 row_has_num = any(
@@ -2124,7 +2886,8 @@ def items_remedial(blocks):
                         prev_items[ci]["lines"].append(core)
                     elif cur is not None:
                         cur["lines"].append(core)
-                prev_items = row_items
+                if row_has_num:
+                    prev_items = row_items
             continue
         raw = _take_float_sols(blk.get("text", ""), float_pool)
         mt = match_text_of(raw)
@@ -2162,10 +2925,56 @@ def items_remedial(blocks):
     for it in items:
         flat = []
         for ln in it["lines"]:
-            flat.extend(x.strip() for x in ln.split("\n") if x.strip())
+            # Collapse newlines inside [[DRAWING ...]] tags before line-splitting so tags never break across lines
+            ln_safe = re.sub(r"\[\[DRAWING[\s\S]*?\]\]", lambda m: m.group(0).replace("\n", " "), ln)
+            flat.extend(x.strip() for x in ln_safe.split("\n") if x.strip())
         instr = it.get("instr")
         stem_lines = []
         sol_lines = []
+        # Detect interleaved `(a) prompt + working / (b) prompt + working` in Remedial TE sheets!
+        part_idxs = []
+        for fi, fln in enumerate(flat):
+            m_sp = re.match(r"^\(([a-f])\)(?:\s+(.*)|\s*$)", match_text_of(fln))
+            if m_sp:
+                lbl = m_sp.group(1)
+                if (not part_idxs and lbl == "a") or (part_idxs and ord(lbl) == ord(part_idxs[-1][1]) + 1):
+                    part_idxs.append((fi, lbl, (m_sp.group(2) or "").strip()))
+        if len(part_idxs) >= 2:
+            if instr:
+                stem_lines.append(instr)
+            stem_lines.extend(flat[:part_idxs[0][0]])
+            for pi, (start_i, lbl, head_txt) in enumerate(part_idxs):
+                end_i = part_idxs[pi + 1][0] if pi + 1 < len(part_idxs) else len(flat)
+                sub = flat[start_i:end_i]
+                # Separate subpart's prompt lines from its red-text working lines
+                p_stem = [sub[0]]
+                p_sol = []
+                in_p_sol = False
+                for sj, sln in enumerate(sub[1:], 1):
+                    if not in_p_sol:
+                        if (
+                            WORKING_START_RE.match(match_text_of(sln))
+                            or "\\underline{" in sln
+                            or "\\\\" in sln
+                            or (sln.lstrip().startswith("$") and (head_txt or len(p_stem) >= 2))
+                        ):
+                            in_p_sol = True
+                            p_sol.append(sln)
+                        else:
+                            p_stem.append(sln)
+                    else:
+                        p_sol.append(sln)
+                stem_lines.extend(p_stem)
+                if p_sol:
+                    sol_lines.append(f"({lbl}) " + "\n".join(p_sol))
+            out.append({
+                "orig_qnum": it["orig_qnum"], "stem_lines": stem_lines, "opts": {},
+                "ans_raw": None, "sol_raw": ("\n".join(sol_lines).strip() or None) if sol_lines else None,
+                "mc_letter": None,
+                "has_drawing": any("[[DRAWING" in ln or "[[IMG:" in ln for ln in stem_lines),
+                "_derive_from_sol": True,
+            })
+            continue
         _split_done = False
         for _idx, _ln in enumerate(flat):
             _spans = list(re.finditer(r"\$[^$]*\$", _ln))
@@ -2259,6 +3068,119 @@ def items_remedial(blocks):
     return out
 
 
+_BADGE_LINE_RX = re.compile(
+    r"^(?:\[跨課題[^\]]*\](?:\s*非基礎)?|(?:\s*(?:非基礎題?|解說題|開放題|證明題|第三版新題目|DSE\s*題型|考試模式題目|繪圖題|公開試題目|公開試參考題|基礎題|進階題|高階題|挑戰題|課堂練習|即時練習|額外例題)\s*)+)$"
+)
+_NO_MERGE_NEXT_RX = re.compile(
+    r"^(?:\([a-z]\)|\((?:i{1,3}|iv|v)\)|(?:I{1,3}|IV)\.\s|[A-D]\.\s|Q?\d+\.\s|Q\d+\s|"
+    r"圖\s*\d|圖\s*\(|表\s*\d|解\s*[：:]?$|∵|∴|[=＝]|\(\d+\s*分\)|（\d+\s*分）|"
+    r"\[提示|（提示|\(提示|注意|註[:：]|水平線\s+鉛垂線|定義域\s*[:：]|上域\s*[:：]|"
+    r"兩根的(?:和|積)\s*\$?=|商式\s*\$?=|餘式\s*\$?=|H\.?C\.?F\.?\s*\$?=|L\.?C\.?M\.?\s*\$?=|"
+    r"根據(?:除法算式|餘式定理|因式定理|中點公式|距離公式|分點公式)|"
+    r"下列|以下|下面|下方|在下列|對於下列|已知下列|考慮下列|試判斷|利用圖解|化簡下列|求下列|解下列|寫出下列|辨別下列|根據下列)"
+)
+_PURE_MATH_RX = re.compile(r"^[\$0-9a-zA-Z\s\+\-\*\/=<>≤≥≠±\.,\(\)\[\]\\\{\}\^_°′″%·•–−:;αβγθπΔ√]+$")
+_DANGLE_TAIL_RX = re.compile(
+    r"(?:[，,、]|及|與|和|或|的|為|是|均|使得|使|則|若|當|把|將|至|於|在|由|從|求|其中|方程|圖像|直線|點|與負|為負|一個|寫|成|得|相交於|平行於|垂直於|位於|通過|代入|除以)$"
+)
+
+
+def _merge_wrapped_blocks(blks: list) -> list:
+    """Merge mid-sentence Word hard line-wraps caused by right-side figure wrapping
+    (e.g. `若 ∠ECD = α，` + `則 AE =`) while strictly preserving badge headers,
+    sub-parts `(a)/(i)`, list items `I./II./A./Q1`, tables, images, display equations,
+    working scaffold lines, and shared `(a)(i)` prompt headers before semicolon lists."""
+    if not blks or len(blks) < 2:
+        return blks
+
+    def _inline_text(b):
+        if not isinstance(b, dict) or b.get("_type") != "block":
+            return None
+        ch = b.get("children") or []
+        if not ch:
+            return None
+        for c in ch:
+            if c.get("_type") == "image":
+                return None
+            if c.get("_type") == "latexFormula" and c.get("displayMode") == "block":
+                return None
+        return "".join(
+            c.get("text", "") if c.get("_type") == "span"
+            else ("$" + c.get("latex", "") + "$" if c.get("_type") == "latexFormula" else "")
+            for c in ch
+        ).strip()
+
+    def _can_merge(s1, s2):
+        if not s1 or not s2:
+            return False
+        if "□" in s1 or "□" in s2:
+            return False
+        if _BADGE_LINE_RX.match(s1) or _BADGE_LINE_RX.match(s2):
+            return False
+        if _NO_MERGE_NEXT_RX.match(s2):
+            return False
+        s1_nodol = s1.rstrip("$ ").rstrip()
+        if re.search(r"[。？！?!：:；;=＝）\)\u201d」』\]]$", s1) or s1_nodol.endswith(("=", "＝")):
+            return False
+        if re.search(r"[（(]\d+\s*(?:[–—\-－~]\s*\d+|分|marks?)[)）]\s*$", s1):
+            return False
+        if s2.endswith(("；", ";")) and re.search(r"(?:求|寫出|的|為)$", s1):
+            return False
+        if re.fullmatch(r"\([a-f]\)", s1) or re.fullmatch(r"[\u4e00-\u9fff]{1,6}(?:\s+[\u4e00-\u9fff]{1,6})?", s1):
+            return False
+        if re.match(r"^(?:根據(?:中點公式|距離公式|分點公式|除法算式|餘式定理|因式定理)|利用二次公式|L\s*的方程是$)", s1):
+            return False
+        if _PURE_MATH_RX.match(s1) and not re.search(r"[，,、]$", s1):
+            return False
+        if _PURE_MATH_RX.match(s2) and not _DANGLE_TAIL_RX.search(s1) and len(s1) < 18:
+            return False
+        if re.search(r"[，,、]$", s1):
+            return True
+        if _DANGLE_TAIL_RX.search(s1) and re.search(r"[\u4e00-\u9fff]", s1):
+            return True
+        if re.search(r"[\u4e00-\u9fff]", s1) and len(s1) >= 14:
+            if re.search(r"[\u4e00-\u9fff]$", s1):
+                return True
+            if re.search(r"(?:[A-Za-z0-9\$°′″%])$", s1) and (
+                re.match(r"^[\u4e00-\u9fff]", s2)
+                or re.match(r"^[，,、。？！；：]", s2)
+                or re.match(r"^(?:cm|mm|m|km|kg|g|s|h|m/s)\b", s2)
+            ):
+                return True
+        return False
+
+    out = []
+    for b in blks:
+        if out:
+            s1 = _inline_text(out[-1])
+            s2 = _inline_text(b)
+            if _can_merge(s1, s2):
+                prev_blk = dict(out[-1])
+                ch1 = list(prev_blk.get("children") or [])
+                ch2 = copy.deepcopy(b.get("children") or [])
+                prev_ends_sp = bool(ch1 and ch1[-1].get("_type") == "span" and (ch1[-1].get("text") or "").endswith(" "))
+                next_starts_sp = bool(ch2 and ch2[0].get("_type") == "span" and (ch2[0].get("text") or "").startswith(" "))
+                base_k = prev_blk.get("_key", "m")
+                if ch1 and ch2 and s1[-1].isascii() and s2[0].isascii() and not prev_ends_sp and not next_starts_sp:
+                    ch1.append({"_type": "span", "_key": f"{base_k}-sp-{len(ch1)}", "text": " ", "marks": []})
+                for ci, c in enumerate(ch2):
+                    c["_key"] = f"{base_k}-m{len(ch1) + ci}"
+                    ch1.append(c)
+                prev_blk["children"] = ch1
+                out[-1] = prev_blk
+                continue
+        out.append(b)
+    return out
+
+
+def merge_wrapped_prose_blocks(item: dict) -> None:
+    if isinstance(item.get("content"), list):
+        item["content"] = _merge_wrapped_blocks(item["content"])
+    for sq in item.get("exercise", {}).get("item_list", []):
+        if isinstance(sq.get("text"), list):
+            sq["text"] = _merge_wrapped_blocks(sq["text"])
+
+
 # ---------------------------------------------------------------------------
 # Item -> ChapterBuilder conversion
 # ---------------------------------------------------------------------------
@@ -2349,6 +3271,102 @@ def _figure_exception(qid: str, q_key: str):
     if spec.get("source_md5") != SOURCE_MD5.get(q_key):
         raise ValueError(f"{qid}: figure exception source_md5 does not match {q_key}")
     return {k: spec[k] for k in ("source_md5", "visual_verified", "reason", "evidence") if k in spec}
+
+
+_ROMAN_ORDER = ["i", "ii", "iii", "iv", "v", "vi"]
+
+
+def _split_sequential_roman(seg: str):
+    if not seg or "(i)" not in seg or "(ii)" not in seg:
+        return None
+    cand_rx = re.compile(r"(?:^|(?<=[\s；;，,。:：]))\((i{1,3}|iv|v|vi)\)(?=\s|[\u4e00-\u9fffA-Za-z0-9$(（])")
+    picked = []
+    expected_idx = 0
+    for m in cand_rx.finditer(seg):
+        tok = m.group(1)
+        if expected_idx >= len(_ROMAN_ORDER) or tok != _ROMAN_ORDER[expected_idx]:
+            continue
+        before = seg[max(0, m.start() - 6):m.start()]
+        if re.search(r"(?:根據|由|從|利用|在|見|於|把|代入|及|和|與|\([a-z]\))[ \t]*\Z", before):
+            continue
+        picked.append(m)
+        expected_idx += 1
+    if len(picked) < 2:
+        return None
+    pre = seg[:picked[0].start()].strip()
+    subs = []
+    for i, m in enumerate(picked):
+        end = picked[i + 1].start() if i + 1 < len(picked) else len(seg)
+        subs.append((m.group(1), seg[m.end():end].strip()))
+    return pre, subs
+
+
+def _flatten_roman_in_item(stem_txt: str, ans_txt: str, sol_txt: str):
+    """Flatten nested (a)(i)/(ii) or top-level (i)/(ii) into sequential (a)/(b)/(c)... so every sub-part gets its own item_list entry."""
+    if not stem_txt or "(i)" not in stem_txt or "(ii)" not in stem_txt:
+        return stem_txt, ans_txt, sol_txt
+    pfx, sparts = split_parts(stem_txt)
+    if not sparts:
+        res = _split_sequential_roman(stem_txt)
+        if not res:
+            return stem_txt, ans_txt, sol_txt
+        pre, subs = res
+        new_stem = ((pre + "\n") if pre else "") + "\n".join(f"({chr(ord('a')+i)}) ({rl}) {rb}".strip() for i, (rl, rb) in enumerate(subs))
+        a_res = _split_sequential_roman(ans_txt) if ans_txt else None
+        new_ans = "\n".join(f"({chr(ord('a')+i)}) {ab}".strip() for i, (_, ab) in enumerate(a_res[1])) if (a_res and len(a_res[1]) == len(subs)) else ans_txt
+        s_res = _split_sequential_roman(sol_txt) if sol_txt else None
+        new_sol = "\n".join(f"({chr(ord('a')+i)}) {sb}".strip() for i, (_, sb) in enumerate(s_res[1])) if (s_res and len(s_res[1]) == len(subs)) else sol_txt
+        return new_stem, new_ans, new_sol
+    # Check if any (a)/(b) part contains (i)/(ii)
+    has_roman = any(_split_sequential_roman(re.sub(r"^\([a-z]\)\s*", "", seg)) for _, seg in sparts)
+    if not has_roman:
+        return stem_txt, ans_txt, sol_txt
+    _, aparts = split_parts(ans_txt) if ans_txt else ("", [])
+    amap = {l: re.sub(r"^\([a-z]\)\s*", "", s).strip() for l, s in aparts}
+    _, solparts = split_parts(sol_txt) if sol_txt else ("", [])
+    smap = {l: re.sub(r"^\([a-z]\)\s*", "", s).strip() for l, s in solparts}
+    new_s, new_a, new_sol = [], [], []
+    idx_out = 0
+    for lbl, seg in sparts:
+        body = re.sub(r"^\([a-z]\)\s*", "", seg).strip()
+        r_st = _split_sequential_roman(body)
+        if r_st and idx_out + len(r_st[1]) <= 6:
+            r_pre, r_subs = r_st
+            r_ans = _split_sequential_roman(amap.get(lbl, ""))
+            r_sol = _split_sequential_roman(smap.get(lbl, ""))
+            for ri, (rlbl, rbody) in enumerate(r_subs):
+                olbl = chr(ord("a") + idx_out)
+                lead = f"({lbl}) {r_pre} ({rlbl}) " if (ri == 0 and r_pre) else f"({lbl})({rlbl}) "
+                new_s.append(f"({olbl}) {lead}{rbody}".strip())
+                if r_ans and ri < len(r_ans[1]):
+                    new_a.append(f"({olbl}) {r_ans[1][ri][1]}".strip())
+                elif r_sol and ri < len(r_sol[1]):
+                    _derived_r = _segment_answer(r_sol[1][ri][1], stem_hint=rbody)
+                    if _derived_r:
+                        new_a.append(f"({olbl}) {_derived_r}")
+                    elif amap.get(lbl):
+                        new_a.append(f"({olbl}) {amap[lbl]}" if ri == 0 else f"({olbl}) 見 ({chr(ord('a')+idx_out-ri)}) 答案")
+                elif amap.get(lbl):
+                    new_a.append(f"({olbl}) {amap[lbl]}" if ri == 0 else f"({olbl}) 見 ({chr(ord('a')+idx_out-ri)}) 答案")
+                if r_sol and ri < len(r_sol[1]):
+                    new_sol.append(f"({olbl}) {r_sol[1][ri][1]}".strip())
+                elif smap.get(lbl) and ri == 0:
+                    new_sol.append(f"({olbl}) {smap[lbl]}")
+                idx_out += 1
+        else:
+            if idx_out >= 6:
+                return stem_txt, ans_txt, sol_txt
+            olbl = chr(ord("a") + idx_out)
+            new_s.append(f"({olbl}) ({lbl}) {body}".strip() if olbl != lbl else f"({olbl}) {body}".strip())
+            if amap.get(lbl):
+                new_a.append(f"({olbl}) {amap[lbl]}")
+            if smap.get(lbl):
+                new_sol.append(f"({olbl}) {smap[lbl]}")
+            idx_out += 1
+    out_stem = ((pfx + "\n") if pfx else "") + "\n".join(new_s)
+    out_ans = "\n".join(new_a) if new_a else ans_txt
+    out_sol = "\n".join(new_sol) if new_sol else sol_txt
+    return out_stem, out_ans, out_sol
 
 
 def process_item(cb, ctx, page_idx, mod_key, mod_fig_dir, path_to_meta,
@@ -2502,12 +3520,58 @@ def process_item(cb, ctx, page_idx, mod_key, mod_fig_dir, path_to_meta,
             opt_dump.append(f"{k}. {ot}")
         stem_txt = (stem_txt + "\n" + "\n".join(opt_dump)).strip()
 
+    if (
+        qtype == "short_answer"
+        and not _sparts
+        and len(figs) >= 2
+        and (
+            (re.search(r"(?m)^\(a\)\s*$", stem_txt) and re.search(r"(?m)^\(b\)\s*$", stem_txt))
+            or re.search(r"(?:^|\n|\s)\(a\)\s+\(b\)(?:\s|$)", stem_txt)
+        )
+    ):
+        stem_txt = re.sub(r"(?:^|\n|\s)\(a\)\s+\(b\)(?=\s|$)", "\n(a) 見圖 (a)\n(b) 見圖 (b)", stem_txt)
+        stem_txt = re.sub(r"(?m)^\(a\)\s*$", "(a) 見圖 (a)", stem_txt)
+        stem_txt = re.sub(r"(?m)^\(b\)\s*$", "(b) 見圖 (b)", stem_txt)
+        _pfx, _sparts = split_parts(stem_txt)
+        if sol_raw and not raw_item.get("ans_raw"):
+            _re_ans = derive_answer(sol_raw, stem_txt)
+            if _re_ans:
+                _re_ans = strip_mark_tokens(_re_ans, is_analysis=False)
+                ans_txt, _, _ = clean_text_4a_cn(_re_ans, strip_underline=True)
+        elif raw_ans:
+            ans_txt, _, _ = clean_text_4a_cn(raw_ans, strip_underline=True)
+        ans_txt = realign_ans_parts(stem_txt, ans_txt)
+        ans_txt = _normalize_ans_parts(stem_txt, ans_txt)
+        ans_txt = _fill_ans_from_sol(stem_txt, ans_txt, sol_txt)
+
+    _DEFERRED_OV = (
+        (
+            "qb_qb_12_18", "qb_qb_15_51", "qb_qb_23_88",
+            "basic_enhanced_basic_enhanced_13_01", "basic_enhanced_basic_enhanced_13_02", "basic_enhanced_basic_enhanced_17_01",
+            "lesson_ws_lesson_ws_06_04", "lesson_ws_lesson_ws_10_05",
+            "remedial_remedial_22_11", "remedial_remedial_24_02", "remedial_remedial_26_02",
+            "remedial_remedial_51_05", "remedial_remedial_51_06", "remedial_remedial_51_07",
+        )
+        if BOOK_ID == "4A_TR_CN"
+        else ()
+    )
     ov = ANSWER_OVERRIDES.get(qid)
-    if ov:
+    # A reviewed nested question uses flat keys only after the source labels
+    # have been matched. Refuse to apply its answers if the split changed.
+    source_labels = (ov or {}).get("source_labels")
+    if source_labels or (ov and ov.get("after_flatten")):
+        _DEFERRED_OV += (qid,)
+    if ov and qid not in _DEFERRED_OV:
         _check_match(qid, ov, stem_txt)
-        if qtype != "short_answer":
+        if qtype == "single_choice" and "correct" in ov:
+            letter = ov["correct"]
+            if letter not in ("A", "B", "C", "D") or (ov.get("whole") or {}).get("answer") or ov.get("parts"):
+                raise ValueError(f"{qid}: invalid single-choice override")
+            correct = ord(letter) - ord("A") + 1
+        elif qtype != "short_answer":
             raise ValueError(f"{qid}: answer override on a non-short-answer item")
-        ans_txt = _apply_answer_override(qid, ans_txt, ov, _sparts)
+        else:
+            ans_txt = _apply_answer_override(qid, ans_txt, ov, _sparts)
         if (ov.get("whole") or {}).get("image"):
             fd = copy_fig_to_mod(ov["whole"]["image"], mod_fig_dir, extent_px=extents.get(ov["whole"]["image"]))
             if not fd:
@@ -2544,9 +3608,17 @@ def process_item(cb, ctx, page_idx, mod_key, mod_fig_dir, path_to_meta,
                 ans_txt = "\n".join(f"({lbl}) {amap[lbl]}" for lbl, _ in _sparts)
         if not ans_txt and not ans_figs and not ans_fig_by_part:
             ans_txt = "見原頁教師版參考答案"
+    if BOOK_ID == "4A_TR_CN" and qid == "basic_enhanced_basic_enhanced_12_07":
+        # Replace uncomposited stem/analysis layer fragments with crisp composite crops from figure_crops.json
+        figs = []
+        sol_figs = []
     crop_meta = []
     for spec in _crop_specs(qid):
         role = spec.get("role", "stem")
+        if role == "stem" and spec.get("replace_axis_fragment"):
+            # The original bitmap contains only the axes. The line and labels
+            # are separate Word drawing layers present in the page crop.
+            figs = [f for f in figs if f.get("file") != spec["replace_axis_fragment"]]
         fd = _render_crop(spec, mod_key, os.path.dirname(mod_fig_dir), mod_fig_dir)
         if role == "stem":
             figs.append(fd)
@@ -2625,60 +3697,329 @@ def process_item(cb, ctx, page_idx, mod_key, mod_fig_dir, path_to_meta,
                     stem_txt, sol_txt, ans_txt = _flat_stem, _flat_sol, _accepted_ans
                     _pfx, _sparts = split_parts(stem_txt)
                     _nested_display = list(_stem_orig_labels)
-    if qid == "basic_enhanced_basic_enhanced_17_01":
-        stem_txt = re.sub(r"\n\s*2\.\s+.*$", "", stem_txt, flags=re.S)
-    if qid == "remedial_remedial_28_08":
-        stem_txt = "在下列各圖中，求 $AP : PB$。(7 – 8)"
-    if qid == "remedial_remedial_43_02":
-        stem_txt = "在下列各題中，求單項式的 H.C.F. 和 L.C.M.。(1 – 6)\n$5ab$ 和 $2a^{2}b^{2}$"
-    if qid == "remedial_remedial_41_10":
-        sol_txt = re.sub(r"\\+\s*\$", "$", sol_txt)
-        sol_txt = re.sub(r"\$([^$\n]+?)\s*\\+\s*\$", lambda mm: f"$$\\begin{{aligned}} {mm.group(1).strip()} \\end{{aligned}}$$", sol_txt)
-    if qid == "remedial_remedial_21_06":
-        stem_txt = "解下列各不等式，並在數線上表示其解。(1 – 6)\n$\\frac{-4x}{5} \\ge 20$"
-        sol_txt = r"$$\begin{aligned} \frac{-4x}{5} \ge 20 \\ -4x \ge 100 \\ x \le -25 \end{aligned}$$"
-    if sol_txt and re.fullmatch(r"[\s\\$]+", sol_txt):
+    if BOOK_ID == "4A_TR_CN":
+        if qid in ("remedial_remedial_51_05", "remedial_remedial_51_06", "remedial_remedial_51_07", "remedial_remedial_22_11"):
+            stem_txt = "\n".join(_strip_student_scaffold(stem_txt.splitlines()))
+        if qid in ("remedial_remedial_24_02", "remedial_remedial_26_02", "qb_qb_15_51", "lesson_ws_lesson_ws_10_05"):
+            if "見圖 (a)" not in stem_txt:
+                stem_txt = re.sub(r"\(a\)\s*\(b\)", "(a) 見圖 (a)\n(b) 見圖 (b)", stem_txt)
+                stem_txt = re.sub(r"(?m)^\(a\)\s*$", "(a) 見圖 (a)", stem_txt)
+                stem_txt = re.sub(r"(?m)^\(b\)\s*$", "(b) 見圖 (b)", stem_txt)
+            if qid == "remedial_remedial_26_02":
+                stem_txt = "在下列各圖中，直線 $L$ 平行於 $AB$。求 $L$ 的斜率。\n(a) 見圖 (a)\n(b) 見圖 (b)"
+            stem_txt = re.sub(r"\n\s*1\.\s+.*$", "", stem_txt, flags=re.S)
+            _pfx, _sparts = split_parts(stem_txt)
+        if qid in ("basic_enhanced_basic_enhanced_13_01", "basic_enhanced_basic_enhanced_13_02"):
+            stem_txt = "對於圖中二次函數 $y = a(x - h)^{2} + k$ 的圖像，判斷：\n(a) $h > 0$ 還是 $h < 0$；\n(b) $k > 0$ 還是 $k < 0$。"
+            _pfx, _sparts = split_parts(stem_txt)
+        if qid == "basic_enhanced_basic_enhanced_06_06":
+            stem_txt = (
+                "下列各圖為 $y = ax^{2} + bx + c$ 的圖像，其中 $a \\neq 0$。\n"
+                "(i) 寫出其 $x$ 截距的數目。\n"
+                "(ii) 由此，判斷 $\\Delta > 0$、$\\Delta = 0$ 還是 $\\Delta < 0$。\n"
+                "(a) 見圖 (a)\n(b) 見圖 (b)\n(c) 見圖 (c)"
+            )
+            ans_txt = (
+                "(a) (i) $2$；(ii) $\\Delta > 0$\n"
+                "(b) (i) $0$；(ii) $\\Delta < 0$\n"
+                "(c) (i) $1$；(ii) $\\Delta = 0$"
+            )
+            _pfx, _sparts = split_parts(stem_txt)
+        if qid == "basic_enhanced_basic_enhanced_09_01":
+            stem_txt = re.sub(r"(?m)^實部\s+虛部\s*$", "", stem_txt).strip()
+            stem_txt = re.sub(r"\n{3,}", "\n\n", stem_txt)
+            _pfx, _sparts = split_parts(stem_txt)
+        if qid == "basic_enhanced_basic_enhanced_33_04":
+            stem_txt = re.sub(r"(?m)^[ \t]+(\([a-f]\))", r"\1", stem_txt)
+            tbl_33_04_ans = _register_native_table(
+                [["$t$ (s)", "$2$", "$4$", "$6$", "$8$"], ["$v$ (m/s)", "$32$", "$24$", "$16$", "$8$"]],
+                header_rows=1, header_cols=1,
+            )
+            ans_txt = f"(a) {tbl_33_04_ans}\n(b) $6.4$\n(c) 不正確"
+            _pfx, _sparts = split_parts(stem_txt)
+        if qid == "basic_enhanced_basic_enhanced_35_04":
+            stem_txt = "考慮函數 $y = -(x + 7)^{2} + 9$ 的圖像。\n(a) 判斷圖像的開口方向。\n(b) 求圖像的 $x$ 截距和 $y$ 截距。"
+            _pfx, _sparts = split_parts(stem_txt)
+        if qid == "basic_enhanced_basic_enhanced_37_02":
+            # Replace 2 WMF formula screenshots (image6_wmf, image7_wmf) with inline LaTeX verified from p.204
+            figs = []
+            stem_txt = "在下列各題中，求通過 $A$ 和 $B$ 的直線的傾角 $\\theta$。\n(a) $A(1, -2)$ 和 $B(5, 2)$\n(b) $A(0, 2\\sqrt{3})$ 和 $B(6, 4\\sqrt{3})$"
+            _pfx, _sparts = split_parts(stem_txt)
+        if qid == "basic_enhanced_basic_enhanced_38_01":
+            stem_txt = "在下列各題中，求直線 $L$ 的方程。\n(a) 見圖 (a)\n(b) 見圖 (b)\n(c) 見圖 (c)\n(d) 見圖 (d)"
+            ans_txt = re.sub(r"\s+\(d\)\s+", "\n(d) ", ans_txt)
+            _pfx, _sparts = split_parts(stem_txt)
+        if qid == "qb_qb_17_01":
+            ans_txt = "(a) $(9, 18)$\n(b) $(-1, 1)$"
+            _parts_17 = re.split(r"(?=\nL\$\_\{1\}\$:\s*y=x\+2)", sol_txt, maxsplit=1)
+            if len(_parts_17) == 2:
+                sol_txt = "(a) " + _parts_17[0].strip() + "\n(b) " + _parts_17[1].strip()
+        if qid == "lesson_ws_lesson_ws_09_05":
+            # Strip leaked `解` + working from common stem (kept in analysis)
+            stem_txt = "化簡下列各數式，並以 $a + bi$ 的形式表示答案。\n(a) $(6 + 2i) + (4 - 11i)$\n(b) $(13 - 8i) - (-5 + 9i)$"
+            _pfx, _sparts = split_parts(stem_txt)
+        if qid == "lesson_ws_lesson_ws_10_02":
+            # Strip TE answer sentence leaked after `?` in (b)
+            stem_txt = re.sub(r"\n\s*當\s*n\s*=\s*3\s*時，P\s*的值可以是[^\n]+", "", stem_txt)
+            if "當 n = 3" not in sol_txt:
+                sol_txt = "(b) 當 $n = 3$ 時，$P$ 的值可以是 $11$ 或 $12$。因此，$P$ 不是 $n$ 的函數。"
+            _pfx, _sparts = split_parts(stem_txt)
+        if qid == "lesson_ws_lesson_ws_12_02":
+            stem_txt = (
+                "下列各圖所示為二次函數 $y = px^{2} + qx + r$ 的圖像，其中 $p \\neq 0$。設 $\\Delta = q^{2} - 4pr$。\n"
+                "判斷下列各項：\n"
+                "(i) $p < 0$ 還是 $p > 0$？\n"
+                "(ii) $r < 0$、$r = 0$ 還是 $r > 0$？\n"
+                "(iii) $\\Delta < 0$、$\\Delta = 0$ 還是 $\\Delta > 0$？\n"
+                "(a) 見圖 (a)\n(b) 見圖 (b)\n(c) 見圖 (c)\n(d) 見圖 (d)\n(e) 見圖 (e)\n(f) 見圖 (f)"
+            )
+            ans_txt = (
+                "(a) (i) $p > 0$；(ii) $r < 0$；(iii) $\\Delta > 0$\n"
+                "(b) (i) $p > 0$；(ii) $r = 0$；(iii) $\\Delta = 0$\n"
+                "(c) (i) $p > 0$；(ii) $r > 0$；(iii) $\\Delta < 0$\n"
+                "(d) (i) $p < 0$；(ii) $r = 0$；(iii) $\\Delta = 0$\n"
+                "(e) (i) $p < 0$；(ii) $r > 0$；(iii) $\\Delta > 0$\n"
+                "(f) (i) $p < 0$；(ii) $r < 0$；(iii) $\\Delta < 0$"
+            )
+            _pfx, _sparts = split_parts(stem_txt)
+        if qid == "lesson_ws_lesson_ws_13_01":
+            stem_txt = (
+                "對於下列各二次函數 $y = a(x - h)^{2} + k$，判斷：\n"
+                "(i) $a > 0$ 還是 $a < 0$；\n"
+                "(ii) $h > 0$ 還是 $h < 0$；\n"
+                "(iii) $k > 0$ 還是 $k < 0$。\n"
+                "(a) 見圖 (a)\n(b) 見圖 (b)\n(c) 見圖 (c)"
+            )
+            ans_txt = (
+                "(a) (i) $a > 0$；(ii) $h < 0$；(iii) $k < 0$\n"
+                "(b) (i) $a < 0$；(ii) $h > 0$；(iii) $k < 0$\n"
+                "(c) (i) $a < 0$；(ii) $h < 0$；(iii) $k > 0$"
+            )
+            _pfx, _sparts = split_parts(stem_txt)
+        if qid == "lesson_ws_lesson_ws_14_01":
+            stem_txt = "在下列各題中，求直線 $L$ 的斜率，準確至三位有效數字。\n(a) 見圖 (a)\n(b) 見圖 (b)"
+            _pfx, _sparts = split_parts(stem_txt)
+        if qid == "lesson_ws_lesson_ws_14_02":
+            stem_txt = "在下列各題中，求直線 $L$ 的傾角 $\\theta$。\n(a) 見圖 (a)\n(b) 見圖 (b)"
+            _pfx, _sparts = split_parts(stem_txt)
+        if qid == "lesson_ws_lesson_ws_15_04":
+            stem_txt = "在下列各題中，求直線的方程。\n(a) 見圖 (a)\n(b) 見圖 (b)\n(c) 見圖 (c)\n(d) 見圖 (d)"
+            _pfx, _sparts = split_parts(stem_txt)
+        if qid.startswith("lesson_ws_lesson_ws_16_0") and "____" in stem_txt:
+            stem_txt = re.sub(r"\s*_{4,}", "", stem_txt).strip()
+        if qid == "lesson_ws_lesson_ws_15_05":
+            stem_txt = "\n".join(_strip_student_scaffold(stem_txt.splitlines()))
+            _pfx, _sparts = split_parts(stem_txt)
+        if qid == "remedial_remedial_14_02":
+            stem_txt = re.sub(r"\n\s*在下列各題中，根據已知的方程，完成各表[\s\S]*$", "", stem_txt).strip()
+            _pfx, _sparts = split_parts(stem_txt)
+        if qid == "remedial_remedial_23_07":
+            stem_txt = "在下列各圖中，(7 – 8)\n(a) 求 $A$ 和 $B$ 的坐標。\n(b) 求 $AB$ 的長度。"
+            ans_txt = "(a) $A(-3, 3)$，$B(3, 1)$\n(b) $\\sqrt{40}$ 單位（或 $2\\sqrt{10}$ 單位）"
+            sol_txt = (
+                "(a) $A$ 的坐標 $= (-3, 3)$，$B$ 的坐標 $= (3, 1)$。\n"
+                "(b) $$\\begin{aligned} AB &= \\sqrt{[3-(-3)]^{2}+(1-3)^{2}}\\text{ 單位} \\\\ &= \\sqrt{6^{2}+(-2)^{2}}\\text{ 單位} \\\\ &= \\sqrt{40}\\text{ 單位} \\end{aligned}$$"
+            )
+            _pfx, _sparts = split_parts(stem_txt)
+        if qid == "remedial_remedial_23_08":
+            stem_txt = "在下列各圖中，(7 – 8)\n(a) 求 $A$ 和 $B$ 的坐標。\n(b) 求 $AB$ 的長度。"
+            ans_txt = "(a) $A(3, -2)$，$B(-2, -4)$\n(b) $\\sqrt{29}$ 單位"
+            sol_txt = (
+                "(a) $A$ 的坐標 $= (3, -2)$，$B$ 的坐標 $= (-2, -4)$。\n"
+                "(b) $$\\begin{aligned} AB &= \\sqrt{[(-2)-3]^{2}+[(-4)-(-2)]^{2}}\\text{ 單位} \\\\ &= \\sqrt{(-5)^{2}+(-2)^{2}}\\text{ 單位} \\\\ &= \\sqrt{29}\\text{ 單位} \\end{aligned}$$"
+            )
+            _pfx, _sparts = split_parts(stem_txt)
+        if qid == "remedial_remedial_24_01":
+            ans_txt = "(a) $AB, DE$\n(b) $BC$\n(c) $AE$\n(d) $CD$"
+        if qid == "remedial_remedial_26_01":
+            tbl_26_01 = _register_native_table(
+                [["直線", "$L_1$", "$L_2$", "$L_3$", "$L_4$", "$L_5$", "$L_6$"],
+                 ["斜率", "$2$", "$3$", r"$\frac{1}{3}$", r"$-\frac{1}{2}$", r"$-\frac{1}{3}$", r"$-\frac{1}{2}$"]],
+                header_rows=1, header_cols=1,
+            )
+            stem_txt = f"下表所示為六條直線的斜率：\n{tbl_26_01}\n判斷以下各項是否正確：\n(a) $L_1 \\perp L_4$\n(b) $L_2 \\perp L_5$\n(c) $L_3 \\perp L_6$"
+            ans_txt = "(a) 正確\n(b) 正確\n(c) 不正確"
+            sol_txt = "(a) $m_1 \\times m_4 = 2 \\times (-\\frac{1}{2}) = -1$，故 $L_1 \\perp L_4$（正確）。\n(b) $m_2 \\times m_5 = 3 \\times (-\\frac{1}{3}) = -1$，故 $L_2 \\perp L_5$（正確）。\n(c) $m_3 \\times m_6 = \\frac{1}{3} \\times (-\\frac{1}{2}) = -\\frac{1}{6} \\ne -1$，故不正確。"
+        if qid == "remedial_remedial_14_01":
+            tbl_14_a_st = _register_native_table([["$x$", "$-3$", "$0$", "$3$"], ["$y$", "", "", ""]], header_rows=1, header_cols=1)
+            tbl_14_b_st = _register_native_table([["$x$", "$-4$", "$-1$", "$2$"], ["$y$", "", "", ""]], header_rows=1, header_cols=1)
+            tbl_14_a_ans = _register_native_table([["$x$", "$-3$", "$0$", "$3$"], ["$y$", "$1$", "$4$", "$7$"]], header_rows=1, header_cols=1)
+            tbl_14_b_ans = _register_native_table([["$x$", "$-4$", "$-1$", "$2$"], ["$y$", "$14$", "$8$", "$2$"]], header_rows=1, header_cols=1)
+            stem_txt = f"在下列各題中，根據已知的方程，完成各表。\n(a) $y = x + 4$\n{tbl_14_a_st}\n(b) $2x + y = 6$（即 $y = 6 - 2x$）\n{tbl_14_b_st}"
+            ans_txt = f"(a) {tbl_14_a_ans}\n(b) {tbl_14_b_ans}"
+            sol_txt = ""
+            _pfx, _sparts = split_parts(stem_txt)
+        if qid == "lesson_ws_lesson_ws_10_06":
+            tbl_5g = _register_native_table(
+                [["$n$", "$0$", "$4$", "$8$", "$12$"], ["$P$ (%)", "$20$", "$52$", "$76$", "$82$"]],
+                header_rows=1, header_cols=1,
+            )
+            stem_txt = re.sub(
+                r"(已知\s*P\s*是\s*n\s*的函數。)",
+                lambda m: m.group(1) + "\n" + tbl_5g,
+                stem_txt,
+                count=1,
+            )
+            _pfx, _sparts = split_parts(stem_txt)
+        if qid == "remedial_remedial_29_04":
+            stem_txt = "寫出下列各複數的實部和虛部。\n(a) $2 + 7i$\n(b) $\\frac{1}{5} - 3i$\n(c) $-6 - \\sqrt{2}i$\n(d) $2i$\n(e) $-10$\n(f) $0$"
+            ans_txt = "(a) 實部 $= 2$，虛部 $= 7$\n(b) 實部 $= \\frac{1}{5}$，虛部 $= -3$\n(c) 實部 $= -6$，虛部 $= -\\sqrt{2}$\n(d) 實部 $= 0$，虛部 $= 2$\n(e) 實部 $= -10$，虛部 $= 0$\n(f) 實部 $= 0$，虛部 $= 0$"
+            sol_txt = ""
+        if qid == "lesson_ws_lesson_ws_06_04":
+            stem_txt = "下列各圖為 $y = ax^{2} + bx + c$ 的圖像（圖 1–4），其中 $a \\neq 0$。\n(a) 寫出各圖像的 $x$ 截距的數目。\n(b) 由此，判斷各圖像對應的 $\\Delta > 0$、$\\Delta = 0$ 還是 $\\Delta < 0$。"
+        if qid == "basic_enhanced_basic_enhanced_17_01":
+            stem_txt = "在下列各題中，寫出直線 $L_{1}$ 與直線 $L_{2}$ 的交點坐標。\n(a) 見圖 (a)\n(b) 見圖 (b)\n(c) 見圖 (c)\n(d) 見圖 (d)"
+            _pfx, _sparts = split_parts(stem_txt)
+        if qid == "remedial_remedial_28_08":
+            stem_txt = "在下列各圖中，求 $AP : PB$。(7 – 8)"
+        if qid == "remedial_remedial_31_16":
+            stem_txt = "化簡下列各數式，並以 $a + bi$ 的形式表示答案。(13 – 16)\n$(2 - 3i)(2 + 3i)$"
+            ans_txt = "$13$"
+            sol_txt = r"$$\begin{aligned} (2-3i)(2+3i) &= 2^{2}-(3i)^{2} \\ &= 4-9i^{2} = 4-9(-1) = 13 \end{aligned}$$"
+        if qid == "remedial_remedial_32_05":
+            stem_txt = "解下列各二次方程。(5 – 10)\n$x^{2} - 3x = 0$"
+            ans_txt = "$x = 0$ 或 $x = 3$"
+            sol_txt = r"$$\begin{aligned} x^{2}-3x &= 0 \\ x(x-3) &= 0 \\ x = 0 \text{ 或 } x &= 3 \end{aligned}$$"
+        if qid == "remedial_remedial_35_01":
+            stem_txt = "求下列各二次方程的判別式的值，並由此判別該方程的根的性質。(1 – 8)\n$x^{2} + 4x - 9 = 0$"
+            ans_txt = "$\\Delta = 52$；兩個不相等實根"
+            sol_txt = r"$$\begin{aligned} \Delta &= 4^{2}-4(1)(-9) \\ &= 52 > 0 \end{aligned}$$" + "\n∴ 方程有兩個不相等實根。"
+        if qid == "remedial_remedial_41_01":
+            stem_txt = "在下列各題中，完成長除法計算，並寫出商式和餘式。\n(a) $(2x^{2} + 3x + 1) \\div x$\n(b) $(3x^{2} - 2x + 3) \\div x$"
+            ans_txt = "(a) 商式 $= 2x + 3$，餘式 $= 1$\n(b) 商式 $= 3x - 2$，餘式 $= 3$"
+            sol_txt = "(a) $(2x^{2} + 3x + 1) \\div x$ 得商式 $= 2x + 3$，餘式 $= 1$。\n(b) $(3x^{2} - 2x + 3) \\div x$ 得商式 $= 3x - 2$，餘式 $= 3$。"
+            _pfx, _sparts = split_parts(stem_txt)
+        if qid == "remedial_remedial_43_02":
+            stem_txt = "在下列各題中，求單項式的 H.C.F. 和 L.C.M.。(1 – 6)\n$5ab$ 和 $2a^{2}b^{2}$"
+        if qid == "remedial_remedial_44_07":
+            stem_txt = "根據餘式定理求下列各題中的餘數。(2 – 7)\n$(x^{3} + 2x^{2} - 3x - 9) \\div (2 + x)$"
+            ans_txt = "$-3$"
+            sol_txt = "設 $f(x) = x^{3} + 2x^{2} - 3x - 9$。\n根據餘式定理，\n餘數 $= f(-2) = (-2)^{3} + 2(-2)^{2} - 3(-2) - 9 = -8 + 8 + 6 - 9 = -3$。"
+        if qid == "remedial_remedial_45_01":
+            ans_txt = "(a) 是\n(b) 不是"
+        if qid == "remedial_remedial_46_14":
+            stem_txt = "化簡下列各數式。(11 – 14)\n$\\frac{2b^{2}-5b^{3}}{ab+a} \\div \\frac{4-25b^{2}}{a^{3}b+a^{3}b^{2}}$"
+            ans_txt = "$\\frac{a^{2}b^{3}}{2+5b}$"
+            sol_txt = r"$$\begin{aligned} \frac{2b^{2}-5b^{3}}{ab+a} \div \frac{4-25b^{2}}{a^{3}b+a^{3}b^{2}} &= \frac{b^{2}(2-5b)}{a(b+1)} \times \frac{a^{3}b(1+b)}{(2+5b)(2-5b)} \\ &= \frac{a^{2}b^{3}}{2+5b} \end{aligned}$$"
+        if qid == "remedial_remedial_47_02":
+            ans_txt = "(a) $0.966$\n(b) $1.73$"
+            sol_txt = "(a) $L$ 的斜率 $= \\tan 44^\\circ = 0.966$（準確至三位有效數字）。\n(b) $L$ 的斜率 $= \\tan 60^\\circ = 1.73$（準確至三位有效數字）。"
+        if qid == "remedial_remedial_47_03":
+            stem_txt = "給定直線 $L$ 的斜率，求 $L$ 的傾角 $\\theta$，準確至二位小數。\n(a) 斜率 $= 1.3$\n(b) 斜率 $= 2.7$"
+            ans_txt = "(a) $52.43^\\circ$\n(b) $69.68^\\circ$"
+            sol_txt = (
+                "(a) ∵ $L$ 的斜率 $= \\tan\\theta$，∴ $1.3 = \\tan\\theta$，$\\theta = 52.43^\\circ$（準確至二位小數）。\n"
+                "(b) ∵ $L$ 的斜率 $= \\tan\\theta$，∴ $2.7 = \\tan\\theta$，$\\theta = 69.68^\\circ$（準確至二位小數）。"
+            )
+            _pfx, _sparts = split_parts(stem_txt)
+        if qid == "remedial_remedial_47_04":
+            stem_txt = "在下列各題中，求通過給定兩點的直線的斜率和傾角 $\\theta$。(如有需要，取答案準確至三位有效數字。)\n(a) 見圖 (a)\n(b) 見圖 (b)"
+            ans_txt = "(a) 斜率 $= \\frac{3}{2}$，傾角 $\\theta = 56.3^\\circ$\n(b) 斜率 $= 1$，傾角 $\\theta = 45^\\circ$"
+            sol_txt = (
+                "(a) $AB$ 的斜率 $= \\frac{(-4)-5}{(-4)-2} = \\frac{-9}{-6} = \\frac{3}{2}$。∵ $AB$ 的斜率 $= \\tan\\theta$，∴ $\\frac{3}{2} = \\tan\\theta$，$\\theta = 56.3^\\circ$（準確至三位有效數字）。\n"
+                "(b) $PQ$ 的斜率 $= \\frac{2-(-6)}{6-(-2)} = \\frac{8}{8} = 1$。∵ $PQ$ 的斜率 $= \\tan\\theta$，∴ $1 = \\tan\\theta$，$\\theta = 45^\\circ$。"
+            )
+            _pfx, _sparts = split_parts(stem_txt)
+        if qid == "remedial_remedial_41_10":
+            sol_txt = re.sub(r"\\+\s*\$", "$", sol_txt)
+            sol_txt = re.sub(r"\$([^$\n]+?)\s*\\+\s*\$", lambda mm: f"$$\\begin{{aligned}} {mm.group(1).strip()} \\end{{aligned}}$$", sol_txt)
+        # RemedialWS 33 Linear Inequalities (p.37-38, Q1-Q18): cleanly fix 2-col floating-box solutions & bleeding
+        _REM21 = {
+            "remedial_remedial_21_01": ("解下列各不等式，並在數線上表示其解。(1 – 6)\n$x - 5 > 8$", "$x > 13$", r"$$\begin{aligned} x - 5 > 8 \\ x > 8 + 5 \\ x > 13 \end{aligned}$$"),
+            "remedial_remedial_21_02": ("解下列各不等式，並在數線上表示其解。(1 – 6)\n$x + 2 < -3$", "$x < -5$", r"$$\begin{aligned} x + 2 < -3 \\ x < -3 - 2 \\ x < -5 \end{aligned}$$"),
+            "remedial_remedial_21_03": ("解下列各不等式，並在數線上表示其解。(1 – 6)\n$8x \\le 16$", "$x \\le 2$", r"$$\begin{aligned} 8x \le 16 \\ \frac{8x}{8} \le \frac{16}{8} \\ x \le 2 \end{aligned}$$"),
+            "remedial_remedial_21_04": ("解下列各不等式，並在數線上表示其解。(1 – 6)\n$\\frac{x}{4} \\ge 3$", "$x \\ge 12$", r"$$\begin{aligned} \frac{x}{4} \ge 3 \\ \frac{x}{4} \times 4 \ge 3 \times 4 \\ x \ge 12 \end{aligned}$$"),
+            "remedial_remedial_21_05": ("解下列各不等式，並在數線上表示其解。(1 – 6)\n$-12x \\le 36$", "$x \\ge -3$", r"$$\begin{aligned} -12x \le 36 \\ \frac{-12x}{-12} \ge \frac{36}{-12} \\ x \ge -3 \end{aligned}$$"),
+            "remedial_remedial_21_06": ("解下列各不等式，並在數線上表示其解。(1 – 6)\n$\\frac{-4x}{5} \\ge 20$", "$x \\le -25$", r"$$\begin{aligned} \frac{-4x}{5} \ge 20 \\ -4x \ge 100 \\ x \le -25 \end{aligned}$$"),
+            "remedial_remedial_21_07": ("解下列各不等式，並在數線上表示其解。(7 – 12)\n$3x + 1 \\ge -11$", "$x \\ge -4$", r"$$\begin{aligned} 3x + 1 \ge -11 \\ 3x \ge -12 \\ x \ge -4 \end{aligned}$$"),
+            "remedial_remedial_21_08": ("解下列各不等式，並在數線上表示其解。(7 – 12)\n$5x - 2 \\ge -17$", "$x \\ge -3$", r"$$\begin{aligned} 5x - 2 \ge -17 \\ 5x \ge -15 \\ x \ge -3 \end{aligned}$$"),
+            "remedial_remedial_21_09": ("解下列各不等式，並在數線上表示其解。(7 – 12)\n$19 - 2x < 13$", "$x > 3$", r"$$\begin{aligned} 19 - 2x < 13 \\ -2x < -6 \\ x > 3 \end{aligned}$$"),
+            "remedial_remedial_21_10": ("解下列各不等式，並在數線上表示其解。(7 – 12)\n$\\frac{x}{2} - 3 < -7$", "$x < -8$", r"$$\begin{aligned} \frac{x}{2} - 3 < -7 \\ \frac{x}{2} < -4 \\ x < -8 \end{aligned}$$"),
+            "remedial_remedial_21_11": ("解下列各不等式，並在數線上表示其解。(7 – 12)\n$\\frac{3-x}{2} \\le 4$", "$x \\ge -5$", r"$$\begin{aligned} \frac{3-x}{2} \le 4 \\ 3 - x \le 8 \\ -x \le 5 \\ x \ge -5 \end{aligned}$$"),
+            "remedial_remedial_21_12": ("解下列各不等式，並在數線上表示其解。(7 – 12)\n$-2 > \\frac{3x-5}{7}$", "$x < -3$", r"$$\begin{aligned} -2 > \frac{3x-5}{7} \\ -14 > 3x - 5 \\ -9 > 3x \\ x < -3 \end{aligned}$$"),
+            "remedial_remedial_21_13": ("解下列各不等式，並在數線上表示其解。(13 – 18)\n$8x < 4 - 2x$", "$x < \\frac{2}{5}$", r"$$\begin{aligned} 8x < 4 - 2x \\ 10x < 4 \\ x < \frac{2}{5} \end{aligned}$$"),
+            "remedial_remedial_21_14": ("解下列各不等式，並在數線上表示其解。(13 – 18)\n$9x + 2 \\le 3x - 10$", "$x \\le -2$", r"$$\begin{aligned} 9x + 2 \le 3x - 10 \\ 6x \le -12 \\ x \le -2 \end{aligned}$$"),
+            "remedial_remedial_21_15": ("解下列各不等式，並在數線上表示其解。(13 – 18)\n$6x - 5 > -3x + 13$", "$x > 2$", r"$$\begin{aligned} 6x - 5 > -3x + 13 \\ 9x > 18 \\ x > 2 \end{aligned}$$"),
+            "remedial_remedial_21_16": ("解下列各不等式，並在數線上表示其解。(13 – 18)\n$-5x - 15 \\ge 3x + 9$", "$x \\le -3$", r"$$\begin{aligned} -5x - 15 \ge 3x + 9 \\ -8x \ge 24 \\ x \le -3 \end{aligned}$$"),
+            "remedial_remedial_21_17": ("解下列各不等式，並在數線上表示其解。(13 – 18)\n$3(x - 8) \\ge 5x$", "$x \\le -12$", r"$$\begin{aligned} 3(x - 8) \ge 5x \\ 3x - 24 \ge 5x \\ -2x \ge 24 \\ x \le -12 \end{aligned}$$"),
+            "remedial_remedial_21_18": ("解下列各不等式，並在數線上表示其解。(13 – 18)\n$-x > -3(4 - x)$", "$x < 3$", r"$$\begin{aligned} -x > -3(4 - x) \\ -x > -12 + 3x \\ -4x > -12 \\ x < 3 \end{aligned}$$"),
+        }
+        if qid in _REM21:
+            stem_txt, ans_txt, sol_txt = _REM21[qid]
+            _pfx, _sparts = split_parts(stem_txt)
+        if qid == "qb_qb_13_68":
+            # Replace 3 stray WMF formula screenshots (image1248/1250/1252_wmf) with exact LaTeX verified from qb p.1223
+            sol_figs = []
+            ans_figs = []
+            ans_txt = "(a) $k = -12$\n(b) $P(-6, 0)$，$Q(1, 0)$\n(c) $x = -\\frac{5}{2}$\n(d) $\\left(-\\frac{5}{2}, -\\frac{49}{2}\\right)$"
+            sol_txt = (
+                "(a) ∵ $y$ 截距 $= -12$，∴ $k = -12$。\n"
+                "(b) 從 (a) 可得，$y = 2x^{2} + 10x - 12$。當 $y = 0$ 時，$2x^{2} + 10x - 12 = 0$，$x^{2} + 5x - 6 = 0$，$(x - 1)(x + 6) = 0$，$x = 1$ 或 $x = -6$。∴ $P$ 和 $Q$ 的坐標分別是 $(-6, 0)$ 和 $(1, 0)$。\n"
+                "(c) ∵ $PQ$ 的中點的坐標 $= \\left(\\frac{-6+1}{2}, \\frac{0+0}{2}\\right) = \\left(-\\frac{5}{2}, 0\\right)$，∴ 該圖像的對稱軸是 $x = -\\frac{5}{2}$。\n"
+                "(d) 當 $x = -\\frac{5}{2}$ 時，$y = 2\\left(-\\frac{5}{2}\\right)^{2} + 10\\left(-\\frac{5}{2}\\right) - 12 = -\\frac{49}{2}$。∴ 頂點的坐標是 $\\left(-\\frac{5}{2}, -\\frac{49}{2}\\right)$。"
+            )
+        if qid == "add_rev_add_rev_03_18":
+            # Drop stray Q19 diagram (image46) anchored at end of Q18(b)
+            figs = [f for f in figs if "image46" not in f.get("file", "")]
+        if qid == "qb_qb_13_104":
+            ans_txt = ans_txt.replace("$$560", r"\$560").replace("$$", "")
+            sol_txt = sol_txt.replace("$$560", r"\$560")
+        if qid == "qb_qb_13_103":
+            stem_txt = re.sub(
+                r"一間蛋糕麫包店[^\n]+",
+                lambda _: r"一間蛋糕麫包店每天製作並售出 $x$ 個蛋糕，其中 $0 \le x \le 1800$。每天的總成本 \$C 可表示成 $C = 3000 + 5x$。每個蛋糕的售價為 \$S，其中 $S = 20 - \frac{x}{100}$。設每天的盈利為 \$P。",
+                stem_txt,
+            )
+        if qid == "cont_assess_cont_assess_12_05":
+            tbl_12_05 = _register_native_table(
+                [["$N$", "$42$", "$40$", "$37$", "$32$", "$28$"], ["$t$", "$0$", "$3$", "$6$", "$9$", "$12$"]],
+                header_rows=1, header_cols=1,
+            )
+            stem_txt = re.sub(
+                r"N\s*\|\s*42[^\n]*\n\s*t\s*\|\s*0[^\n]*",
+                lambda _: tbl_12_05,
+                stem_txt,
+            )
+        if qid == "cont_assess_cont_assess_04_04" and sol_figs:
+            # The y=x^2+x+1 graph belongs to part (b) (drawing), both in answer and analysis.
+            ans_fig_by_part["b"] = sol_figs[0]
+            sol_figs = {"b": sol_figs}
+        if qid in ("qb_qb_04_20", "lesson_ws_lesson_ws_04_03", "lesson_ws_lesson_ws_04_04") and sol_figs:
+            # Pure drawing part (a): attach finished graph directly into answer as well as analysis.
+            ans_fig_by_part["a"] = sol_figs[0]
+        if qid == "qb_qb_19_16":
+            sol_txt = "商式 $2x^{2}+2x+2$，餘式 $3$"
+        if qid == "cross_mcq_cross_mcq_01_01":
+            sol_txt = re.sub(
+                r"設原來的成本為.*?(?=我們可得)",
+                lambda _: "設原來的成本為 $P$ 及 $r=\\frac{x}{100}$。新的成本是 $(1+r)P$，標價是 $1.8P$ 及售價是 $1.8P(1-r)$。\n",
+                sol_txt,
+                count=1,
+                flags=re.S,
+            )
+        if qid == "qb_qb_19_01":
+            ans_figs = []
+        if qid == "add_rev_add_rev_01_55":
+            ans_txt = "(a)\n(b) $9$"
+            sol_txt = re.sub(r"\$\$([\s\S]*?)\$\$", lambda mm: "$$" + re.sub(r"\s*\n\s*", " ", mm.group(1)).strip() + "$$", sol_txt)
+            sol_txt = re.sub(r"\$\$\s*\\begin\{aligned\}\s*\(b\)", r"(b) $$\\begin{aligned}", sol_txt)
+            if not re.search(r"(?m)^\(a\)", sol_txt):
+                sol_txt = "(a) 見圖。\n" + (sol_txt if sol_txt.lstrip().startswith("(b)") else "(b) " + sol_txt)
+    if sol_txt and (re.fullmatch(r"[\s\\$]+", sol_txt) or re.fullmatch(r"[\s\(\)a-z]+", sol_txt)):
         sol_txt = ""
-    if qid == "qb_qb_13_103":
-        stem_txt = re.sub(
-            r"一間蛋糕麫包店[^\n]+",
-            lambda _: r"一間蛋糕麫包店每天製作並售出 $x$ 個蛋糕，其中 $0 \le x \le 1800$。每天的總成本 \$C 可表示成 $C = 3000 + 5x$。每個蛋糕的售價為 \$S，其中 $S = 20 - \frac{x}{100}$。設每天的盈利為 \$P。",
-            stem_txt,
-        )
-    if qid == "cont_assess_cont_assess_12_05":
-        # Restore the flattened pipe-table stem as a bordered LaTeX array
-        # (values verified against source page p.57; screenshot crop unnecessary
-        # for this simple numeric table and would lose text searchability).
-        stem_txt = re.sub(
-            r"N\s*\|\s*42[^\n]*\n\s*t\s*\|\s*0[^\n]*",
-            lambda _: r"$$\begin{array}{c|ccccc} N & 42 & 40 & 37 & 32 & 28 \\ \hline t & 0 & 3 & 6 & 9 & 12 \end{array}$$",
-            stem_txt,
-        )
-    if qid == "cont_assess_cont_assess_04_04" and sol_figs:
-        # The y=x^2+x+1 graph belongs to part (b) (drawing), not the first sub-question.
-        sol_figs = {"b": sol_figs}
-    if qid == "qb_qb_19_16":
-        # Long-division layout object decodes garbled in aligned form; the
-        # quotient/remainder are verified from the source working (qb p.2069).
-        sol_txt = "商式 $2x^{2}+2x+2$，餘式 $3$"
-    if qid == "cross_mcq_cross_mcq_01_01":
-        sol_txt = re.sub(
-            r"設原來的成本為.*?(?=我們可得)",
-            lambda _: "設原來的成本為 $P$ 及 $r=\\frac{x}{100}$。新的成本是 $(1+r)P$，標價是 $1.8P$ 及售價是 $1.8P(1-r)$。\n",
-            sol_txt,
-            count=1,
-            flags=re.S,
-        )
-    if qid == "qb_qb_19_01":
-        # Answer text is supplied by answer_overrides.json; the long-division
-        # working image stays in analysis only (sol_figs), not in the answer field.
-        ans_figs = []
-    if qid == "add_rev_add_rev_01_55":
-        ans_txt = "(a) 作圖見解析\n(b) $9$"
-        sol_txt = re.sub(r"\$\$([\s\S]*?)\$\$", lambda mm: "$$" + re.sub(r"\s*\n\s*", " ", mm.group(1)).strip() + "$$", sol_txt)
-        sol_txt = re.sub(r"\$\$\s*\\begin\{aligned\}\s*\(b\)", r"(b) $$\\begin{aligned}", sol_txt)
-        if not re.search(r"(?m)^\(a\)", sol_txt):
-            sol_txt = "(a) 作圖見原卷解析\n" + (sol_txt if sol_txt.lstrip().startswith("(b)") else "(b) " + sol_txt)
+    if (
+        qtype == "short_answer"
+        and not ans_figs
+        and not ans_fig_by_part
+        and (not ov or qid in _DEFERRED_OV)
+        and not (not _sparts and ("[[NATIVETBL:" in stem_txt or "[[NATIVETBL:" in ans_txt))
+    ):
+        stem_txt, ans_txt, sol_txt = _flatten_roman_in_item(stem_txt, ans_txt, sol_txt)
+        _pfx, _sparts = split_parts(stem_txt)
+        if ov and qid in _DEFERRED_OV:
+            if source_labels and (source_labels != _nested_display or len(_sparts) != len(source_labels)):
+                raise ValueError(f"{qid}: unexpected nested labels {_nested_display!r}")
+            ans_txt = _apply_answer_override(qid, ans_txt, ov, _sparts)
     if qtype == "short_answer" and not ans_txt and not ans_figs and not ans_fig_by_part:
         flags.append("NO_SOURCE_ANSWER")
         stats["empty_ans"] += 1
@@ -2726,6 +4067,72 @@ def process_item(cb, ctx, page_idx, mod_key, mod_fig_dir, path_to_meta,
     else:
         q_page, a_page, sol_page = 1, None, None
 
+    # Align multi-part analysis so (b)/(c) NEVER get swallowed into sq1 when leading `(a)` was omitted!
+    analysis_arg = sol_txt if sol_txt else None
+    if qtype == "short_answer" and _sparts and sol_txt:
+        _slbls = [l for l, _ in _sparts]
+        _s_clean = sol_txt.strip()
+        # Strip bogus leading `(b) ` when followed by `(a)` or a second `(b)` (Remedial TE interleaved artifact)
+        _s_clean = re.sub(r"^\(b\)\s+(?=\(a\))", "", _s_clean)
+        if re.match(r"^\(b\)\s+", _s_clean) and re.search(r"\n\s*\(b\)(?:\s|$)", _s_clean):
+            _s_clean = "(a) " + re.sub(r"^\(b\)\s+", "", _s_clean, count=1)
+        elif re.match(r"^\([bc]\)\s+", _s_clean) and not re.search(r"(?m)^\s*\(a\)(?:\s|$)", _s_clean):
+            # Only `(b)` (or `(c)`) analysis present (e.g. qb_10_21, remedial_12_01..04)
+            _m_only = re.match(r"^\(([bc])\)\s*([\s\S]*)$", _s_clean)
+            if _m_only:
+                _lbl_only = _m_only.group(1)
+                _body_only = _m_only.group(2).strip()
+                if _lbl_only in _slbls:
+                    # Check if _body_only itself starts with working for (a) and has no other labels -> belongs to (a) or (_lbl_only)
+                    if mod_key == "remedial":
+                        analysis_arg = {"a": _body_only}
+                    else:
+                        analysis_arg = {_lbl_only: _body_only}
+        if isinstance(analysis_arg, str):
+            # If 2-part stem `(a)/(b)` and analysis has `(c)` without `(b)`, normalize `(c)` -> `(b)`
+            if _slbls == ["a", "b"] and re.search(r"(?m)^\s*\(c\)(?:\s|$)", _s_clean) and not re.search(r"(?m)^\s*\(b\)(?:\s|$)", _s_clean):
+                _s_clean = re.sub(r"(?m)^(\s*)\(c\)(?=\s|$)", r"\1(b)", _s_clean)
+            # If analysis has `(b)` on its own line but omitted leading `(a)`, prepend `(a) ` so split_parts splits cleanly!
+            if not re.search(r"(?m)^\s*\(a\)(?:\s|$)", _s_clean) and re.search(r"(?m)^\s*\(b\)(?:\s|$)", _s_clean):
+                _s_clean = "(a) " + _s_clean
+            # Check if split_parts now matches _slbls cleanly; if flattened >2 parts (e.g. qb_12_18/17_51/23_88), map segments into dict!
+            _, _sol_p = split_parts(_s_clean)
+            if _sol_p and [l for l, _ in _sol_p] == _slbls:
+                analysis_arg = _s_clean
+            elif re.search(r"(?m)^\s*\([b-f]\)(?:\s|$)", _s_clean):
+                # Split by every line-start `(a)..(f)` into explicit dict so NO subpart label leaks into sq1!
+                _ms = list(re.finditer(r"(?m)^\s*\(([a-f])\)(?:\s+|$)", _s_clean))
+                _sdict = {}
+                if _ms and _ms[0].start() > 0:
+                    _pre = _s_clean[:_ms[0].start()].strip()
+                    if _pre:
+                        _sdict["a"] = _pre
+                for _mi, _mm in enumerate(_ms):
+                    _ml = _mm.group(1)
+                    _mend = _ms[_mi + 1].start() if _mi + 1 < len(_ms) else len(_s_clean)
+                    _mbody = _s_clean[_mm.end():_mend].strip()
+                    if _mbody:
+                        _target = _ml if _ml in _slbls else _slbls[-1]
+                        _sdict[_target] = (_sdict.get(_target, "") + "\n" + _mbody).strip()
+                if _sdict:
+                    analysis_arg = _sdict
+            else:
+                analysis_arg = _s_clean
+
+    # Ensure image-only answer parts stay aligned through cb.add() split_parts, then strip sentinel block
+    if qtype == "short_answer" and _sparts and ans_fig_by_part:
+        _a_map_tmp = {}
+        for _m_ap in re.finditer(r"(?m)^\s*\(([a-f])\)[ \t]*(.*)$", ans_txt or ""):
+            _a_map_tmp[_m_ap.group(1)] = _m_ap.group(2).strip()
+        if any(lbl in ans_fig_by_part and not _a_map_tmp.get(lbl) for lbl, _ in _sparts):
+            _rebuilt_a = []
+            for lbl, _ in _sparts:
+                _v = _a_map_tmp.get(lbl, "")
+                if not _v and lbl in ans_fig_by_part:
+                    _v = "[[IMGONLY]]"
+                _rebuilt_a.append(f"({lbl}) {_v}".rstrip())
+            ans_txt = "\n".join(_rebuilt_a)
+
     cb.add(
         section_key=sec_key,
         node_name=node_name,
@@ -2742,7 +4149,7 @@ def process_item(cb, ctx, page_idx, mod_key, mod_fig_dir, path_to_meta,
         title_num=f"#{q_seq:02d}",
         flags=sorted(set(flags)),
         answer_page=a_page,
-        analysis=sol_txt if sol_txt else None,
+        analysis=analysis_arg,
         analysis_figure=sol_figs if sol_figs else None,
         answer_figure=(
             [ans_fig_by_part.get(lbl) for lbl, _ in _sparts]
@@ -2753,6 +4160,73 @@ def process_item(cb, ctx, page_idx, mod_key, mod_fig_dir, path_to_meta,
     it = cb.items[-1]
     if it["id"] != qid:
         raise ValueError(f"item id {it['id']} differs from expected {qid}")
+    # Strip [[IMGONLY]] placeholder blocks from image-only drawing answers
+    for _sq in it["exercise"].get("item_list") or []:
+        if isinstance(_sq.get("answer"), list):
+            _sq["answer"] = [
+                b for b in _sq["answer"]
+                if not (
+                    isinstance(b, dict)
+                    and b.get("_type") == "block"
+                    and "".join(c.get("text", "") for c in (b.get("children") or []) if c.get("_type") == "span").strip() == "[[IMGONLY]]"
+                )
+            ]
+    _materialize_item_tables(it, qid)
+
+    # Class 3A: Move 1-to-1 per-subpart stem images from `content` into each `sq[i].text`
+    _il = it["exercise"].get("item_list") or []
+    _c_blks = it.get("content") or []
+    _c_img_blks = [b for b in _c_blks if isinstance(b, dict) and any(c.get("_type") == "image" for c in (b.get("children") or []))]
+    _c_non_img_blks = [b for b in _c_blks if b not in _c_img_blks]
+    _c_plain = " ".join(c.get("text", "") for b in _c_non_img_blks if isinstance(b, dict) for c in (b.get("children") or []) if c.get("_type") == "span")
+    _sq_has_imgs = any(
+        isinstance(b, dict) and any(c.get("_type") == "image" for c in (b.get("children") or []))
+        for _sq in _il for b in (_sq.get("text") or [])
+    )
+    if (
+        len(_il) >= 2
+        and len(_c_img_blks) == len(_il)
+        and not _sq_has_imgs
+        and not re.search(r"圖\s*[12]|圖\s*1–4|同一圖", _c_plain)
+    ):
+        it["content"] = _c_non_img_blks
+        for _i_sq, (_sq, _ib) in enumerate(zip(_il, _c_img_blks)):
+            _sq.setdefault("text", []).append(_ib)
+            # Clean redundant `見圖 (a)` placeholder now that the figure lives directly inside this sub-question
+            for _tb in _sq.get("text") or []:
+                if isinstance(_tb, dict):
+                    for _ch in _tb.get("children") or []:
+                        if _ch.get("_type") == "span" and "見圖" in (_ch.get("text") or ""):
+                            _ch["text"] = re.sub(r"\s*見圖\s*\([a-f]\)", "", _ch["text"]).strip()
+            for _pf in ("plain_text", "search_text"):
+                if _sq.get(_pf) and "見圖" in _sq[_pf]:
+                    _sq[_pf] = re.sub(r"\s*見圖\s*\([a-f]\)", "", _sq[_pf]).strip()
+    elif BOOK_ID == "4A_TR_CN" and qid == "qb_qb_13_117" and len(_c_img_blks) == 2 and len(_il) >= 3:
+        it["content"] = _c_non_img_blks
+        _il[0].setdefault("text", []).append(_c_img_blks[0])
+        _il[2].setdefault("text", []).append(_c_img_blks[1])
+    elif BOOK_ID == "4A_TR_CN" and qid == "add_rev_add_rev_01_29" and len(_c_img_blks) == 2 and len(_il) >= 2:
+        it["content"] = _c_non_img_blks
+        _il[0].setdefault("text", []).append(_c_img_blks[0])
+        _il[1].setdefault("text", []).append(_c_img_blks[1])
+
+    # Class 3B: Split stacked `sq[0].analysis` images (lesson_ws_10_05, qb_14_09), and mirror cropped drawing answers into analysis when analysis has no image
+    if BOOK_ID == "4A_TR_CN" and qid in ("lesson_ws_lesson_ws_10_05", "qb_qb_14_09") and len(_il) == 2:
+        _a0 = _il[0].get("analysis") or []
+        _a0_imgs = [b for b in _a0 if isinstance(b, dict) and any(c.get("_type") == "image" for c in (b.get("children") or []))]
+        if len(_a0_imgs) == 2:
+            _il[0]["analysis"] = [b for b in _a0 if b not in _a0_imgs] + [_a0_imgs[0]]
+            _il[1].setdefault("analysis", []).append(_a0_imgs[1])
+    if BOOK_ID == "4A_TR_CN" and qid in (
+        "add_rev_add_rev_01_20", "add_rev_add_rev_01_21", "add_rev_add_rev_01_50",
+        "add_rev_add_rev_01_51", "add_rev_add_rev_01_54", "add_rev_add_rev_01_55",
+        "lesson_ws_lesson_ws_10_04", "qb_qb_12_21", "basic_enhanced_basic_enhanced_12_07",
+    ):
+        for _sq in _il:
+            _ans_imgs_b = [b for b in (_sq.get("answer") or []) if isinstance(b, dict) and any(c.get("_type") == "image" for c in (b.get("children") or []))]
+            _ana_imgs_b = [b for b in (_sq.get("analysis") or []) if isinstance(b, dict) and any(c.get("_type") == "image" for c in (b.get("children") or []))]
+            if _ans_imgs_b and not _ana_imgs_b:
+                _sq.setdefault("analysis", []).extend(_ans_imgs_b)
     # Restore ORIGINAL nested numbering "(a)(i)" in displayed stems: the builder
     # split on flat (a)(b)(c)... labels, so rewrite each sq's leading label back.
     if _nested_display:
@@ -2760,7 +4234,7 @@ def process_item(cb, ctx, page_idx, mod_key, mod_fig_dir, path_to_meta,
             if _idx >= len(_nested_display):
                 break
             _orig = _nested_display[_idx]
-            if "(" not in _orig:
+            if "(" not in _orig and not source_labels:
                 continue
             _flat = chr(ord("a") + _idx)
             # "b(i)" -> "(b)(i)" (source numbering), not "(b(i))"
@@ -2778,6 +4252,9 @@ def process_item(cb, ctx, page_idx, mod_key, mod_fig_dir, path_to_meta,
             for _k in ("plain_text", "search_text"):
                 if _sq.get(_k):
                     _sq[_k] = re.sub(rf"^(\s*)\({_flat}\)[ \t]*", rf"\1{_disp} ", _sq[_k], count=1)
+    if BOOK_ID == "4A_TR_CN":
+        merge_wrapped_prose_blocks(it)
+    apply_reviewed_parts(it, ov)
     it["exercise"]["title"] = f"{cb.ch_title} · {leaf_title} #{q_seq:02d}"
     for sq in it["exercise"].get("item_list", []):
         sq["relationTags"] = [
@@ -2800,6 +4277,19 @@ def process_item(cb, ctx, page_idx, mod_key, mod_fig_dir, path_to_meta,
         m["figure_crop"] = crop_meta
     if ov:
         m["answer_override"] = ov.get("source", "")
+    if BOOK_ID == "4A_TR_CN" and qid in ("qb_qb_12_21", "qb_qb_23_86", "lesson_ws_lesson_ws_12_02", "remedial_remedial_29_02"):
+        m["allow_unsplit_subparts"] = True
+    # Single-question fill-in-the-blank tables whose rows are labeled `(a)/(b)/(c)...` are intentionally 1 item
+    if len(it["exercise"].get("item_list") or []) == 1:
+        _all_stem_blks = list(it.get("content") or []) + list(it["exercise"]["item_list"][0].get("text") or [])
+        if any(isinstance(b, dict) and b.get("_type") == "table" for b in _all_stem_blks):
+            _non_tbl_txt = "\n".join(
+                "".join(c.get("text", "") for c in b.get("children", []) if c.get("_type") == "span")
+                for b in _all_stem_blks
+                if isinstance(b, dict) and b.get("_type") == "block"
+            )
+            if not (re.search(r"(?:^|\n|\s)\(a\)", _non_tbl_txt) and re.search(r"(?:^|\n|\s)\(b\)", _non_tbl_txt)):
+                m["allow_unsplit_subparts"] = True
     m["flags"] = [fl for fl in (m.get("flags") or []) if fl not in ("HAS_FIGURE", "SPECIAL_SYMBOL_CHECK", "MISSING_ANSWER")]
     m["chapter_name"] = cb.ch_title
     m["section_name"] = leaf_title
@@ -3004,6 +4494,20 @@ def main():
             print(f"  [MOD EMPTY] {mod_full_title}", flush=True)
             continue
         cb.save(label=f"{BOOK_NAME} · {mod_full_title}", update_manifest=False)
+        # Prune any transiently exported figures replaced later by overrides/LaTeX/crops
+        _mod_refs = set()
+        _stk = [cb.items]
+        while _stk:
+            _cur = _stk.pop()
+            if isinstance(_cur, dict):
+                if _cur.get("_type") == "image":
+                    _mod_refs.add(os.path.basename(_cur.get("src") or ""))
+                _stk.extend(_cur.values())
+            elif isinstance(_cur, list):
+                _stk.extend(_cur)
+        for _fn in list(os.listdir(mod_fig_dir)):
+            if os.path.splitext(_fn)[1].lower() in (".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp") and _fn not in _mod_refs:
+                os.remove(os.path.join(mod_fig_dir, _fn))
         all_items.extend(cb.items)
         chapter_tree.append({
             "name": mod_full_title, "full_name": mod_full_title, "count": len(cb.items),

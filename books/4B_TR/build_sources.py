@@ -402,7 +402,7 @@ def main():
         "book_id": "4B_TR",
         "book_name": "培生 高中數學與生活【教师资源 英文版】 4B",
         "series": "培生 高中數學與生活【教师资源 英文版】",
-        "category": "教师资源",
+        "category": "教师资源 英文版",
         "subject_id": 9,
         "subject_name": "必修数学",
         "base_dir": SRC_ROOT_REL,

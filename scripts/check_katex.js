@@ -50,12 +50,51 @@ function loadKatex() {
   return null;
 }
 
+function parseQidFilter(args) {
+  const qids = new Set();
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (a === '--qids' && i + 1 < args.length) {
+      for (const tok of args[++i].split(/[\s,]+/)) {
+        if (tok) qids.add(tok);
+      }
+    } else if (a.startsWith('--qids=')) {
+      for (const tok of a.slice('--qids='.length).split(/[\s,]+/)) {
+        if (tok) qids.add(tok);
+      }
+    } else if (a === '--qids-file' && i + 1 < args.length) {
+      const content = fs.readFileSync(path.resolve(args[++i]), 'utf8');
+      for (const tok of content.split(/[\s,]+/)) {
+        if (tok) qids.add(tok);
+      }
+    } else if (a.startsWith('--qids-file=')) {
+      const content = fs.readFileSync(path.resolve(a.slice('--qids-file='.length)), 'utf8');
+      for (const tok of content.split(/[\s,]+/)) {
+        if (tok) qids.add(tok);
+      }
+    }
+  }
+  return qids.size > 0 ? qids : null;
+}
+
 function main() {
   const args = process.argv.slice(2);
   const asJson = args.includes('--json');
-  const target = args.find((a) => !a.startsWith('--'));
+  const qidFilter = parseQidFilter(args);
+  let target = null;
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (a === '--qids' || a === '--qids-file') {
+      i++;
+      continue;
+    }
+    if (!a.startsWith('--')) {
+      target = a;
+      break;
+    }
+  }
   if (!target) {
-    console.error('Usage: node scripts/check_katex.js <items.json> [--json]');
+    console.error('Usage: node scripts/check_katex.js <items.json> [--json] [--qids id1,id2] [--qids-file path]');
     process.exit(2);
   }
 
@@ -71,7 +110,10 @@ function main() {
   }
 
   const raw = JSON.parse(fs.readFileSync(path.resolve(target), 'utf8'));
-  const items = Array.isArray(raw) ? raw : (raw.items || raw.list || []);
+  const allItems = Array.isArray(raw) ? raw : (raw.items || raw.list || []);
+  const items = qidFilter
+    ? allItems.filter((it) => qidFilter.has(it.id || (it._meta && it._meta.id) || ''))
+    : allItems;
 
   let total = 0;
   const errors = [];
@@ -91,6 +133,13 @@ function main() {
         }
       }
       if (Array.isArray(b.children)) walk(b.children, qid, loc);
+      if (t === 'table') {
+        for (const [ri, row] of (b.rows || []).entries()) {
+          for (const [ci, cell] of (row.cells || []).entries()) {
+            walk(cell.content, qid, loc + '.table[' + ri + ',' + ci + ']');
+          }
+        }
+      }
     }
   }
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "简答题字段调整＋结构题分组"
+  short_description: "备份已录教材，迁移简答题和结构题，核对编号、素材和答案后切换本地预览"
+  default_prompt: "用 $weixue-question-migrate 调整简答题字段并恢复结构题分组，保留原数据并生成核对链接。"

@@ -1,0 +1,520 @@
+{
+  "data": [
+    {
+      "id": 424,
+      "subject_id": 9,
+      "name": "教育 数学新思维【教师资源 中文版】3B",
+      "sort": 87
+    },
+    {
+      "id": 423,
+      "subject_id": 9,
+      "name": "教育 数学新思维【教师资源 中文版】3A",
+      "sort": 86
+    },
+    {
+      "id": 422,
+      "subject_id": 9,
+      "name": "教育 数学新思维【教师资源 中文版】2B",
+      "sort": 85
+    },
+    {
+      "id": 421,
+      "subject_id": 9,
+      "name": "教育 数学新思维【教师资源 中文版】2A",
+      "sort": 84
+    },
+    {
+      "id": 420,
+      "subject_id": 9,
+      "name": "教育 数学新思维【教师资源 中文版】1B",
+      "sort": 83
+    },
+    {
+      "id": 419,
+      "subject_id": 9,
+      "name": "教育 数学新思维【教师资源 英文版】3B",
+      "sort": 82
+    },
+    {
+      "id": 418,
+      "subject_id": 9,
+      "name": "教育 数学新思维【教师资源 英文版】3A",
+      "sort": 81
+    },
+    {
+      "id": 417,
+      "subject_id": 9,
+      "name": "教育 数学新思维【教师资源 英文版】2B",
+      "sort": 80
+    },
+    {
+      "id": 416,
+      "subject_id": 9,
+      "name": "教育 数学新思维【教师资源 英文版】2A",
+      "sort": 79
+    },
+    {
+      "id": 410,
+      "subject_id": 9,
+      "name": "教图 创新数学【教师资源 中文版】 3B",
+      "sort": 78
+    },
+    {
+      "id": 409,
+      "subject_id": 9,
+      "name": "培生 高中數學與生活【教师资源 英文版】 5A",
+      "sort": 77
+    },
+    {
+      "id": 405,
+      "subject_id": 9,
+      "name": "教图 创新数学【教师资源 英文版】 2A",
+      "sort": 76
+    },
+    {
+      "id": 402,
+      "subject_id": 9,
+      "name": "教育 数学新思维【教师资源 英文版】1B",
+      "sort": 75
+    },
+    {
+      "id": 397,
+      "subject_id": 9,
+      "name": "培生 高中數學與生活【教师资源 英文版】 4A",
+      "sort": 74
+    },
+    {
+      "id": 396,
+      "subject_id": 9,
+      "name": "培生 高中數學與生活【教师资源 英文版】 4B",
+      "sort": 73
+    },
+    {
+      "id": 390,
+      "subject_id": 9,
+      "name": "培生 初中數學與生活【教师资源 英文版】3A",
+      "sort": 72
+    },
+    {
+      "id": 389,
+      "subject_id": 9,
+      "name": "培生 高中數學與生活【教师资源 中文版】 4B",
+      "sort": 71
+    },
+    {
+      "id": 388,
+      "subject_id": 9,
+      "name": "培生 高中數學與生活【教师资源 英文版】 5B",
+      "sort": 70
+    },
+    {
+      "id": 386,
+      "subject_id": 9,
+      "name": "教图 创新数学【教师资源 中文版】 1B",
+      "sort": 69
+    },
+    {
+      "id": 385,
+      "subject_id": 9,
+      "name": "教图 创新数学【教师资源 中文版】 3A",
+      "sort": 68
+    },
+    {
+      "id": 384,
+      "subject_id": 9,
+      "name": "教图 创新数学【教师资源 英文版】 2B",
+      "sort": 67
+    },
+    {
+      "id": 383,
+      "subject_id": 9,
+      "name": "教图 创新数学【教师资源 中文版】 2A",
+      "sort": 66
+    },
+    {
+      "id": 382,
+      "subject_id": 9,
+      "name": "教图 创新数学【教师资源 中文版】 2B",
+      "sort": 65
+    },
+    {
+      "id": 379,
+      "subject_id": 9,
+      "name": "教育 数学新思维【教师资源 中文版】1A",
+      "sort": 64
+    },
+    {
+      "id": 378,
+      "subject_id": 9,
+      "name": "教育 数学新思维【教师资源 中文版】 1B",
+      "sort": 63
+    },
+    {
+      "id": 377,
+      "subject_id": 9,
+      "name": "教图 创新数学【教师资源 英文版】 1B",
+      "sort": 62
+    },
+    {
+      "id": 375,
+      "subject_id": 9,
+      "name": "教图 创新数学【教师资源 中文版】 1A",
+      "sort": 61
+    },
+    {
+      "id": 369,
+      "subject_id": 9,
+      "name": "教图 创新数学【教师资源 英文版】 3A",
+      "sort": 60
+    },
+    {
+      "id": 368,
+      "subject_id": 9,
+      "name": "教图 创新数学【教师资源 英文版】 3B",
+      "sort": 59
+    },
+    {
+      "id": 367,
+      "subject_id": 9,
+      "name": "培生 初中數學與生活【教师资源 英文版】1A（新版）",
+      "sort": 58
+    },
+    {
+      "id": 365,
+      "subject_id": 9,
+      "name": "培生 初中數學與生活【教师资源 英文版】1A",
+      "sort": 57
+    },
+    {
+      "id": 357,
+      "subject_id": 9,
+      "name": "教師資源 中文版 1A",
+      "sort": 56
+    },
+    {
+      "id": 355,
+      "subject_id": 9,
+      "name": "教育 数学新思维【教师资源 英文版】1A",
+      "sort": 55
+    },
+    {
+      "id": 331,
+      "subject_id": 9,
+      "name": "培生 初中數學與生活【教师资源 中文版】 3B",
+      "sort": 54
+    },
+    {
+      "id": 327,
+      "subject_id": 9,
+      "name": "培生 初中數學與生活【教师资源 中文版】 3A",
+      "sort": 53
+    },
+    {
+      "id": 326,
+      "subject_id": 9,
+      "name": "教图 创新数学【教师资源 英文版】 1A",
+      "sort": 52
+    },
+    {
+      "id": 323,
+      "subject_id": 9,
+      "name": "教图 创新数学【教材 中文版】3B",
+      "sort": 51
+    },
+    {
+      "id": 317,
+      "subject_id": 9,
+      "name": "教图 创新数学【教材 中文版】3A",
+      "sort": 50
+    },
+    {
+      "id": 316,
+      "subject_id": 9,
+      "name": "教图 创新数学【教材 中文版】2B",
+      "sort": 49
+    },
+    {
+      "id": 315,
+      "subject_id": 9,
+      "name": "培生 高中數學與生活【教材 英文版】6",
+      "sort": 48
+    },
+    {
+      "id": 314,
+      "subject_id": 9,
+      "name": "培生 高中數學與生活【教材 英文版】5B",
+      "sort": 47
+    },
+    {
+      "id": 313,
+      "subject_id": 9,
+      "name": "培生 高中數學與生活【教材 英文版】5A",
+      "sort": 46
+    },
+    {
+      "id": 312,
+      "subject_id": 9,
+      "name": "培生 高中數學與生活【教材 英文版】4B",
+      "sort": 45
+    },
+    {
+      "id": 310,
+      "subject_id": 9,
+      "name": "培生 初中數學與生活【教师资源 中文版】 2B",
+      "sort": 44
+    },
+    {
+      "id": 309,
+      "subject_id": 9,
+      "name": "教图 创新数学【教材 中文版】2A",
+      "sort": 43
+    },
+    {
+      "id": 308,
+      "subject_id": 9,
+      "name": "培生 高中數學與生活【教材 英文版】4A",
+      "sort": 42
+    },
+    {
+      "id": 307,
+      "subject_id": 9,
+      "name": "培生 高中數學與生活【教材 中文版】6",
+      "sort": 41
+    },
+    {
+      "id": 305,
+      "subject_id": 9,
+      "name": "培生 高中數學與生活【教材 中文版】5B",
+      "sort": 40
+    },
+    {
+      "id": 304,
+      "subject_id": 9,
+      "name": "培生 高中數學與生活【教材 中文版】5A",
+      "sort": 39
+    },
+    {
+      "id": 302,
+      "subject_id": 9,
+      "name": "培生 初中數學與生活【教师资源 中文版】 2A",
+      "sort": 38
+    },
+    {
+      "id": 294,
+      "subject_id": 9,
+      "name": "教图 创新数学【教材 英文版】 3B",
+      "sort": 37
+    },
+    {
+      "id": 293,
+      "subject_id": 9,
+      "name": "教图 创新数学【教材 中文版】1B",
+      "sort": 36
+    },
+    {
+      "id": 292,
+      "subject_id": 9,
+      "name": "培生 高中數學與生活【教材 中文版】4B",
+      "sort": 35
+    },
+    {
+      "id": 291,
+      "subject_id": 9,
+      "name": "教育 数学新思维【教材 英文版】3A",
+      "sort": 34
+    },
+    {
+      "id": 289,
+      "subject_id": 9,
+      "name": "牛津 数学新世代【教材 英文版】6",
+      "sort": 33
+    },
+    {
+      "id": 288,
+      "subject_id": 9,
+      "name": "牛津 数学新世代【教材 英文版】5B",
+      "sort": 32
+    },
+    {
+      "id": 287,
+      "subject_id": 9,
+      "name": "牛津 数学新世代【教材 英文版】5A",
+      "sort": 31
+    },
+    {
+      "id": 286,
+      "subject_id": 9,
+      "name": "牛津 数学新世代【教材 英文版】4B",
+      "sort": 30
+    },
+    {
+      "id": 285,
+      "subject_id": 9,
+      "name": "牛津 数学新世代【教材 英文版】4A",
+      "sort": 29
+    },
+    {
+      "id": 281,
+      "subject_id": 9,
+      "name": "教育 数学新思维【教材 英文版】2B",
+      "sort": 28
+    },
+    {
+      "id": 280,
+      "subject_id": 9,
+      "name": "教育 数学新思维【教材 英文版】2A",
+      "sort": 27
+    },
+    {
+      "id": 277,
+      "subject_id": 9,
+      "name": "培生 初中數學與生活【教师资源 中文版】 1B",
+      "sort": 26
+    },
+    {
+      "id": 275,
+      "subject_id": 9,
+      "name": "教图 创新数学【教材 中文版】1A",
+      "sort": 25
+    },
+    {
+      "id": 274,
+      "subject_id": 9,
+      "name": "教育 数学新思维【教材 英文版】1B",
+      "sort": 24
+    },
+    {
+      "id": 273,
+      "subject_id": 9,
+      "name": "培生 高中數學與生活【教材 中文版】4A",
+      "sort": 23
+    },
+    {
+      "id": 272,
+      "subject_id": 9,
+      "name": "教育 数学新思维【教材 英文版】1A",
+      "sort": 22
+    },
+    {
+      "id": 271,
+      "subject_id": 9,
+      "name": "教图 创新数学【教材 英文版】 3A",
+      "sort": 21
+    },
+    {
+      "id": 270,
+      "subject_id": 9,
+      "name": "教图 创新数学【教材 英文版】 2B",
+      "sort": 20
+    },
+    {
+      "id": 268,
+      "subject_id": 9,
+      "name": "教图 创新数学【教材 英文版】 2A",
+      "sort": 18
+    },
+    {
+      "id": 267,
+      "subject_id": 9,
+      "name": "教图 创新数学【教材 英文版】 1B",
+      "sort": 17
+    },
+    {
+      "id": 266,
+      "subject_id": 9,
+      "name": "中學數學新思維 3B（中文版）",
+      "sort": 16
+    },
+    {
+      "id": 265,
+      "subject_id": 9,
+      "name": "中學數學新思維 3A（中文版）",
+      "sort": 15
+    },
+    {
+      "id": 264,
+      "subject_id": 9,
+      "name": "中學數學新思維 2B（中文版）",
+      "sort": 14
+    },
+    {
+      "id": 263,
+      "subject_id": 9,
+      "name": "中學數學新思維 2A（中文版）",
+      "sort": 13
+    },
+    {
+      "id": 261,
+      "subject_id": 9,
+      "name": "教图 创新数学【教材 英文版】 1A",
+      "sort": 11
+    },
+    {
+      "id": 260,
+      "subject_id": 9,
+      "name": "中學數學新思維 1B（中文版）",
+      "sort": 10
+    },
+    {
+      "id": 259,
+      "subject_id": 9,
+      "name": "培生 初中數學與生活【教师资源 中文版】 1A",
+      "sort": 9
+    },
+    {
+      "id": 258,
+      "subject_id": 9,
+      "name": "中學數學新思維 1A（中文版）",
+      "sort": 8
+    },
+    {
+      "id": 247,
+      "subject_id": 9,
+      "name": "香港中學文憑數學與生活（第三版）· 進階 MCQ 特訓班（跨課題）",
+      "sort": 7
+    },
+    {
+      "id": 246,
+      "subject_id": 9,
+      "name": "香港中學文憑數學與生活（第三版）· 基礎 MCQ 特訓班（跨課題）",
+      "sort": 6
+    },
+    {
+      "id": 245,
+      "subject_id": 9,
+      "name": "Secondary Mathematics in Focus (Second Edition) Book 1A · Chapter 3: Algebraic Expressions",
+      "sort": 5
+    },
+    {
+      "id": 244,
+      "subject_id": 9,
+      "name": "Secondary Mathematics in Focus (Second Edition) Book 1A · Chapter 2: Directed Numbers",
+      "sort": 4
+    },
+    {
+      "id": 243,
+      "subject_id": 9,
+      "name": "Secondary Mathematics in Focus (Second Edition) Book 1A · Chapter 1: Basic Computation",
+      "sort": 3
+    },
+    {
+      "id": 236,
+      "subject_id": 9,
+      "name": "mathematics 1000",
+      "sort": 2
+    },
+    {
+      "id": 235,
+      "subject_id": 9,
+      "name": "數學 1000",
+      "sort": 1
+    },
+    {
+      "id": 1,
+      "subject_id": 9,
+      "name": "DSE数学必修章节大纲",
+      "sort": 0
+    }
+  ]
+}

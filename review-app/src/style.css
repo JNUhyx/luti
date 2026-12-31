@@ -31,6 +31,39 @@ body,
   margin: 0 2px;
 }
 
+/* Keep short data labels intact in the narrow comparison pane.
+   A wide grid can scroll without pushing the question off screen. */
+.topic-card .WXE-table-wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Let the label and page link share a line above a tabular answer. */
+.topic-card :is(.topic-info-p, .info-row):has(.WXE-table-wrapper) {
+  flex-wrap: wrap;
+}
+
+.topic-card :is(.topic-info-p-content, .info-content):has(.WXE-table-wrapper) {
+  order: 1;
+  flex-basis: 100%;
+}
+
+.topic-card .WXE-table-wrapper table.WXE-table {
+  table-layout: auto !important;
+}
+
+.topic-card table.WXE-table :is(th, td) {
+  padding: 7px 8px !important;
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+
+.topic-card table.WXE-table :is(.WXE-block-normal, p) {
+  margin: 0;
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+
 /* Keep cropped figures crisp while respecting explicit inline logical widths from Portable Text */
 .WXE-image-block img,
 .WXE-render img,

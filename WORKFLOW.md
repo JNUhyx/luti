@@ -15,6 +15,8 @@
   - 每道题的 `_meta` 必须包含：`page`（原题物理 PDF 页码）、`answer_page`（精确答案/详解物理 PDF 页码）、`chapter_answer_pages`（所在章答案/详解页列表）、`page_base`（统一指向 `/workspaces/<book_id>/pages_3x`）。
   - DOCX 教师资源如含步骤详解（如 `SolQAS`），同步写入 `item_list[*].analysis`（`ChapterBuilder.add(..., analysis=..., analysis_figure=...)`），与 `review-app` 和 `sync_to_online.py` 无缝兼容。
   - 业务标签和序号严格对齐 [08-教材录题与章节标签规范.md](./08-教材录题与章节标签规范.md)。
+  - PDF 与 DOCX 拆分小问后，逐条对照导语、题干、答案和解析，按[证明题与理由题契约](.agents/skills/textbook-entry/references/mcp-and-schema-guide.md#proof-answers)将复核结果写入本书 answer_overrides.json。小批修复先用 `--qids` 验改动题，整册重建收口时再检查各模块及合册 `invalid_analysis_ref=0`，并在核对台展开同一小问核实论证完整。
+  - 两条分支均执行[原生表格契约](.agents/skills/textbook-entry/references/mcp-and-schema-guide.md#native-tables)。在题干、小问、选项、答案、解析的原位置调用 `weixue_builder.table_to_pt`。空白、合并单元格和行内公式要随表格写入题目及 MCP 包。
 
 ---
 
@@ -42,6 +44,8 @@ python scripts/docx_extract.py --manifest books/<book_id>/sources.json
 - **三引擎公式直转 LaTeX**：MathType 6 (`MTEF v5`) + Equation Editor 3.0 (`MTEF v3`) + Word 原生 OMML (`m:oMath`) + Symbol 字体符号恢复；
 - **KaTeX 语法清洗**：MathType 左大括号方程组自动转 `\begin{cases}...\end{cases}` 块级公式；Word 拆分连续上标 run 自动合并（避免双上标报红）；
 - **原始排版尺寸采集**：读取 `<wp:extent>` / VML 尺寸写入 `media_extents`，同时将无损位图提取至 `raw_media/`。
+
+遇到 `type: tbl`，先按原页区分数据表与布局表。保留数据表的 `rows`，检查 Word 的 `gridSpan`、`vMerge` 和全空行。旧配方中用 `|` 或 `｜` 拼接的临时行须在生成富文本前按原页恢复，不能直接传给 `text_to_pt`。
 
 ### Step D4：精简章节目录规划、三向页码映射与逻辑配图宽度
 - **目录命名规范（入库前必须向用户输出「学科 + 完整章节树」确认）**：
@@ -86,6 +90,8 @@ python scripts/enhance_figures.py --workspace "workspaces/<book_id>" --target-mi
    根据网格图人工读取精确 `bbox_norm = [x1, y1, x2, y2]`（必要时配 `erase_rects` 擦除邻近题号、括号或角标）。
 
 ### Step 3：3 倍精修切图 + 严格 Portable Text 生成 + 拼板复核
+PDF 中的数据表按 3x 原页逐格重建。作图用的空白网格和独立图形按配图流程处理。同一份数据只保留原生表格。
+
 1. 在 `books/<book_id>/build_chX.py` 中调用 `scripts/crop_3x_tool.py`（`set_source(pdf_path, pages_3x)` + `smart_crop_3x`）与 `scripts/weixue_builder.py`（`ChapterBuilder`）。
 2. 每章生成后自动输出前后对照拼板 `workspaces/<book_id>/verify_sheets/verify_chX_*.png`，逐张核对：
    - 控制台 `EDGE_CLIP_RISK` 必须微调边距至清零（或确认无任何字符/图元裁切）；
@@ -103,30 +109,23 @@ python scripts/enhance_figures.py --workspace "workspaces/<book_id>" --target-mi
    脚本自动区分 `diagram`（几何/图表/表格）与 `photo`（连续色调照片），对小图做柔和 Lanczos 超分、对中性白底去光晕（保留彩色网格线/浅色填充）、加深细墨迹并保护 OSS 体积上限。
 3. 运行静态质检脚本：
    ```powershell
-   python scripts/audit_dataset.py --workspace "workspaces/<book_id>"
+   python scripts/audit_dataset.py --workspace "workspaces/<book_id>" --strict-deep
+   node scripts/check_katex.js "workspaces/<book_id>/full_book_items.json"
    ```
    必须确认所有章节与 `full_book` 全部满足：`gaps=[]`、`stubs=0`、`bad_markers=[]`、`empty_sq=0`、`missing_files=0`、`unused_figs=[]`、`cue_no_fig=[]`。
+   对照源表清单核查 `table_qa` 的题数、表数和所在字段。要求 `flat_table=0`、`invalid_table=0`、`table_mismatch=0`、`katex_errors=0`。源表整张丢失时两个 JSON 可能同时缺表，必须回看原页。
 
 ### Step 5：三栏联动核对台预览抽检
 1. 启动前端核对台（`Set-Location review-app; npm run dev`），访问 `http://127.0.0.1:5501/`。
 2. 抽检要点：
+   - 表格题先核对题目 JSON 与 MCP 包，再检查核对台和「正式录题效果」。逐表核对行列、合并表头、空位、公式、窄栏末列。记录异常题号、字段、根因、修复与复测结果。
+   - 另查空格对齐的坐标表、填表指令后漏表、`image_in_sentence` 和无意露出的文件名。若作图网格缺轴线、刻度或已知条件，从学生版完整页重裁。图位按完整语句和所属小问复核。
    - 首页（`/`）已新增该文档入口卡片（封面缩略图、题量、配图数、线上状态）；`docs/` 待录队列默认按目录聚合收起，已录目录自动排除；
    - 左栏支持**单页精准对照与上/下翻页**，并支持 **题目文档 / 答案文档 / 解析文档** 三向联动（点击题干切原题、点击绿色参考答案切答案、点击紫色题目解析切解析）；
    - 中栏题卡头部支持**粘性吸顶**（`0px` 缝隙），图片按逻辑 `width` 正常比例高清渲染，LaTeX 公式、选择题选项及「正式录题效果」「全屏编辑」均显示正常且控制台零报错。
 
-### Step 6：线上 MCP 幂等同步与全量回查
-1. 先执行只读试跑（Dry-run），检查线上章节树/标签状态与更新/新增数量：
-   - 若为全新教材版本（需在线建章节版本、导入章节树、补齐题号标签），加 `--ensure-catalog`；
-   - 若学科、章节版本、章节树与业务标签**已入库**（无需改动目录），不传 `--ensure-catalog`：
-   ```powershell
-   python scripts/sync_to_online.py --book <book_id> --subject-id 9
-   ```
-2. 确认无误后追加 `--execute` 正式写入线上：
-   ```powershell
-   python scripts/sync_to_online.py --book <book_id> --subject-id 9 --execute
-   ```
-   脚本自动完成四阶段闭环：
-   1. 按文件 MD5 去重上传全部本地切图到 OSS；
-   2. 拉取线上已有同版本题目，按同章节+序号**同题型 1-to-1 更新**（调用 `admin/resource/exercise/update-exercise`；若遇重构跨题型变化，自动同题型重映射到新增槽位避免 `100025` 错误）；
-   3. 其余未入库新题按每批 50 题调用 `question_import_submit` 异步批量导入并轮询结果；
-   4. 全量回查线上该版本下题数、76+ 叶子章节数量、查重与图片 `https://` 状态，输出映射至 `workspaces/<book_id>/sync/online_id_map.json`。
+### Step 6 结构转换版上线
+
+只使用 [$weixue-structured-publish](.agents/skills/weixue-structured-publish/SKILL.md) 发布已审核结构版。未转换时先用 $weixue-question-migrate。按核对台结构版卡片定位，严禁默认读取书号根目录。
+
+先干跑审计和计划，注意图片上传和可选目录创建。确认后正式执行，自动完成首题验证、分批新增、回执与线上回查、全册及模块 ID 回写验证、[原 Excel 台账](outputs/5A_TR_409/威学题库上线台账.xlsx) 更新。只需补登时用技能的 --verify-only。

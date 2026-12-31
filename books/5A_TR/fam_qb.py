@@ -378,13 +378,28 @@ def build_item(cur):
     }
 
 
-def assign_pages(items, entry, norm_pages):
+def load_source_anchors():
+    from index_qb_pages import base, pdf, read, sha
+    path = base / "source_anchors.json"
+    if path.exists() and pdf.exists():
+        index = read(path)
+        if index["pdf_sha256"] == sha(pdf):
+            return index["anchors"]
+    return {}
+
+
+def assign_pages(items, entry, norm_pages, anchors=None):
     lo, hi = int(entry["start_page"]), int(entry["end_page"])
     cursor = lo
     unlocated = 0
     for it in items:
         words = probe_words(it["stem"]) or probe_words(it["analysis"])
-        pg = find_code_page(norm_pages, it["orig"], cursor, hi)
+        anchor = (anchors or {}).get(it["orig"])
+        if anchor and lo <= anchor["question"] <= anchor["solution"] <= hi:
+            cursor = it["page"] = anchor["question"]
+            it["answer_page"] = it["analysis_page"] = anchor["solution"]
+            continue
+        pg = find_code_page(norm_pages, it["orig"], lo, hi)
         if pg is None:
             pg = find_overlap_page(norm_pages, words, cursor, hi)
         if pg is None:
@@ -399,6 +414,7 @@ def assign_pages(items, entry, norm_pages):
 
 def main():
     pm = c.load_page_map(MOD)
+    anchors = load_source_anchors()
     keys = sorted(pm)
     norm_pages = c.page_index(MOD)["norm_pages"]
     leaves = []
@@ -413,7 +429,7 @@ def main():
         if n == 3:
             split_3_1b(raw_items)
         items = [build_item(cur) for cur in raw_items]
-        unlocated = assign_pages(items, pm[key], norm_pages)
+        unlocated = assign_pages(items, pm[key], norm_pages, anchors)
         summary.append((n, len(items), unlocated))
 
         by_sec = collections.defaultdict(list)

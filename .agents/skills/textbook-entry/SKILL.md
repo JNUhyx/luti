@@ -4,7 +4,7 @@ description: >-
   End-to-end textbook & exam paper question-entry pipeline for Weixue Question Bank in this repo.
   Activate whenever the user asks to start recording/importing a document (e.g. "开始录题 docs/xxx"),
   rebuild chapters, refine 3x figure crops, repair bad figure crops via pure-AI visual inspection,
-  preview in review-app, or sync questions to online MCP.
+  diagnose flattened tables or table rendering, preview in review-app, or sync questions to online MCP.
   Designed so a fresh agent with zero prior conversation context can execute the entire pipeline independently.
 ---
 
@@ -19,6 +19,7 @@ Follow this playbook sequentially whenever the user asks to record or rebuild an
    - **PDF Branch** (scanned / native PDF books or exam papers): follow Step 1–7 below; reference `books/1A/build_book.py`.
    - **DOCX Branch** (teacher resource `.docx` packs such as Workbook, Question Bank, Lesson Worksheets, Further Practice, Test Paper, Exam, Bridging, All-in-one Exam Pack): follow the **DOCX Upstream Branch (Step D1–D6)** below, then merge into Step 5–7; reference `books/2B_TR/` (gold-standard full-QA recipe), `books/1A_TR/sources.json`, `scripts/parse_2b_tr.py`, and `books/1A_WB/`.
 3. For detailed MCP tool signatures, online IDs (`subject_id=9`, `group_id=60`, `tag_parent_id=2138`), `update-exercise` constraints, and Portable Text node rules, read [references/mcp-and-schema-guide.md](./references/mcp-and-schema-guide.md) BEFORE building online payloads or running `sync_to_online.py`.
+4. **PDF / DOCX 表格题共用契约**。发现数据表、填空表、符号表或预览中出现整排竖线时，先读[原生表格契约、构造示例和故障定位](./references/mcp-and-schema-guide.md#native-tables)。从原页记录题号、字段、行列、空位及合并关系，生成时调用 `weixue_builder.table_to_pt`。题干、选项、参考答案与解析都适用。
 
 ---
 
@@ -61,9 +62,18 @@ Automatically handles:
   - Verify per-document 1-to-1 count parity (`extracted_items == source_answer_blocks`) and `(a)/(b)/(c)` multi-subquestion alignment across all modules; explicitly flag any genuinely source-missing answers (`NO_SOURCE_ANSWER`) for user confirmation (and if user approves AI authoring, inspect figures visually and persist to `books/<book_id>/ai_authored_answers.json`).
   - Auto-map exact `page`, `answer_page`, and `analysis_page` by probing each module's `merged_source.pdf` text layer within the doc's `[start_page, end_page]`.
   - Write logical CSS display width (`width` and `styles.width`, scaled ~1.35× from `<wp:extent>`, clamped to width `84px–440px` and height `≤ 250px`; for 3x vector crops, `natural_width / 2.25..2.6`) via `weixue_builder.py` so Retina-crisp assets render at natural reading size both in `review-app` and online!
-  - Always sync any post-parse edit via `sync_book_outputs(ws_dir, raw_full)` from `scripts/weixue_builder.py` so `full_book_items.json`, `full_book_mcp_import.json` (`list` key), and ALL per-module `items.json` + `mcp_import.json` never drift out of sync!
+  - Batch/merge edits within the same book first, then sync via `sync_book_outputs(ws_dir, raw_full)` from `scripts/weixue_builder.py` at stage/book completion so `full_book_items.json`, `full_book_mcp_import.json` (`list` key), and ALL per-module `items.json` + `mcp_import.json` stay in sync (avoid rebuilding the entire book after every tiny 10-question patch).
+
+### Step D4.4: 原生表格转换（PDF 分支在 Step 3 执行）
+- 检查空格、全角空格或制表符对齐的 x、y 数值行。逐题回查填表指令，防止表格被改写成询问数值的散文。按[图位与图层检查](./references/mcp-and-schema-guide.md#native-tables)核实浮动图锚点及 `image_in_sentence` 提示。作图底图须有原题所给的轴、刻度和辅助线，禁止将文件名写作图注。
+- 区分数据表和双栏排版、页眉等布局表。保留 `docx_draft` 的 `tbl.rows`，对照 XML 与 3x 原页补全合并和留白。旧配方拼接的 `|`、`｜` 只能用作中间标记。禁止把整张表交给 `text_to_pt`，禁止用 CSS、截图或公式数组代替可编辑表格。
+- 在 `content`、`item_list[].text`、`options[].text` 与 `text_json`、`answer`、`analysis` 的相应位置写入原生表格。填空题保留待填格，完成表只放在对应答案或解析。修复写回配方；同册多批修完或收口时调用 `sync_book_outputs` 统一落盘。
 
 ### Step D4.5: 题型与答案契约 + AI 语义复核铁律（禁止纯靠规则盲信！）
+
+逐份工作纸按原页登记印刷分组、题号、题页、答案页、解析页和可答小问数。按组逐项对比清单与结构版，保留既有 ID 及父子关系。检查导语下的第一题、跨页最后一题、并排题号和小节重置。题数相同仍需逐题检查题号与图的对应关系。
+
+运行 `py -X utf8 scripts/audit_entry_risks.py --workspace workspaces/<book_id> --out workspaces/<book_id>/risk_review`。按 `hits.csv` 对照相邻原题的字母、数据、空白网格和解答图，检查图是否串题。检查实际 `latexFormula` 节点的空模板、分母和断裂命令，再编译 KaTeX。核对每个所求量、单位、区间端点和判断理由，排除评分线下的数字。区分合法共图与错配，记录原书冲突的页码、取舍和依据。风险清单用于定位，不能据此自动清除标记或认定语义验收通过。
 > **高频踩坑警示**：以下 4 类契约突破在教师版 `.docx`（尤其是 `Marking` / `TE` / `Sol`-only / 多栏补底工作纸）中**高频出现**，任何新会话都必须严格执行「规则初提 + AI 语义复核 + 自动化门禁」闭环：
 1. **多小题拆题契约（`unsplit_subparts = 0` & `swallowed_subpart_ana = 0`）**：
    - 凡题干包含 `(a)/(b)/(c)` 或嵌套 `(i)/(ii)/(iii)`（包括同行内联写法 `(i) 對稱軸；(ii) 頂點的坐標；`）的简答题，**必须 1-to-1 拆分为独立的 `exercise.item_list[]` 小问**（公共背景放顶层 `content`，每小问只放自身题干、自身参考答案、自身解析），严禁把多道小题捆在一个 `item_list` 里导致只取到最后一条结论。
@@ -71,6 +81,7 @@ Automatically handles:
 2. **简答题「参考答案 vs 题目解析」分离契约（`leading_equals_ans = 0` & `rubric_ans = 0`）**：
    - **「题目解析 (`analysis`)」** 保留完整推导过程；**「参考答案 (`answer`)」** 只能放**该小问干净、完整、不带前导 `=` 的最终结果/结论**。
    - 严禁把推导步骤（`\begin{aligned} =... \\ =... \end{aligned}`）、前提假设句（`設...`、`把 x=0 代入...`、`∵...`、`在 △... 中`）、HKDSE 评分标准（`評分標準：情況 1/2 未附有正確理由...`）、或评分栏残余数字/说明（`1A 必須顯示理由`、`(5)`、`。 1`）写入参考答案。
+   - 依照[证明与理由契约](references/mcp-and-schema-guide.md#proof-answers)检查导语和嵌套小问。纯证明写「證明見解析。」，混合题保留结果，判断且须解释的保留结论并加「理由見解析。」。先核实本小问完整论证，严禁按关键词批量改写。逐模块及合册要求 invalid_analysis_ref=0。
 3. **强制 AI 语义复核门禁（规则提取 + 模型复核，严禁纯靠规则！）**：
    - 正则/启发式规则最多正确提取 ~90% 的衍生答案，在**多值设问**（`求 a 及 b`、`求中位數、四分位數間距及方差`、`分別求醫生和護士人數`、`問總體和樣本分別是甚麼`）、**多句结论**、**带页码/评分栏干扰**或**表格选项题**上必然高频漏答或误截！
    - 因此，凡属于**无独立纯答案页、需从 `Marking` / `TE` / `Sol` 推导参考答案的模块**（以及所有被标记 `DERIVED_ANSWER_FROM_SOLUTION` 的题目），**必须导出 `(qid, sq_idx, stem, answer, analysis)` 清单并由 AI 模型逐条语义阅读核对**，确认参考答案真正完整回答了该小问的每一个设问点，将所有修正持久化写入 `books/<book_id>/answer_overrides.json`！
@@ -88,10 +99,8 @@ Automatically handles:
 3. **Recover ALL Solution Vector Diagrams (`skip_no_sol = 0`)**:
    - Never leave `(The answer is skipped.)` subquestions with completely empty `analysis` when `_Sol.docx` contains a vector compass construction, 3D sketch, or completed frequency/cumulative polygon!
    - Render 0–1000 grid pages of the `_Sol` pages, visually read exact solution-diagram bboxes into `books/<book_id>/precise_sol_bboxes.json`, 3x crop into `sol_<qid>_sq<sort>.png`, inject into `sq["analysis"]`, update `_meta.analysis_page` to the exact visually verified solution page, and verify all solution crops via contact sheets (`sol_figs_verify_p*.png`). (If the publisher genuinely printed only a text note with no diagram, record the exact publisher text note.)
-4. **Pipe-Table vs `vec_` Deduplication & Flattened Stem-and-Leaf Repair**:
-   - Scan all items containing BOTH `|` pipe-table text AND a `vec_` image; build a visual contact sheet of their `vec_` images and inspect via `read_file`:
-     - If `vec_*.png` already renders the exact table/stem-and-leaf cleanly, strip the redundant pipe-table text blocks from the stem!
-     - If `vec_*.png` is a separate blank grid/chart and the pipe table is the dataset (e.g. `qb_qb_31_09`), KEEP both and set `_meta.allow_pipe_plus_vec = True`.
+4. **Native table and `vec_` deduplication, stem-and-leaf repair**:
+   - Inspect every coexisting table and vector crop against the original page. Keep the editable data table and remove duplicate crops after visual confirmation. Retain a separate graph or drawing grid when it adds information. Mark verified complementary pairs with `_meta.allow_pipe_plus_vec = True`. This does not exempt flattened tables.
    - Detect and unflatten any single-line stem-and-leaf pipe row (`4 5 6 7 | 6 8 ...`) into proper multi-row lines verified against the source PDF.
 5. **Recover Embedded `.bmp`/`.tif`/`.webp` Bitmaps & Visually Audit `unused_figs`**:
    - Scan every `.docx` zip for `word/media/*.{bmp,tif,tiff,webp}` and extract losslessly to `raw_media/` as `{doc_label}__{stem}.png`.
@@ -113,13 +122,16 @@ Automatically handles:
   5. **Strip non-question blocks**: filter `Useful Tools` / `Key Concepts` / `Calculator Programs` front matter in `Exam Pack`, strip `Refer to HKDSE/HKCEE` reference banners, and truncate `Wrong Answer Feedback:` inside BOTH `_Sol` and inline `SolQAS`/QB parsers.
   6. **KaTeX-safe currency, PUA & math cleanup**: NEVER run a naive `\b` currency regex over `$9.3\times 10^{7}$`, `$5(2^{k})+...$`, or `$133\frac{1}{3}\%$`; use `escape_hkd_currency_safe()` and `clean_pua_chars()` from `scripts/weixue_builder.py` (which also prevents `*...*` italics from swallowing `$...$`, inserts space after `\circ` before letters, replaces `_______` inside math with `\underline{\qquad}`, escapes bare `% -> \%`, and upgrades multiline `\\` to `\begin{aligned}...\end{aligned}`).
   7. **Decorative/QR icon gallery audit**: generate a contact sheet of repeated/small images (by content MD5) and visually inspect via `read_file` to blacklist cartoon avatars, exclamation badges, pushpins, and QR player frames before final build.
-- Run `python scripts/audit_dataset.py --workspace "workspaces/<book_id>"` (add `--strict-deep` for zero-tolerance on `opt_same_text` & `pipe_table_plus_vec`) and confirm ALL invariants pass:
+- **Two-Tier Audit Gate (Incremental vs. Final Release)**:
+  - **Incremental batch fix** (e.g., 10–30 edited questions): audit ONLY the modified questions/modules first (`python scripts/audit_dataset.py --workspace "workspaces/<book_id>" --qids <id1,id2,...> --strict-deep` or `--qids-file <path>` / `--sections <mod> --skip-full-book`), which checks item-level 20-dim invariants, table/MCP parity on the changed indices, and real KaTeX compilation strictly for those questions without re-scanning thousands of untouched items.
+  - **Final full-book gate** (after initial full build, after merging multiple fix batches, or before online sync): run `python scripts/audit_dataset.py --workspace "workspaces/<book_id>" --strict-deep` across all modules + `full_book` and confirm ALL invariants pass:
+  - 执行下方 Step 5–6 的表格检查。发现问题须按题号、字段、受影响表数、原因及处理状态报告。
   - Standard gates: `gaps=[]`, `stubs=0`, `bad_markers=[]`, `empty_sq=0`, `waf_leaks=0`, `bare_pct_latex=0`, `unsplit_2col=0`, `ans_collisions=0`, `missing_files=0`, `unused_figs=0`, `dark_figs=0`, `mcp_import_sync` exact parity.
   - 14-dim deep gates: `opt_placeholder=0`, `opt_empty=0`, `sol_skipped=0`, `skip_no_sol=0`, `pua=0`, `broken_$=0`, `em_$=0`, `pipe_latex=0`, `hdr_leaks=0`, `flat_stem_leaf=0`.
   - **Real KaTeX engine gate**: `real_katex_engine: katex_errors=0/<total> (PASS)` via `scripts/check_katex.js` (if running inside a sandbox where symlinked `node_modules` causes `SKIPPED`, re-run `node scripts/check_katex.js workspaces/<book_id>/full_book_items.json` directly to confirm `0` real KaTeX errors!).
   - Visually inspect any `[WARN]` (`repeated_figs`, `HIGH MC RATIO`, `cue_no_fig`, `opt_same_text`, `pipe_table_plus_vec`).
 - Preview in `review-app` (`http://127.0.0.1:5501/?doc=<book_id>_full`): verify left-pane single-page flip viewer, 3-way linkage (`题目文档` / `答案文档` / `解析文档`), sticky `.topic-header`, logical figure widths, zero raw `$ ... $`/red KaTeX errors, and hard-refresh after any rebuild.
-- Run dry-run first: `python scripts/sync_to_online.py --book <book_id> --subject-id 9 --ensure-catalog`.
+- 仅在结构转换版审核通过后进入 Step 7，由独立上线技能运行干跑。目录已存在时不传 --ensure-catalog。
   - *Note*: On large trees (200+ leaf nodes), `chapter_import_tree` may finish committing ~4–5s asynchronously; if the first `chapter_list` read raises leaf missing right after import, re-run the same dry-run command once to confirm `leaves == expected`, `qnum_tags == max_qnum`, 100% OSS upload, and clean `[Plan]`.
 - Execute live sync (`--execute`) and verify final `[Verified] online == local, missing_map == 0` plus `onlineCount` updated in `workspaces/manifest.json`.
 
@@ -244,9 +256,10 @@ Write modular builders `books/<book_id>/build_ch1.py`, ..., and `books/<book_id>
    Skips images already tagged `weixue_sr=realesr-animevideov3` (preserving pure vector-like ONNX Real-ESRGAN output), otherwise classifies `diagram` vs `photo`, gently Lanczos-upscales sub-1100px crops (up to `2x`, max edge `2400px`), removes neutral white halos while preserving colored grids/fills, and tags PNG metadata (`weixue_enhanced=v4`) so subsequent runs skip already-enhanced files.
 3. Run the mandatory static audit:
    ```powershell
-   python scripts/audit_dataset.py --workspace "workspaces/<book_id>"
+   python scripts/audit_dataset.py --workspace "workspaces/<book_id>" --strict-deep
    ```
    **Gate**: Every chapter and `full_book` MUST pass with `gaps=[]`, `stubs=0`, `bad_markers=[]`, `empty_sq=0`, `missing_files=0`, `unused_figs=[]`, `cue_no_fig=[]`.
+   Compare the source table inventory with `table_qa`. Require `flat_table=0`, `invalid_table=0`, `table_mismatch=0` and a real KaTeX pass including table cells. Check source pages even if both exports agree.
 
 ---
 
@@ -261,21 +274,11 @@ Before touching online MCP:
    - Confirm `<book_id>` appears as its own document card on the Home Page (`/`), then click **"进入三栏核对台 →"** (or open `/?doc=<book_id>_full`).
    - Verify 3-column linkage works: clicking a question stem updates Left Document Pane to `原题页 (p.XX)`; clicking green `参考答案` updates Left Document Pane to exact `答案页 (p.YY)` with no stale page flash.
    - Spot-check LaTeX math, multi-subquestion alignment, cropped PNG visuals (HTTP 200), 「正式录题效果」, and Right Chapter Tree filtering.
+   - For every table, verify logical dimensions, header spans, blank positions, formulas and access to the last column in the narrow pane. Compare the review card and 「正式录题效果」 against the source. Follow the [table diagnosis steps](./references/mcp-and-schema-guide.md#native-tables) for discrepancies.
 3. Ask for or confirm user sign-off before executing online import if user didn't already instruct immediate online upload.
 
 ---
 
-## Step 7: Sync to Online MCP (`scripts/sync_to_online.py`)
+## Step 7: 上线结构转换版
 
-Only after Steps 4–6 pass 100%:
-1. **Dry-run first** (read-only check of online catalog, OSS image upload, and diff plan):
-   - If the book's chapter version / chapter tree / question-number tags are **new** and need creation online, pass `--ensure-catalog`.
-   - If the user stated **"学科/章节已入库，不需要处理"**, omit `--ensure-catalog` (read-only catalog check only):
-   ```powershell
-   python scripts/sync_to_online.py --book <book_id> --subject-id 9 [--ensure-catalog]
-   ```
-2. **Execute live sync** once the plan (`updates` + `creates`, `reassigned` count, zero type conflicts) is confirmed:
-   ```powershell
-   python scripts/sync_to_online.py --book <book_id> --subject-id 9 [--ensure-catalog] --execute
-   ```
-3. Confirm the final `[Verified]` line reports `online == local`, `missing_map == 0`, and share `workspaces/<book_id>/sync/online_id_map.json` summary with the user.
+转交 [$weixue-structured-publish](../weixue-structured-publish/SKILL.md)。它在通过审核的结构版目录中调用 scripts/sync_to_online.py，负责干跑、首题、批量导入与续传、全量回查、ID 回写验证和现有 Excel 上线台账的登记。勿再单独提交底层脚本。尚未结构转换的书先走 $weixue-question-migrate，原版、仅字段版、审核中版本禁止上线。

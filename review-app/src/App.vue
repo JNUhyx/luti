@@ -25,8 +25,10 @@
           <el-button size="small" plain @click="goHome">← 返回首页</el-button>
           <strong>题库录题核对台</strong>
           <el-select v-model="currentDatasetId" size="small" style="width: 300px" @change="() => switchDataset(true)">
-            <el-option v-for="d in datasets" :key="d.id" :label="d.label" :value="d.id" />
+            <el-option v-for="d in datasets" :key="d.id" :label="d.versionLabel ? '【' + d.versionLabel + '】' + d.label : d.label" :value="d.id" />
           </el-select>
+          <el-button v-for="otherVersion in otherVersions" :key="otherVersion.id" size="small" :disabled="loading || !activeItemId || !!editingItem"
+            @click="openDocument(otherVersion.id, activeItemId)">看同题·{{ otherVersion.versionLabel || '原版' }}</el-button>
           <span class="fh-tip">提示：点击题干联动题目文档，点击「参考答案」联动答案文档，点击「题目解析」联动解析文档</span>
         </div>
         <div class="fh-actions">
@@ -67,6 +69,7 @@
         <el-select v-model="fType" style="width: 130px" placeholder="题型">
           <el-option label="全部题型" value="all" />
           <el-option label="简答题" value="short_answer" />
+          <el-option label="结构题" value="structured" />
           <el-option label="单选题" value="single_choice" />
           <el-option label="多选题" value="multiple_choice" />
         </el-select>
@@ -83,7 +86,7 @@
           <el-option label="需修改" value="needs_edit" />
           <el-option label="已跳过" value="skipped" />
         </el-select>
-        <el-input v-model="fSearch" clearable style="width: 260px" placeholder="搜索题号、标题、题干或答案..." />
+        <el-input v-model="fSearch" clearable style="width: 310px" placeholder="搜索线上ID、本地ID、题号、标题、题干或答案..." />
         <span class="shown-count">共筛选出 {{ filteredItems.length }} 题</span>
       </div>
     </div>
@@ -213,6 +216,14 @@ const documents = ref<any[]>([])
 const datasets = ref<any[]>([])
 const currentDatasetId = ref('')
 const currentDataset = computed(() => datasets.value.find((d) => d.id === currentDatasetId.value))
+const otherVersions = computed(() => {
+  const current = currentDataset.value
+  if (!current) return []
+  const base = current.versionBaseId || current.id
+  const source = datasets.value.find(d => d.id === base)
+  const ids = new Set([base, source?.compareDatasetId].filter(Boolean))
+  return datasets.value.filter(d => d.id !== current.id && (ids.has(d.id) || ids.has(d.versionBaseId)))
+})
 const storageKey = computed(() => currentDataset.value?.storageKey || 'weixue_review_default')
 
 const loading = ref(true)
@@ -248,18 +259,19 @@ watch([fChapter, fSectionKey, fType, fRisk, fStatus, fSearch], () => {
   page.value = 1
 })
 
-function readRouteFromUrl(): { doc: string; chapter: string; section: string } {
-  if (typeof window === 'undefined') return { doc: '', chapter: '', section: '' }
+function readRouteFromUrl(): { doc: string; chapter: string; section: string; q: string } {
+  if (typeof window === 'undefined') return { doc: '', chapter: '', section: '', q: '' }
   const params = new URLSearchParams(window.location.search)
   return {
     doc: params.get('doc') || '',
     chapter: params.get('chapter') || '',
     section: params.get('section') || '',
+    q: params.get('q') || '',
   }
 }
 
 function writeRouteToUrl(
-  next: { doc: string; chapter?: string; section?: string },
+  next: { doc: string; chapter?: string; section?: string; q?: string },
   push = true
 ) {
   if (typeof window === 'undefined') return
@@ -279,12 +291,19 @@ function writeRouteToUrl(
     url.searchParams.delete('section')
   }
 
+  if (next.doc && next.q && next.q.trim()) {
+    url.searchParams.set('q', next.q.trim())
+  } else {
+    url.searchParams.delete('q')
+  }
+
   const targetHref = url.toString()
   if (targetHref === window.location.href) return
   const state = {
     doc: next.doc || '',
     chapter: next.chapter && next.chapter !== 'all' ? next.chapter : '',
     section: next.section && next.section !== 'all' ? next.section : '',
+    q: next.q && next.q.trim() ? next.q.trim() : '',
   }
   if (push) window.history.pushState(state, '', targetHref)
   else window.history.replaceState(state, '', targetHref)
@@ -364,9 +383,10 @@ async function syncRouteFromUrl() {
     currentDatasetId.value = route.doc
     if (sameDataset) {
       applyChapterSelectionFromUrl(route)
+      fSearch.value = route.q || ''
       initActiveFromItems()
     } else {
-      await switchDataset(false, true)
+      await switchDataset(false, true, route.q || '')
     }
   } else {
     currentDatasetId.value = ''
@@ -374,11 +394,11 @@ async function syncRouteFromUrl() {
   }
 }
 
-async function openDocument(datasetId: string) {
+async function openDocument(datasetId: string, query = '') {
   if (!datasets.value.some((d) => d.id === datasetId)) return
   currentDatasetId.value = datasetId
-  writeRouteToUrl({ doc: datasetId }, true)
-  await switchDataset(false, false)
+  writeRouteToUrl({ doc: datasetId, q: query || undefined }, true)
+  await switchDataset(false, false, query)
 }
 
 function goHome() {
@@ -402,16 +422,16 @@ onBeforeUnmount(() => {
   }
 })
 
-async function switchDataset(updateUrl = true, preserveUrlChapter = false) {
+async function switchDataset(updateUrl = true, preserveUrlChapter = false, initialQuery = '') {
   if (updateUrl && currentDatasetId.value) {
-    writeRouteToUrl({ doc: currentDatasetId.value }, false)
+    writeRouteToUrl({ doc: currentDatasetId.value, q: initialQuery || undefined }, false)
   }
   fChapter.value = 'all'
   fSectionKey.value = 'all'
   fType.value = 'all'
   fRisk.value = 'all'
   fStatus.value = 'all'
-  fSearch.value = ''
+  fSearch.value = initialQuery
   page.value = 1
   await loadCurrentDataset(preserveUrlChapter)
 }
@@ -428,17 +448,61 @@ function initActiveFromItems() {
   }
 }
 
+async function fetchReviewData(dataset: any) {
+  const stamp = Date.now()
+  const data = await (await fetch(`${dataset.itemsUrl}?t=${stamp}`)).json()
+  if (!dataset.sourceAnchorsUrl) return data
+  try {
+    const index = await (await fetch(`${dataset.sourceAnchorsUrl}?t=${stamp}`)).json()
+    for (const item of data.items) {
+      const m = item._meta
+      if (!m?.orig_id || m.page_base !== index.page_base) continue
+      const hit = index.anchors[m.orig_id]
+      if (!hit || hit.question < m.question_doc?.start_page || hit.solution > m.question_doc?.end_page) continue
+      Object.assign(m, {
+        page: hit.question, answer_page: hit.solution, analysis_page: hit.solution,
+        question_y: hit.questionY, solution_y: hit.solutionY,
+      })
+    }
+  } catch (error) {
+    console.warn('原卷定位索引加载失败', error)
+    ElMessage.warning('原卷定位索引加载失败，正在使用题目原有页码')
+  }
+  return data
+}
+
 async function loadCurrentDataset(preserveUrlChapter = false) {
   if (!currentDataset.value) return
   loading.value = true
-  const resp = await fetch(`${currentDataset.value.itemsUrl}?t=${Date.now()}`)
-  const data = await resp.json()
+  const data = await fetchReviewData(currentDataset.value)
   try {
     const saved = localStorage.getItem(storageKey.value)
     if (saved) {
       const parsed = JSON.parse(saved)
       if (Array.isArray(parsed.items) && parsed.items.length && parsed.build_id && parsed.build_id === data.build_id) {
-        sourceMeta.value = { ...(parsed.meta || {}), quality_gate: data.quality_gate }
+        const freshOnlineById = new Map<string, any>()
+        for (const it of data.items || []) {
+          if (it?._meta?.online_id != null || it?._meta?.question_y != null) {
+            freshOnlineById.set(it.id, it._meta)
+          }
+        }
+        if (freshOnlineById.size) {
+          for (const it of parsed.items) {
+            const fm = freshOnlineById.get(it.id)
+            if (fm) {
+              it._meta = it._meta || {}
+              if (fm.online_id != null) it._meta.online_id = fm.online_id
+              if (fm.question_y != null && fm.orig_id === it._meta.orig_id) {
+                for (const key of ['page', 'answer_page', 'analysis_page', 'question_y', 'solution_y']) {
+                  it._meta[key] = fm[key]
+                }
+              }
+              if (fm.online_cv_id != null) it._meta.online_cv_id = fm.online_cv_id
+              if (fm.online_chapter_id != null) it._meta.online_chapter_id = fm.online_chapter_id
+            }
+          }
+        }
+        sourceMeta.value = { ...(parsed.meta || {}), quality_gate: data.quality_gate, online_sync: data.online_sync }
         items.value = parsed.items
         if (preserveUrlChapter) applyChapterSelectionFromUrl()
         else {
@@ -478,8 +542,7 @@ async function loadCurrentDataset(preserveUrlChapter = false) {
 async function loadFresh() {
   if (!currentDataset.value) return
   loading.value = true
-  const resp = await fetch(`${currentDataset.value.itemsUrl}?t=${Date.now()}`)
-  const data = await resp.json()
+  const data = await fetchReviewData(currentDataset.value)
   sourceMeta.value = {
     source_pdf: data.source_pdf,
     subject: data.subject,
@@ -556,13 +619,18 @@ function selectSection(chName: string, secName: string) {
   writeRouteToUrl({ doc: currentDatasetId.value, chapter: chName, section: secName }, true)
 }
 
+// Having a figure is informational; it does not require another review.
+function hasReviewIssue(item: any) {
+  return (item._meta?.flags || []).some((flag: string) => flag !== 'HAS_FIGURE')
+}
+
 const stats = computed(() => {
   const arr = items.value
   return {
     approved: arr.filter((i) => i._meta?.status === 'approved').length,
     needsEdit: arr.filter((i) => i._meta?.status === 'needs_edit').length,
     skipped: arr.filter((i) => i._meta?.status === 'skipped').length,
-    flagged: arr.filter((i) => (i._meta?.flags || []).length > 0).length,
+    flagged: arr.filter(hasReviewIssue).length,
     fig: arr.filter((i) => Boolean(i._meta?.figure)).length,
     dup: arr.filter((i) => Boolean(i._meta?.dedup?.is_duplicated)).length,
   }
@@ -577,13 +645,13 @@ const filteredItems = computed(() => {
     if (fChapter.value !== 'all' && chName !== fChapter.value) return false
     if (fSectionKey.value !== 'all' && `${chName}::${secName}` !== fSectionKey.value) return false
     if (fType.value !== 'all' && it.type !== fType.value) return false
-    if (fRisk.value === 'flagged' && !(m.flags || []).length) return false
+    if (fRisk.value === 'flagged' && !hasReviewIssue(it)) return false
     if (fRisk.value === 'fig' && !m.figure) return false
     if (fRisk.value === 'dup' && !m.dedup?.is_duplicated) return false
     if (fStatus.value !== 'all' && m.status !== fStatus.value) return false
     if (kw) {
       const sub0 = it.exercise?.item_list?.[0] || {}
-      const hay = `${it.id} ${m.seq} ${m.node_name} ${it.exercise?.title || ''} ${sub0.plain_text || ''} ${JSON.stringify(sub0.answer || '')}`.toLowerCase()
+      const hay = `${it.id} ${m.online_id || ''} ${m.online_cv_id || ''} ${m.seq} ${m.node_name} ${it.exercise?.title || m.review_title || ''} ${sub0.plain_text || ''} ${JSON.stringify(sub0.answer || '')}`.toLowerCase()
       if (!hay.includes(kw)) return false
     }
     return true
@@ -803,6 +871,7 @@ function exportMcpJson() {
     },
     list: active.map((it) => ({
       type: it.type,
+      ...(it.type === 'structured' ? { material_title: it.material_title || '' } : {}),
       content: it.content || [],
       exercise: {
         ...it.exercise,

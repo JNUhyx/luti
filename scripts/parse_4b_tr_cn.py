@@ -7,6 +7,7 @@ Reuses battle-tested helpers from parse_1a_tr / parse_1b_tr / parse_4b_tr
 (page linkage, logical widths, Portable Text builder) adapted to Traditional Chinese
 Pearson HKDSE 4B conventions.
 """
+import base64
 import collections
 import hashlib
 import json
@@ -20,7 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import parse_1a_tr as base
-from weixue_builder import ChapterBuilder, register_book_manifest, split_parts
+from weixue_builder import ChapterBuilder, register_book_manifest, split_parts, table_to_pt, text_to_pt
 
 BOOK_ID = "4B_TR_CN"
 BOOK_NAME = "培生 高中數學與生活【教师资源 中文版】 4B"
@@ -216,6 +217,7 @@ def _normalize_4b_cn_raw(s: str) -> str:
     s = re.sub(r"\[\[EQ_CHECK:[^\]]*\]\]", "", s)
     s = s.replace("[[CHECK]]", "")
     s = re.sub(r"\[\[DRAWING.*?\]\]", "", s, flags=re.S)
+    s = re.sub(r"\[\[DRAWING[^\n]*", "", s)
     # Strip empty embedded-object math placeholders `$__EMB_0__$` BEFORE removing bare `__EMB_0__`
     s = re.sub(r"\$\s*__EMB_\d+__\s*\$", "", s)
     s = re.sub(r"__EMB_\d+__", "", s)
@@ -343,9 +345,22 @@ def clean_text_4b_cn(s: str) -> tuple[str, list[str], bool]:
     s = IMG_TAG_RE.sub("", s or "")
     s = _normalize_4b_cn_raw(s)
     # Pre-escape unmistakable HKD currency patterns (`($A)`, `為 $C`, `$P 可用公式`, `$C$_{A}$`, `$120 |`, `$10 000 存入`, `$(x – 15) |`)
+    # Guard: NEVER escape `$r` or `$(3)` if it opens an inline math span containing `=` / `\\` / `\Delta` / `<` / `>` before a closing `$` on the same line!
+    def _esc_hkd_if_not_math(m):
+        rest_ln = m.string[m.end():].split("\n", 1)[0]
+        nxt_d = rest_ln.find("$")
+        if nxt_d != -1:
+            inner_tail = rest_ln[:nxt_d]
+            if re.search(r"[=<>\\^_]|\\Delta|\\le|\\ge", inner_tail):
+                return m.group(0)
+        return r"\$" + m.group(1)
+
+    # Escape currency `$` inside `\frac{$32}{...}` / `\underline{$0.016/mL}` inside math mode
+    s = re.sub(r"(?<=\\frac\{)\$(?=\d)", r"\\$", s)
+    s = re.sub(r"(?<=\\underline\{)\$(?=\d)", r"\\$", s)
     s = re.sub(r"([（(])\$([A-Za-z0-9][A-Za-z0-9, .]*[）)])", r"\1\\$\2", s)
-    s = re.sub(r"(?<=[\u4e00-\u9fff：:︰\s|])\$(\([A-Za-z0-9 +\-–−]+\))(?=\s*[\u4e00-\u9fff，。、；：？！）)|])", r"\\$\1", s)
-    s = re.sub(r"(?<=[\u4e00-\u9fff：:︰\s|])\$([A-Za-z]\d?)(?=\s*[\u4e00-\u9fff，。、；：？！）)|]|\$_\{|$)", r"\\$\1", s)
+    s = re.sub(r"(?<=[\u4e00-\u9fff：:︰\s|])\$(\([A-Za-z][A-Za-z0-9 +\-–−]+\))(?=\s*[\u4e00-\u9fff，。、；：？！）)|])", _esc_hkd_if_not_math, s)
+    s = re.sub(r"(?<=[\u4e00-\u9fff：:︰\s|])\$([A-Za-z]\d?)(?=\s*[\u4e00-\u9fff，。、；：？！）)|]|\$_\{|$)", _esc_hkd_if_not_math, s)
     s = re.sub(r"(?<=[\u4e00-\u9fff：:︰\s|])\$(\d+(?:[ ,]\d{3})*(?:\.\d+)?)(?=\s*[\u4e00-\u9fff，。、；：？！）)|])", r"\\$\1", s)
     # Drop pure-garbage lines (single non-ASCII glyph in math)
     kept = []
@@ -590,12 +605,437 @@ def _replace_ole_imgs_in_blocks(blocks: list[dict]) -> list[dict]:
     return out
 
 
+_TBL_TOKEN_RE = re.compile(r"\[\[TBL:([A-Za-z0-9+/=]+)\]\]")
+
+
+def _clean_table_cell_4b_cn(raw: str) -> str:
+    s = (raw or "").replace("\r\n", "\n").strip()
+    if not s:
+        return ""
+    s, _, _ = clean_text_4b_cn(s)
+    s = strip_mark_tokens(s)
+    return s.strip()
+
+
+def _table_text_4b_cn(blk: dict, peel_qnum: bool = False) -> str:
+    """Serialize genuine Word tables into `[[TBL:<b64>]]` so exact rectangular rows, blank cells,
+    and per-cell math survive parsing cleanly and become editable `_type: table` blocks via `table_to_pt`.
+    Non-data Word layout/rubric tables are converted cleanly to plain text, and embedded `[[IMG:...]]`
+    tokens are preserved outside the table token."""
+    rows = blk.get("rows") or []
+    if not rows:
+        return ""
+    norm_rows = [[(c or "").replace("\r\n", "\n").strip() for c in r] for r in rows]
+    norm_rows = [r for r in norm_rows if any(r)]
+    if not norm_rows:
+        return ""
+    max_cols = max(len(r) for r in norm_rows)
+    rect = [r + [""] * (max_cols - len(r)) for r in norm_rows]
+
+    flat_all = " ".join(c for r in rect for c in r if c)
+    if "QR" in flat_all or "教學短片" in flat_all or "Teaching Video" in flat_all:
+        return ""
+
+    # Pull out any embedded [[IMG:...]] so they are never lost inside a table cell
+    extracted_imgs = []
+    for ri in range(len(rect)):
+        for ci in range(max_cols):
+            if "[[IMG:" in rect[ri][ci]:
+                extracted_imgs.extend(IMG_TAG_RE.findall(rect[ri][ci]))
+                rect[ri][ci] = IMG_TAG_RE.sub("", rect[ri][ci]).strip()
+    rect = [r for r in rect if any(r)]
+    img_tail = "\n".join(f"[[IMG:{im}]]" for im in dict.fromkeys(extracted_imgs))
+    if not rect:
+        return img_tail
+
+    # HKDSE proof grading rubric table -> clean prose
+    if re.search(r"情況\s*[12]\s*(?:附有|未附有)", flat_all) and max_cols <= 3:
+        lines = []
+        for r in rect:
+            non_empty = [c for c in r if c]
+            if len(non_empty) == 2 and re.fullmatch(r"\d+", non_empty[1]):
+                lines.append(f"{non_empty[0]} ({non_empty[1]} 分)")
+            else:
+                lines.append(" ".join(non_empty))
+        out_txt = "\n".join(lines)
+        return (out_txt + "\n" + img_tail).strip() if img_tail else out_txt
+
+    # Strip trailing 100%-mark-only annotation column (e.g. `1A 給...`, `1M`)
+    while max_cols >= 2:
+        last_col_vals = [r[max_cols - 1] for r in rect if r[max_cols - 1]]
+        if last_col_vals and all(re.match(r"^(?:[1-9][AM](?:\s*[+,]\s*[1-9][AM])*)(?:\s*給[^\n]*)?$", v) for v in last_col_vals):
+            rect = [r[:-1] for r in rect]
+            max_cols -= 1
+        else:
+            break
+
+    # Drop completely empty outer/wrapper columns (while preserving every column that has >=1 non-empty cell,
+    # so blank student fill-in cells stay intact!)
+    keep_cols = [ci for ci in range(max_cols) if any(r[ci] for r in rect)]
+    if not keep_cols:
+        return img_tail
+    rect = [[r[ci] for ci in keep_cols] for r in rect]
+    max_cols = len(keep_cols)
+
+    # Peel leading question number (`1.`) and/or leading subpart label (`(a)`, `(i)`, `(a) (i)`)
+    lead_parts = []
+    if peel_qnum and max_cols >= 2 and re.fullmatch(r"\d{1,3}\.", rect[0][0].strip()):
+        lead_parts.append(rect[0][0].strip())
+        rect[0][0] = ""
+        if all(not r[0] for r in rect):
+            rect = [r[1:] for r in rect]
+            max_cols -= 1
+    if max_cols >= 3 and rect[0][0] and all(not r[0] for r in rect[1:]):
+        c0 = re.sub(r"\s+", " ", rect[0][0].strip())
+        if re.fullmatch(r"\([a-f]\)|\((?:i{1,3}|iv|v)\)|\([a-f]\)\s*\((?:i{1,3}|iv|v)\)", c0):
+            lead_parts.append(c0)
+            rect = [r[1:] for r in rect]
+            max_cols -= 1
+    lead_prefix = " ".join(lead_parts).strip()
+
+    # Checkmark matrix for multi-part (a)/(b)/(c) x (i)/(ii)/(iii) (e.g. bews_17_03) -> per-subpart lines
+    if (
+        len(rect) >= 3
+        and max_cols >= 3
+        and not rect[0][0]
+        and all(re.fullmatch(r"\((?:i{1,3}|iv|v)\)", c.strip()) for c in rect[0][1:])
+        and all(re.fullmatch(r"\([a-f]\)", r[0].strip()) for r in rect[1:])
+        and any("\uf0fc" in c or "✓" in c for r in rect[1:] for c in r[1:])
+    ):
+        hdrs = [c.strip() for c in rect[0][1:]]
+        out_rows = []
+        for r in rect[1:]:
+            picked = [hdrs[ci] for ci, val in enumerate(r[1:]) if "\uf0fc" in val or "✓" in val]
+            out_rows.append(f"{r[0].strip()} {'、'.join(picked)}" if picked else r[0].strip())
+        out_txt = "\n".join(out_rows)
+        if lead_prefix:
+            out_txt = f"{lead_prefix} {out_txt}".strip()
+        return (out_txt + "\n" + img_tail).strip() if img_tail else out_txt
+
+    # Word 2-column sub-question layout table (NOT a data table):
+    # (A) `["", "方程"]` + `["(a) statement", ""]`, `["(b) statement", ""]`
+    # (B) `["(a)", "statement"]`, `["(b)", "statement"]`
+    if max_cols == 2 and len(rect) >= 2:
+        sub_rows_a = [r for r in rect if re.match(r"^\([a-f]\)\s+\S", r[0].strip()) and not r[1].strip()]
+        if len(sub_rows_a) >= 2 and len(sub_rows_a) >= len(rect) - 1:
+            out_txt = "\n".join(r[0].strip() for r in sub_rows_a)
+            if lead_prefix:
+                out_txt = f"{lead_prefix}\n{out_txt}".strip()
+            return (out_txt + "\n" + img_tail).strip() if img_tail else out_txt
+        sub_rows_b = [r for r in rect if re.fullmatch(r"\([a-f]\)", r[0].strip()) and r[1].strip()]
+        if len(sub_rows_b) >= 2 and len(sub_rows_b) == len(rect):
+            out_txt = "\n".join(f"{r[0].strip()} {r[1].strip()}" for r in sub_rows_b)
+            if lead_prefix:
+                out_txt = f"{lead_prefix}\n{out_txt}".strip()
+            return (out_txt + "\n" + img_tail).strip() if img_tail else out_txt
+
+    # Single-column or single-row non-grid -> plain lines
+    if max_cols <= 1 or len(rect) < 2:
+        out_txt = "\n".join(" ".join(c for c in r if c) for r in rect if any(r))
+        if lead_prefix:
+            out_txt = f"{lead_prefix} {out_txt}".strip()
+        return (out_txt + "\n" + img_tail).strip() if img_tail else out_txt
+
+    # Pure mark-annotation single-row/multi-row box (e.g. `1A 給通過 (0, 1)`) -> plain text
+    non_empty_cells = [c for r in rect for c in r if c]
+    if all(re.match(r"^(?:[1-9][AM]|給|\([a-f]\))", c) for c in non_empty_cells):
+        out_txt = "\n".join(" ".join(c for c in r if c) for r in rect if any(r))
+        return (out_txt + "\n" + img_tail).strip() if img_tail else out_txt
+
+    cleaned = [[_clean_table_cell_4b_cn(c) for c in r] for r in rect]
+    if not any(any(r) for r in cleaned):
+        return img_tail
+    payload = base64.b64encode(json.dumps(cleaned, ensure_ascii=False).encode("utf-8")).decode("ascii")
+    tok = f"[[TBL:{payload}]]"
+    if lead_prefix:
+        tok = f"{lead_prefix} {tok}"
+    return (tok + "\n" + img_tail).strip() if img_tail else tok
+
+
+def _build_native_table_4b_cn(rows: list[list[str]], seed: str) -> dict:
+    """Infer clean header_rows, header_cols, and merged header spans for a rectangular grid."""
+    nrows = len(rows)
+    ncols = len(rows[0]) if rows else 0
+    header_rows = 1
+    header_cols = 1
+    spans = {}
+    if nrows >= 3 and ncols >= 3 and not rows[0][0] and rows[0][1] and all(not c for c in rows[0][2:]):
+        header_rows = 2
+        header_cols = 1
+        spans[(0, 1)] = (1, ncols - 1)
+        if not rows[1][0]:
+            spans[(0, 0)] = (2, 1)
+    elif nrows >= 2 and ncols >= 2:
+        if (
+            re.search(r"[\u4e00-\u9fff]{2,}", rows[0][0])
+            and all(re.search(r"[\u4e00-\u9fff]", c) for c in rows[0] if c)
+            and not re.fullmatch(r"[a-zA-Z0-9\s$\-–+*/()\\{}^_]+", rows[0][0])
+        ):
+            header_rows = 1
+            header_cols = 0
+        elif (
+            nrows >= 2
+            and ncols >= 3
+            and sum(1 for c in rows[0][1:] if re.fullmatch(r"[\d.\-–−+a-zA-Z$\s\\frac{}^_√]+", c or "")) >= max(1, (ncols - 1) // 2)
+            and rows[0][0]
+            and rows[1][0]
+        ):
+            header_rows = 0
+            header_cols = 1
+    return table_to_pt(rows, seed, header_rows=header_rows, header_cols=header_cols, spans=spans)
+
+
+def _expand_tbl_tokens_in_blocks(blocks: list, seed_prefix: str) -> list:
+    if not isinstance(blocks, list):
+        return blocks
+    out = []
+    t_idx = 0
+    for b in blocks:
+        if not isinstance(b, dict) or b.get("_type") != "block":
+            out.append(b)
+            continue
+        ch = b.get("children") or []
+        raw_joined = "".join(c.get("text", "") for c in ch if c.get("_type") == "span")
+        if "[[TBL:" not in raw_joined:
+            out.append(b)
+            continue
+        has_non_span = any(c.get("_type") != "span" for c in ch)
+        if not has_non_span:
+            pos = 0
+            for m in _TBL_TOKEN_RE.finditer(raw_joined):
+                pre = raw_joined[pos:m.start()].strip()
+                if pre:
+                    out.extend(text_to_pt(pre, f"{seed_prefix}_pre{t_idx}"))
+                t_idx += 1
+                rows = json.loads(base64.b64decode(m.group(1)).decode("utf-8"))
+                out.append(_build_native_table_4b_cn(rows, f"{seed_prefix}_t{t_idx}"))
+                pos = m.end()
+            tail = raw_joined[pos:].strip()
+            if tail:
+                out.extend(text_to_pt(tail, f"{seed_prefix}_tail{t_idx}"))
+        else:
+            new_ch = []
+            for c in ch:
+                if c.get("_type") == "span" and "[[TBL:" in (c.get("text") or ""):
+                    txt = c["text"]
+                    pos = 0
+                    for m in _TBL_TOKEN_RE.finditer(txt):
+                        pre = txt[pos:m.start()]
+                        if pre.strip():
+                            new_ch.append({**c, "text": pre})
+                        if new_ch:
+                            out.append({**b, "children": new_ch})
+                            new_ch = []
+                        t_idx += 1
+                        rows = json.loads(base64.b64decode(m.group(1)).decode("utf-8"))
+                        out.append(_build_native_table_4b_cn(rows, f"{seed_prefix}_t{t_idx}"))
+                        pos = m.end()
+                    tail = txt[pos:]
+                    if tail.strip():
+                        new_ch.append({**c, "text": tail})
+                else:
+                    new_ch.append(c)
+            if new_ch:
+                out.append({**b, "children": new_ch})
+    return out
+
+
+def _strip_tbl_tokens_from_plain(s: str) -> str:
+    if not s or "[[TBL:" not in s:
+        return s
+    def _to_txt(m):
+        try:
+            rows = json.loads(base64.b64decode(m.group(1)).decode("utf-8"))
+            return " ".join(" ".join(c for c in r if c) for r in rows)
+        except Exception:
+            return ""
+    return _TBL_TOKEN_RE.sub(_to_txt, s).strip()
+
+
+def expand_native_tables(item: dict) -> None:
+    qid = item.get("id") or "item"
+    if isinstance(item.get("content"), list):
+        item["content"] = _expand_tbl_tokens_in_blocks(item["content"], f"{qid}_content")
+    for idx, sq in enumerate(item.get("exercise", {}).get("item_list", []), 1):
+        for fld in ("text", "answer", "analysis"):
+            if isinstance(sq.get(fld), list):
+                sq[fld] = _expand_tbl_tokens_in_blocks(sq[fld], f"{qid}_sq{idx}_{fld}")
+        for oi, opt in enumerate(sq.get("options") or [], 1):
+            if isinstance(opt.get("text"), list):
+                opt["text"] = _expand_tbl_tokens_in_blocks(opt["text"], f"{qid}_sq{idx}_opt{oi}")
+                opt["text_json"] = opt["text"]
+            if isinstance(opt.get("search_text"), str):
+                opt["search_text"] = _strip_tbl_tokens_from_plain(opt["search_text"])
+        for pf in ("plain_text", "search_text"):
+            if isinstance(sq.get(pf), str):
+                sq[pf] = _strip_tbl_tokens_from_plain(sq[pf])
+
+
+_WRAP_END_TERMINATORS = tuple("。？！?!：:；;=）)")
+_WRAP_START_PROTECT_RE = re.compile(
+    r"^\s*("
+    r"\([a-z]\)"
+    r"|\([ivxlc]+\)"
+    r"|[IVX]+\."
+    r"|[A-D]\."
+    r"|Q\s*\d+"
+    r"|圖|表|∵|∴|下列|以下"
+    r"|（\s*\d+\s*分\s*）|\(\s*\d+\s*分\s*\)"
+    r"|[=＝]"
+    r"|\(程度|（程度"
+    r"|\(如有需要|（如有需要"
+    r"|\.{2,}"
+    r")"
+)
+_WRAP_STANDALONE_EQ_RE = re.compile(r"^\s*\$[^$]+\$\s*$")
+_WRAP_SUB_LABEL_EQ_RE = re.compile(r"^\s*(?:\([a-z]\)\s*)?(?:\([ivxlc]+\)\s*)?\$[^$]+\$\s*$")
+_WRAP_BLANK_LINE_RE = re.compile(r"^[\s_＿—─\-=\.]+$")
+
+
+def _is_text_para_blk(blk) -> bool:
+    if not isinstance(blk, dict) or blk.get("_type") != "block":
+        return False
+    children = blk.get("children") or []
+    if not children:
+        return False
+    for c in children:
+        t = c.get("_type")
+        if t in ("image", "figure", "img", "table"):
+            return False
+        if t in ("math", "latexFormula") and c.get("display"):
+            return False
+    return True
+
+
+def _pt_blk_plain(blk) -> str:
+    parts = []
+    for c in blk.get("children") or []:
+        t = c.get("_type")
+        if t == "span":
+            parts.append(c.get("text", ""))
+        elif t == "latexFormula":
+            parts.append(f"${c.get('latex') or c.get('value') or c.get('formula') or ''}$")
+        elif t == "math":
+            parts.append(f"${c.get('latex', '')}$")
+        elif t == "inlineMath":
+            parts.append(f"${c.get('value', '')}$")
+    return "".join(parts).strip()
+
+
+def _should_merge_wrapped_pair(b1: dict, b2: dict) -> bool:
+    if not (_is_text_para_blk(b1) and _is_text_para_blk(b2)):
+        return False
+    t1 = _pt_blk_plain(b1)
+    t2 = _pt_blk_plain(b2)
+    if not t1 or not t2:
+        return False
+    if _WRAP_STANDALONE_EQ_RE.match(t1) or _WRAP_STANDALONE_EQ_RE.match(t2):
+        return False
+    if _WRAP_BLANK_LINE_RE.match(t1) or _WRAP_BLANK_LINE_RE.match(t2):
+        return False
+    if t1.endswith(_WRAP_END_TERMINATORS):
+        return False
+    if t1.endswith(("_", "＿")) or "____" in t1 or "____" in t2:
+        return False
+    if _WRAP_START_PROTECT_RE.match(t2):
+        return False
+    if _WRAP_SUB_LABEL_EQ_RE.match(t1) and t2 != "。":
+        if not re.search(r"(\\equiv|\\le|\\ge|=|\+|\-|\\times|\\div)\s*\$$", t1):
+            return False
+    if t1 in ("解", "答", "提示", "注意", "註"):
+        return False
+    if len(t1) <= 8 and len(t2) <= 8 and not any(ch in t1 for ch in "，,、。？！"):
+        return False
+    if re.match(r"^[a-zA-Z]\s*=", t1) and len(t1) <= 15 and not any(ch in t1 for ch in "，,、"):
+        return False
+    return True
+
+
+def _join_wrapped_pt_blocks(b1: dict, b2: dict) -> dict:
+    t1 = _pt_blk_plain(b1)
+    t2 = _pt_blk_plain(b2)
+    last_ch = t1[-1] if t1 else ""
+    first_ch = t2[0] if t2 else ""
+    is_cjk1 = "\u4e00" <= last_ch <= "\u9fff"
+    is_cjk2 = "\u4e00" <= first_ch <= "\u9fff"
+    if (is_cjk1 and is_cjk2) or (first_ch in "。，、；：？！）)%°") or (last_ch in "，、；：（("):
+        sep = ""
+    else:
+        sep = " "
+
+    ch1 = list(b1.get("children") or [])
+    ch2 = list(b2.get("children") or [])
+    if ch1 and ch1[-1].get("_type") == "span":
+        ch1[-1] = dict(ch1[-1], text=(ch1[-1].get("text") or "").rstrip())
+    if ch2 and ch2[0].get("_type") == "span":
+        ch2[0] = dict(ch2[0], text=(ch2[0].get("text") or "").lstrip())
+
+    if (
+        ch1 and ch2
+        and ch1[-1].get("_type") == "span"
+        and ch2[0].get("_type") == "span"
+        and (ch1[-1].get("marks") or []) == (ch2[0].get("marks") or [])
+    ):
+        ch1[-1]["text"] = (ch1[-1].get("text") or "") + sep + (ch2[0].get("text") or "")
+        merged_children = ch1 + ch2[1:]
+    else:
+        if sep:
+            ch1.append({"_type": "span", "_key": hashlib.md5((t1 + t2).encode("utf-8")).hexdigest()[:10], "text": sep, "marks": []})
+        merged_children = ch1 + ch2
+
+    md1 = list(b1.get("markDefs") or [])
+    md_keys = {m.get("_key") for m in md1 if isinstance(m, dict)}
+    for m in (b2.get("markDefs") or []):
+        if isinstance(m, dict) and m.get("_key") not in md_keys:
+            md1.append(m)
+            md_keys.add(m.get("_key"))
+
+    out = dict(b1)
+    out["children"] = merged_children
+    out["markDefs"] = md1
+    return out
+
+
+def _merge_wrapped_blocks_list(blocks: list) -> tuple[list, bool]:
+    if not isinstance(blocks, list) or len(blocks) < 2:
+        return blocks, False
+    out = [blocks[0]]
+    changed = False
+    for blk in blocks[1:]:
+        if _should_merge_wrapped_pair(out[-1], blk):
+            out[-1] = _join_wrapped_pt_blocks(out[-1], blk)
+            changed = True
+        else:
+            out.append(blk)
+    return out, changed
+
+
+def _merge_wrapped_pt_paragraphs(item: dict) -> None:
+    if isinstance(item.get("content"), list):
+        item["content"], _ = _merge_wrapped_blocks_list(item["content"])
+    for sq in (item.get("exercise") or {}).get("item_list") or []:
+        if isinstance(sq.get("text"), list):
+            new_text, changed = _merge_wrapped_blocks_list(sq["text"])
+            if changed:
+                sq["text"] = new_text
+                plain = "\n".join(_pt_blk_plain(b) for b in new_text if _pt_blk_plain(b)).strip()
+                if plain:
+                    sq["plain_text"] = plain
+                    sq["search_text"] = plain
+
+
 # ---------------------------------------------------------------- preprocessing
 def _split_newline_blocks(blocks: list[dict]) -> list[dict]:
     out = []
     for blk in blocks:
         if blk.get("type") == "p" and "\n" in (blk.get("text") or ""):
-            for j, part in enumerate(blk["text"].split("\n")):
+            t_pre = blk["text"].replace("[[CHECK]]", "")
+            txt_safe = re.sub(
+                r"\[\[DRAWING[\s\S]*?\]\]",
+                lambda m: m.group(0).replace("\n", " "),
+                t_pre,
+            )
+            for j, part in enumerate(txt_safe.split("\n")):
                 part = re.sub(r"^(\d{1,3})\.(\[\[(?:IMG|DRAWING)[^\]]*\]\])", r"\1. \2", part)
                 nb = {"type": "p", "text": part}
                 if j == 0 and blk.get("_orig_has_drawing"):
@@ -603,7 +1043,13 @@ def _split_newline_blocks(blocks: list[dict]) -> list[dict]:
                 out.append(nb)
         elif blk.get("type") == "p":
             nb = dict(blk)
-            nb["text"] = re.sub(r"^(\d{1,3})\.(\[\[(?:IMG|DRAWING)[^\]]*\]\])", r"\1. \2", nb.get("text") or "")
+            t_pre = (nb.get("text") or "").replace("[[CHECK]]", "")
+            t0 = re.sub(
+                r"\[\[DRAWING[\s\S]*?\]\]",
+                lambda m: m.group(0).replace("\n", " "),
+                t_pre,
+            )
+            nb["text"] = re.sub(r"^(\d{1,3})\.(\[\[(?:IMG|DRAWING)[^\]]*\]\])", r"\1. \2", t0)
             out.append(nb)
         else:
             out.append(blk)
@@ -624,17 +1070,31 @@ def _preprocess(blocks: list[dict]) -> list[dict]:
                 continue
         out.append(blk)
     out2 = []
-    for blk in out:
+    i_out = 0
+    while i_out < len(out):
+        blk = out[i_out]
         if blk.get("type") == "p" and "\t" in (blk.get("text") or ""):
             parts = re.split(r"\t+\s*(?=\d{1,3}\.\s)", blk["text"])
             if len(parts) > 1:
-                for part in parts:
-                    if part.strip():
-                        o2 = dict(blk)
-                        o2["text"] = part.strip()
-                        out2.append(o2)
+                parts = [p.strip() for p in parts if p.strip()]
+                paired_imgs = None
+                if i_out + 1 < len(out) and out[i_out + 1].get("type") == "p":
+                    nxt_t = (out[i_out + 1].get("text") or "").strip()
+                    if "\t" in nxt_t and re.fullmatch(r"(?:\[\[IMG:[^\]]+\]\]|\s)+", nxt_t):
+                        img_cols = [c.strip() for c in re.split(r"\t+", nxt_t) if c.strip()]
+                        if len(img_cols) == len(parts):
+                            paired_imgs = img_cols
+                            i_out += 1
+                for j_p, part in enumerate(parts):
+                    o2 = dict(blk)
+                    o2["text"] = part
+                    out2.append(o2)
+                    if paired_imgs:
+                        out2.append({"type": "p", "text": paired_imgs[j_p], "_paired_2col": True})
+                i_out += 1
                 continue
         out2.append(blk)
+        i_out += 1
     out3 = _split_newline_blocks(out2)
     for blk in out3:
         if blk.get("type") == "p" and blk.get("text"):
@@ -710,14 +1170,11 @@ def parse_questions_cn(blocks: list[dict], word_start=False, stop_headers=()):
             items.append(cur)
         cur = None
 
-    for blk in pre:
+    for idx_b, blk in enumerate(pre):
         if blk["type"] == "tbl":
             if cur is None:
                 continue
-            rows = [" | ".join(c.replace("\n", " ").strip() for c in r) for r in blk.get("rows") or []]
-            tbl_txt = "\n".join(x for x in rows if x.strip(" |"))
-            if "QR" in tbl_txt or "教學短片" in tbl_txt or "Teaching Video" in tbl_txt:
-                continue
+            tbl_txt = _table_text_4b_cn(blk)
             if tbl_txt:
                 cur["stem_lines"].append(tbl_txt)
             continue
@@ -772,6 +1229,44 @@ def parse_questions_cn(blocks: list[dict], word_start=False, stop_headers=()):
             if pending_instr and re.match(r"^[（(]假設", raw_nodrw):
                 pending_instr.append(raw_nodrw)
                 continue
+        # Guard against floating image anchored at end of previous question that actually belongs to NEXT question
+        if (
+            cur is not None
+            and not word_start
+            and not blk.get("_paired_2col")
+            and re.fullmatch(r"(?:\[\[IMG:[^\]]+\]\]\s*)+", raw)
+        ):
+            nxt_q_idx = None
+            for j_n in range(idx_b + 1, min(len(pre), idx_b + 4)):
+                nb = pre[j_n]
+                if nb.get("type") != "p":
+                    break
+                nt = re.sub(r"^(?:\[\[DRAWING[^\]]*\]\]\s*)+", "", (nb.get("text") or "").strip()).strip()
+                if not nt or base.BLANK_PAGE_RE.match(nt) or CN_MARKS_RE.match(nt):
+                    continue
+                mq_n = re_q.match(nt)
+                if mq_n and int(mq_n.group(1)) == last_q + 1:
+                    nxt_q_idx = j_n
+                break
+            if nxt_q_idx is not None:
+                cur_text_all = "\n".join(cur["stem_lines"])
+                cur_has_img = bool(IMG_TAG_RE.search(cur_text_all))
+                cur_has_cue = bool(re.search(r"圖中|下圖|附圖|如圖|所示|繪畫|描繪", cur_text_all))
+                nxt_preview = []
+                for j_p in range(nxt_q_idx, min(len(pre), nxt_q_idx + 6)):
+                    pb = pre[j_p]
+                    if pb.get("type") != "p":
+                        continue
+                    pt = (pb.get("text") or "").strip()
+                    if j_p > nxt_q_idx and re_q.match(re.sub(r"^(?:\[\[DRAWING[^\]]*\]\]\s*)+", "", pt)):
+                        break
+                    nxt_preview.append(pt)
+                nxt_text_all = "\n".join(nxt_preview)
+                nxt_has_img = bool(IMG_TAG_RE.search(nxt_text_all))
+                nxt_has_cue = bool(re.search(r"圖中|下圖|附圖|圖像|所示|坐標|利用.{0,18}圖像", nxt_text_all))
+                if not nxt_has_img and nxt_has_cue and (cur_has_img or not cur_has_cue):
+                    pending_instr.append(raw)
+                    continue
         if blk.get("_orig_has_drawing"):
             cur["has_drawing"] = True
         pieces = _split_multi_opt_line(raw_nodrw)
@@ -799,7 +1294,7 @@ def parse_numbered_map_cn(blocks: list[dict], word_start=False, stop_headers=())
     re_q = Q_WORD_CN_RE if word_start else Q_NUM_RE
     pre = _preprocess(blocks)
     out, cur_qn = {}, None
-    for blk in pre:
+    for idx_b, blk in enumerate(pre):
         if blk["type"] == "tbl":
             rows = blk.get("rows") or []
             if rows and rows[0]:
@@ -809,13 +1304,12 @@ def parse_numbered_map_cn(blocks: list[dict], word_start=False, stop_headers=())
                     if cur_qn is None or qn_t == cur_qn + 1 or (qn_t == 1 and cur_qn and cur_qn >= 3 and not word_start):
                         cur_qn = qn_t
                         rest = str(rows[0][0]).strip()[m_t.start(2):] if m_t.lastindex and m_t.group(2) is not None else ""
-                        first_row_txt = " | ".join([rest] + [c.replace("\n", " ").strip() for c in rows[0][1:]])
-                        out.setdefault(cur_qn, []).append(first_row_txt)
-                        rows = rows[1:]
+                        rows = [[rest] + list(rows[0][1:])] + [list(r) for r in rows[1:]]
             if cur_qn is None:
                 continue
-            for r in rows:
-                out[cur_qn].append(" | ".join(c.replace("\n", " ").strip() for c in r))
+            tbl_txt = _table_text_4b_cn({"type": "tbl", "rows": rows})
+            if tbl_txt:
+                out.setdefault(cur_qn, []).append(tbl_txt)
             continue
         raw = blk["text"].strip()
         if not raw:
@@ -898,8 +1392,8 @@ def _wrap_underline_ans(val: str) -> str:
     if not v:
         return v
     v = re.sub(r"^\s*=\s*", "", v).strip()
-    # Unwrap RemedialWS TE fill-in parentheses like `(4)` -> `4`, `(-2)` -> `-2`, `(0)` -> `0`
-    m_fill = re.fullmatch(r"\((-?\d+(?:\.\d+)?)\)", v)
+    # Unwrap RemedialWS TE fill-in parentheses like `(4)` -> `4`, `(-2)` -> `-2`, `(\pm 2)` -> `\pm 2`, `(14.5^\circ)` -> `14.5^\circ`
+    m_fill = re.fullmatch(r"\((-?\d+(?:\.\d+)?|(?:\\pm\s*)?\d+(?:\.\d+)?(?:\^\\circ)?)\)", v)
     if m_fill:
         v = m_fill.group(1)
     if not v or "$" in v:
@@ -992,9 +1486,11 @@ def _segment_answer_4b_cn(seg_text: str) -> str:
 
     def _clean_final(s: str) -> str:
         s = re.sub(r"^\s*\([a-z]\)\s*", "", s).strip()
-        # Handle marking-scheme lines like `1M + 1A 給 y=log_{\frac{1}{2}}x`
-        m_give = re.match(r"^(?:[|]\s*)?[1-9][AM](?:\s*\+\s*[1-9][AM])*\s*給\s*(.+)$", s)
+        # Handle marking-scheme lines like `1M + 1A 給 y=log_{\frac{1}{2}}x` or residual `給 ...`
+        m_give = re.match(r"^(?:[|]\s*)?(?:[1-9][AM](?:\s*\+\s*[1-9][AM])*\s*)?給\s+(.+)$", s)
         if m_give:
+            if "[[IMG:" in seg_text:
+                return "見題解圖像"
             s = m_give.group(1).strip()
         s = re.sub(r"^\s*(?:答案(?:是|為|[：:︰])|∴|因此[，,]?|故[，,]?|所以[，,]?)\s*", "", s).strip()
         s = re.sub(r"^\s*\$\s*=\s*", "$", s)
@@ -1007,19 +1503,60 @@ def _segment_answer_4b_cn(seg_text: str) -> str:
             tail_eq = re.sub(r"\s*[1-9][AM](?:\s*任何一項\*?)?\s*$", "", tail_eq).strip()
             if tail_eq:
                 s = f"${tail_eq.strip('$')}$" if ("\\" in tail_eq or "^" in tail_eq or "_" in tail_eq) and "$" not in tail_eq else tail_eq
-        return _strip_trailing_mark_digit(strip_mark_tokens(s))
+        s = _strip_trailing_mark_digit(strip_mark_tokens(s))
+        if re.search(r"(?:的圖像|圖像)\s*[：:]\s*$", s) and "[[IMG:" in seg_text:
+            return "見題解圖像"
+        return s
+
+    def _join_wrapped_concl(idx_c: int) -> str:
+        s_c = lines[idx_c]
+        j_c = idx_c + 1
+        while (
+            j_c < len(lines)
+            and re.search(r"(?:是|為|[:：，,、]|如下|如下所示)\s*$", s_c)
+            and not re.fullmatch(r"\[\[IMG:[^\]]+\]\]", lines[j_c])
+            and j_c - idx_c <= 2
+        ):
+            s_c = s_c.rstrip() + " " + lines[j_c].lstrip()
+            j_c += 1
+        return s_c
 
     # Prefer underlined final value (unless a later ∴ conclusion follows it)
     ul_idx = [i for i, ln in enumerate(lines) if "\\underline{" in ln]
     if ul_idx:
         li = ul_idx[-1]
-        later_concl = [ln for ln in lines[li + 1:] if re.match(r"^(?:∴|因此|所以|故)", ln)]
-        if later_concl:
-            return _clean_final(later_concl[-1])
-        u = extract_underlines(lines[li])
-        if u:
-            cand_u = _wrap_underline_ans(u[-1])
-            cand_u = _clean_final(cand_u)
+        later_idx = [j for j in range(li + 1, len(lines)) if re.match(r"^(?:∴|因此|所以|故)", lines[j])]
+        if later_idx:
+            return _clean_final(_join_wrapped_concl(later_idx[-1]))
+        ul_line = lines[li]
+        # Isolate the final row(s) containing \underline{...} inside a multi-row aligned block
+        if "\\\\" in ul_line and "\\begin{cases}" not in ul_line:
+            inner = re.sub(r"^\$?\s*\\begin\{aligned\}|\s*\\end\{aligned\}\s*\$?$", "", ul_line.strip())
+            rows = [r.strip() for r in inner.split("\\\\") if r.strip()]
+            ul_row_idxs = [ri for ri, r in enumerate(rows) if "\\underline{" in r]
+            if ul_row_idxs:
+                last_ri = ul_row_idxs[-1]
+                tail_rows = [rows[last_ri]]
+                k_r = last_ri - 1
+                while k_r >= 0 and "\\underline{" in rows[k_r] and (
+                    re.search(r"[,，、或及和]\s*$", rows[k_r])
+                    or re.match(r"^\s*(?:或|及|和|,|，|、)", tail_rows[0])
+                ):
+                    tail_rows.insert(0, rows[k_r])
+                    k_r -= 1
+                ul_line = " ".join(tail_rows)
+        u = extract_underlines(ul_line)
+        if len(u) >= 2:
+            vals = [_clean_final(_wrap_underline_ans(x)) for x in u]
+            vals = [v for v in vals if v]
+            if vals:
+                if "或" in ul_line:
+                    if len(vals) == 2:
+                        return f"{vals[0]} 或 {vals[1]}"
+                    return "，".join(vals[:-1]) + f" 或 {vals[-1]}"
+                return "，".join(vals)
+        elif len(u) == 1:
+            cand_u = _clean_final(_wrap_underline_ans(u[0]))
             if cand_u:
                 return cand_u
         return _clean_final(lines[li])
@@ -1033,10 +1570,170 @@ def _segment_answer_4b_cn(seg_text: str) -> str:
         return _clean_final(lines[0])
 
     # Search backwards for a conclusion line (`∴` / `因此`) before falling back to last line
-    for ln in reversed(lines):
-        if re.match(r"^(?:∴|因此|所以|故)", ln):
-            return _clean_final(ln)
+    for idx_r in range(len(lines) - 1, -1, -1):
+        if re.match(r"^(?:∴|因此|所以|故)", lines[idx_r]):
+            return _clean_final(_join_wrapped_concl(idx_r))
     return _clean_final(lines[-1])
+
+
+def _split_alpha_sol_raw(raw_sol: str, target_labels: list[str]) -> dict[str, str]:
+    """Split raw solution text (WITH [[IMG:...]] still intact!) into per-subpart raw strings.
+    Handles lone `(b)` lines before images, tips before `(a)`, missing `(a)` (prefix -> `a`, or empty
+    before `(b)` -> `a` stays empty instead of swallowing `(b)`), and shared `(a) 及 (b)` headers."""
+    if not raw_sol or not raw_sol.strip() or len(target_labels) < 2:
+        return {}
+    t = raw_sol.strip()
+    # Normalize `$\begin{array}{c}(a)^{} \\ \end{array}` -> `(a) $`
+    t = re.sub(r"^\$\s*\\begin\{array\}\{c\}\s*\(([a-f])\)\^?\{\}?\s*\\\\\s*\\end\{array\}\s*", r"(\1) $", t)
+    # Shared `(a) 及 (b)` or `及 (b)` header
+    m_shared = re.match(r"^(?:\(a\)\s*)?及\s*\(b\)\s*(.*)$", t, flags=re.S)
+    if m_shared and set(target_labels[:2]) == {"a", "b"}:
+        body = m_shared.group(1).strip()
+        return {"a": body, "b": body}
+
+    target_set = set(target_labels)
+    order_map = {lbl: idx for idx, lbl in enumerate(target_labels)}
+    # Match `(a)`..`(f)` at line-start (including lone `(b)` at EOL!), OR after Chinese sentence-end/bracket
+    cand_rx = re.compile(r"(?:(?:^|\n)[ \t]*|(?<=[。：；\]])[ \t]*)\(([a-f])\)(?=[ \t\n\r]|$|[^a-zA-Z0-9)])")
+    picked = []
+    last_ord = -1
+    for m in cand_rx.finditer(t):
+        lbl = m.group(1)
+        if lbl not in target_set:
+            continue
+        ord_v = order_map[lbl]
+        if ord_v <= last_ord:
+            continue
+        before = t[max(0, m.start() - 8):m.start()]
+        if re.search(r"(?:由|從|根據|利用|見|於|把|代入|給|及|和|與)[ \t]*\Z", before):
+            continue
+        picked.append((lbl, m))
+        last_ord = ord_v
+
+    if not picked:
+        return {}
+    out = {lbl: "" for lbl in target_labels}
+    first_lbl, first_m = picked[0]
+    prefix = t[:first_m.start()].strip()
+    for i, (lbl, m) in enumerate(picked):
+        end = picked[i + 1][1].start() if i + 1 < len(picked) else len(t)
+        out[lbl] = t[m.end():end].strip()
+    if prefix:
+        if first_lbl == "a":
+            out["a"] = (prefix + "\n" + out["a"]).strip() if out["a"] else prefix
+        elif "a" in out and not out["a"]:
+            # Unlabeled `(a)` body before explicit `(b)` (e.g. final_exam_03_11, qb_16_19, lesson_ws)
+            out["a"] = prefix
+    return out
+
+
+def _split_roman_sol_raw(seg_raw: str, roman_labels: list[str]) -> list[str]:
+    """Split an outer subpart's raw solution (WITH [[IMG:...]] intact) across sequential roman subparts."""
+    if not seg_raw or not seg_raw.strip() or len(roman_labels) < 2:
+        return [seg_raw] + [""] * (len(roman_labels) - 1)
+    t = seg_raw.strip()
+    order_map = {lbl: idx for idx, lbl in enumerate(roman_labels)}
+    cand_rx = re.compile(r"(?:(?:^|\n)[ \t]*(?:\|\s*)?|(?<=[\s；;，,。])[ \t]*)\((i{1,3}|iv|v|vi)\)(?=[ \t\n\r|]|$|[\u4e00-\u9fffA-Za-z0-9$(（\[])")
+    picked = []
+    last_ord = -1
+    for m in cand_rx.finditer(t):
+        lbl = m.group(1)
+        if lbl not in order_map:
+            continue
+        ord_v = order_map[lbl]
+        if ord_v <= last_ord:
+            continue
+        before = t[max(0, m.start() - 8):m.start()]
+        if re.search(r"(?:由|從|根據|利用|見|於|把|代入|給|及|和|與|\([a-z]\))[ \t]*\Z", before):
+            continue
+        picked.append((ord_v, m))
+        last_ord = ord_v
+    if not picked:
+        return [t] + [""] * (len(roman_labels) - 1)
+    res = [""] * len(roman_labels)
+    first_ord, first_m = picked[0]
+    prefix = t[:first_m.start()].strip()
+    for i, (ov, m) in enumerate(picked):
+        end = picked[i + 1][1].start() if i + 1 < len(picked) else len(t)
+        res[ov] = t[m.end():end].strip()
+    if prefix:
+        if first_ord == 0:
+            res[0] = (prefix + "\n" + res[0]).strip() if res[0] else prefix
+        elif not res[0]:
+            res[0] = prefix
+    return res
+
+
+def _split_sol_with_figs_4b_cn(
+    raw_sol: str,
+    stem_parts: list[tuple[str, str]],
+    nested_display: list[str],
+    mod_fig_dir: str,
+    doc_extents: dict,
+    stats: dict,
+):
+    """Split raw_sol (preserving [[IMG:...]] positions!) into (ana_text_dict, ana_fig_dict)
+    keyed by flat subpart letters matching `stem_parts`."""
+    flat_labels = [lbl for lbl, _ in stem_parts]
+    if not raw_sol or not raw_sol.strip() or len(flat_labels) < 2:
+        return None, None
+    raw_by_flat: dict[str, str] = {}
+    if nested_display and len(nested_display) == len(flat_labels):
+        # Group flat indices by outer alpha label (if any)
+        groups = []
+        for idx_f, disp in enumerate(nested_display):
+            m_pair = re.match(r"^\(([a-f])\)\s*\((i{1,3}|iv|v|vi)\)$", disp.strip())
+            m_alpha = re.match(r"^\(([a-f])\)$", disp.strip())
+            m_rom = re.match(r"^\((i{1,3}|iv|v|vi)\)$", disp.strip())
+            if m_pair:
+                outer, rom = m_pair.group(1), m_pair.group(2)
+            elif m_alpha:
+                outer, rom = m_alpha.group(1), None
+            elif m_rom:
+                outer, rom = None, m_rom.group(1)
+            else:
+                outer, rom = flat_labels[idx_f], None
+            if not groups or groups[-1][0] != outer:
+                groups.append((outer, [(idx_f, rom)]))
+            else:
+                groups[-1][1].append((idx_f, rom))
+        outer_labels = [g[0] for g in groups if g[0] is not None]
+        if len(outer_labels) >= 2:
+            outer_map = _split_alpha_sol_raw(raw_sol, outer_labels)
+        elif len(outer_labels) == 1:
+            outer_map = {outer_labels[0]: raw_sol.strip()}
+        else:
+            outer_map = {None: raw_sol.strip()}
+        if not outer_map:
+            return None, None
+        for outer, slots in groups:
+            seg = outer_map.get(outer, "")
+            if len(slots) == 1:
+                raw_by_flat[flat_labels[slots[0][0]]] = seg
+            else:
+                rom_lbls = [r or _ROMAN_ORDER[k] for k, (_, r) in enumerate(slots)]
+                r_segs = _split_roman_sol_raw(seg, rom_lbls)
+                for (idx_f, _), r_s in zip(slots, r_segs):
+                    raw_by_flat[flat_labels[idx_f]] = r_s
+    else:
+        raw_by_flat = _split_alpha_sol_raw(raw_sol, flat_labels)
+        if not raw_by_flat:
+            return None, None
+
+    ana_dict, ana_fig_dict = {}, {}
+    for lbl in flat_labels:
+        seg_raw = raw_by_flat.get(lbl, "")
+        seg_txt, seg_imgs, _ = clean_text_4b_cn(seg_raw)
+        ana_dict[lbl] = seg_txt
+        sfigs = []
+        for im in dict.fromkeys(seg_imgs):
+            fd = copy_fig_to_mod_cn(im, mod_fig_dir, extent_px=doc_extents.get(im))
+            if fd:
+                sfigs.append({"file": fd["file"], "width": fd["width"]})
+                stats["sol_figs"] += 1
+        if sfigs:
+            ana_fig_dict[lbl] = sfigs
+    return ana_dict, ana_fig_dict
 
 
 def _split_sequential_roman(seg: str):
@@ -1239,12 +1936,13 @@ def parse_qb_blocks_cn(blocks: list[dict], chapter: int):
     cur = None
     level, sec_code, sec_title, mcq_mode = 1, None, None, False
     state = "stem"
-    for blk in pre:
+    for idx_b, blk in enumerate(pre):
         if blk["type"] == "tbl":
             if cur is None:
                 continue
-            tbl_txt = "\n".join(" | ".join(c.replace("\n", " ").strip() for c in r) for r in blk.get("rows") or [])
-            (cur["sol_lines"] if state == "sol" else cur["stem_lines"]).append(tbl_txt)
+            tbl_txt = _table_text_4b_cn(blk)
+            if tbl_txt:
+                (cur["sol_lines"] if state == "sol" else cur["stem_lines"]).append(tbl_txt)
             continue
         raw = blk["text"].strip()
         if not raw:
@@ -1347,11 +2045,11 @@ def parse_bews_question_blocks_cn(blocks: list[dict]):
     seen_key_points = False
     has_key_points = any("要點提示" in (b.get("text") or "") for b in pre if b.get("type") == "p")
     pending_instr = []
-    for blk in pre:
+    for idx_b, blk in enumerate(pre):
         if blk["type"] == "tbl":
             if cur is not None and not in_scaffold:
-                tbl_txt = "\n".join(" | ".join(c.replace("\n", " ").strip() for c in r) for r in blk.get("rows") or [])
-                if tbl_txt.strip(" |"):
+                tbl_txt = _table_text_4b_cn(blk)
+                if tbl_txt:
                     cur["stem_lines"].append(tbl_txt)
             continue
         raw = blk["text"].strip()
@@ -1524,7 +2222,7 @@ def parse_lesson_items_cn(blocks: list[dict]):
             })
         check_pending = []
 
-    for blk in pre:
+    for idx_b, blk in enumerate(pre):
         if blk["type"] == "tbl":
             rows = blk.get("rows") or []
             if not rows:
@@ -1583,7 +2281,8 @@ def parse_lesson_items_cn(blocks: list[dict]):
                 mode = None
                 continue
             if mode == "check":
-                tbl_lines = [" | ".join(c.replace("\n", " ").strip() for c in r) for r in rows]
+                tbl_txt = _table_text_4b_cn(blk)
+                tbl_lines = [tbl_txt] if tbl_txt else []
                 if cur is not None:
                     cur["stem_lines"].extend(tbl_lines)
                 else:
@@ -1697,7 +2396,7 @@ def parse_lesson_te_solutions_cn(blocks: list[dict]):
     cur_key = None
     cur_pair = None
     in_sol = False
-    for blk in pre:
+    for idx_b, blk in enumerate(pre):
         if blk["type"] == "tbl":
             rows = blk.get("rows") or []
             if not rows:
@@ -1811,7 +2510,7 @@ def parse_lesson_ans_cn(blocks: list[dict]):
             text = "\n".join(
                 (b.get("text") or "").strip()
                 if b.get("type") == "p"
-                else "\n".join(" | ".join(c.replace("\n", " ") for c in r) for r in (b.get("rows") or []))
+                else _table_text_4b_cn(b, peel_qnum=True)
                 for b in kblocks
             )
             if kind_key.startswith("check"):
@@ -1887,7 +2586,7 @@ def parse_remedial_items_cn(blocks: list[dict], is_te=False):
             seen_img_only.add(m_img_only.group(1))
         if is_te:
             raw = re.sub(r"\[\[DRAWING\s*(\$[^$]*\$)\s*\]\]", r"\1", raw)
-        if "技巧提示" in raw or "溫故知新" in raw or re.search(r"\[\[DRAWING[^\]]*(?:例[：:︰]|e\.g\.)", raw):
+        if "技巧提示" in raw or "溫故知新" in raw or "的判別式 (Δ)" in raw or re.search(r"\[\[DRAWING[^\]]*(?:例[：:︰]|e\.g\.)", raw):
             raw = re.sub(r"\[\[DRAWING.*?\]\]", "", raw, flags=re.S).strip()
             if not raw:
                 continue
@@ -2079,16 +2778,19 @@ def remedial_merge_cn(se_items, te_items, qnums):
                     if _nrm(t_lines[0])[:40] == _nrm(s_lines[0])[:40]:
                         t_lines = t_lines[1:]
                 t_text = "\n".join(t_lines)
-                u = extract_underlines(t_text)
-                if u:
+                _ans_part = _segment_answer_4b_cn(t_text) if "\\underline{" in t_text else ""
+                if _ans_part:
                     has_ans = True
-                    _ans_part = _wrap_underline_ans(u[-1])
                 else:
                     _ans_part = _trailing_number_ans(t_lines)
                     if not _ans_part and t_lines:
-                        concl_s = [ln for ln in t_lines if "∴" in ln]
-                        if concl_s:
-                            _ans_part = re.sub(r"^.*?∴\s*", "", concl_s[-1]).strip()
+                        concl_idx = [ci for ci, ln in enumerate(t_lines) if "∴" in ln]
+                        if concl_idx:
+                            ci0 = concl_idx[-1]
+                            s_c = t_lines[ci0]
+                            if re.search(r"(?:是|為|[:：，,])\s*$", s_c) and ci0 + 1 < len(t_lines):
+                                s_c = s_c.rstrip() + " " + t_lines[ci0 + 1].lstrip()
+                            _ans_part = re.sub(r"^.*?∴\s*", "", s_c).strip()
                     if not _ans_part and t_lines:
                         # Table equation answers (e.g. KS4_128 / KS4_130 `$y=\frac{k}{x^2}$`)
                         m_math = re.findall(r"\$([^$]+)\$", t_text)
@@ -2111,8 +2813,7 @@ def remedial_merge_cn(se_items, te_items, qnums):
             })
         else:
             te_text = "\n".join(te["stem_lines"])
-            u = extract_underlines(te_text)
-            ans_str = _wrap_underline_ans(u[-1]) if u else _trailing_number_ans(te["stem_lines"])
+            ans_str = _segment_answer_4b_cn(te_text) if "\\underline{" in te_text else _trailing_number_ans(te["stem_lines"])
             ana_lines = []
             se_norm = [_nrm(ln)[:40] for ln in se["stem_lines"]]
             for ln in te["stem_lines"]:
@@ -2120,9 +2821,13 @@ def remedial_merge_cn(se_items, te_items, qnums):
                     continue
                 ana_lines.append(ln)
             if not ans_str:
-                concl = [ln for ln in te["stem_lines"] if "∴" in ln]
-                if concl:
-                    ans_str = re.sub(r"^.*?∴\s*(?:方程的解為|該方程的解為|解為)?\s*", "", concl[-1]).strip()
+                concl_idx = [ci for ci, ln in enumerate(te["stem_lines"]) if "∴" in ln]
+                if concl_idx:
+                    ci0 = concl_idx[-1]
+                    s_c = te["stem_lines"][ci0]
+                    if re.search(r"(?:是|為|[:：，,])\s*$", s_c) and ci0 + 1 < len(te["stem_lines"]):
+                        s_c = s_c.rstrip() + " " + te["stem_lines"][ci0 + 1].lstrip()
+                    ans_str = re.sub(r"^.*?∴\s*(?:方程的解為|該方程的解為|解為)?\s*", "", s_c).strip()
             out.append({
                 "orig_qnum": qn, "stem_lines": se["stem_lines"], "opts": {},
                 "ans_lines": [ans_str] if ans_str else [],
@@ -2223,7 +2928,7 @@ def leaf_title_for(mod_key: str, qs: dict) -> str:
 # ---------------------------------------------------------------- main
 # Visually audited non-missing items (pure text/table/student-drawing-grid or already have 4 option images)
 VERIFIED_TEXT_ONLY_IDS = {
-    "caq_caq_09_01", "caq_caq_10_05",
+    "caq_caq_09_01", "caq_caq_09_02", "caq_caq_10_05",
     "final_exam_final_exam_01_03", "final_exam_final_exam_01_13",
     "final_exam_final_exam_02_05", "final_exam_final_exam_02_13",
     "final_exam_final_exam_02_19", "final_exam_final_exam_02_30",
@@ -2295,6 +3000,35 @@ def _sanitize_pt_node(obj):
         for v in obj.values():
             if isinstance(v, (dict, list)):
                 _sanitize_pt_node(v)
+
+
+def apply_reviewed_arev(item, spec):
+    """Restore checked common prompts, choices and figure placement for Extra Revision."""
+    if not spec or not spec.get("verified_arev"):
+        return
+    from weixue_builder import to_plain
+    qid = item["id"]
+    parts = item["exercise"]["item_list"]
+    if len(parts) != spec["verified_arev"]["parts"] or not qid.startswith("arev_arev_"):
+        raise ValueError(f"{qid}: original question layout changed")
+    if spec.get("common_prompt"):
+        images = [bl for bl in item["content"] if any(c["_type"] == "image" for c in bl["children"])]
+        if any(bl["_type"] != "block" for bl in item["content"]):
+            raise ValueError(f"{qid}: refusing to replace table")
+        item["content"] = text_to_pt(spec["common_prompt"], qid + "-prompt") + images
+    if spec.get("reviewed_options"):
+        opts = parts[0]["options"]
+        if len(opts) != 4 or len(spec["reviewed_options"]) != 4:
+            raise ValueError(f"{qid}: expected four choices")
+        for idx, (opt, text) in enumerate(zip(opts, spec["reviewed_options"])):
+            if any(c["_type"] == "image" for bl in opt["text"] for c in bl.get("children", [])):
+                raise ValueError(f"{qid}: refusing to replace an image")
+            opt["text"] = text_to_pt(text, f"{qid}-option-{idx}")
+            opt["text_json"] = json.loads(json.dumps(opt["text"]))
+            opt["search_text"] = to_plain(text)
+    if spec.get("figure_first"):
+        blocks = parts[0]["analysis"]
+        blocks.sort(key=lambda block: not any(c.get("_type") == "image" for c in block.get("children", [])))
 
 
 def main():
@@ -2587,8 +3321,9 @@ def main():
                             if b.get("type") == "p":
                                 parts.append(b.get("text") or "")
                             elif b.get("type") == "tbl":
-                                for r in b.get("rows") or []:
-                                    parts.append(" | ".join(c.replace("\n", " ").strip() for c in r))
+                                tt = _table_text_4b_cn(b, peel_qnum=True)
+                                if tt:
+                                    parts.append(tt)
                         return "\n".join(parts)
                     ans_text_seg = _seg_text(ans_segs.get(code, []))
                     ans_map = packed_ans_map(ans_text_seg, [q["orig_qnum"] for q in parsed_qs]) if ans_text_seg else {}
@@ -2742,16 +3477,17 @@ def main():
                     opt_dump = [f"{k}. {clean_text_4b_cn(opts[k])[0]}" for k in sorted(opts.keys())]
                     stem_txt = (stem_txt + "\n" + "\n".join(opt_dump)).strip()
 
-                if qtype == "short_answer" and cand_id in answer_overrides:
+                if cand_id in answer_overrides:
                     ov_val = answer_overrides[cand_id]
                     if isinstance(ov_val, dict):
-                        if "answer" in ov_val:
-                            ans_txt = ov_val["answer"]
                         if "stem" in ov_val:
                             stem_txt = ov_val["stem"]
-                        if "analysis" in ov_val:
-                            sol_txt = ov_val["analysis"]
-                    elif isinstance(ov_val, str):
+                        if qtype == "short_answer":
+                            if "answer" in ov_val:
+                                ans_txt = ov_val["answer"]
+                            if "analysis" in ov_val:
+                                sol_txt = ov_val["analysis"]
+                    elif qtype == "short_answer" and isinstance(ov_val, str):
                         ans_txt = ov_val
                 if qtype == "short_answer" and not ans_txt:
                     if cand_id in remedial_ans_patches:
@@ -2761,6 +3497,10 @@ def main():
                     else:
                         flags.append("NO_SOURCE_ANSWER")
                         stats["empty_ans"] += 1
+                # Special fix for qb_qb_20_02: split merged `(b) (c)` into 3 independent sub-questions `(a)`, `(b)`, `(c)`
+                if cand_id == "qb_qb_20_02":
+                    stem_txt = "求下列各圖中的 $\\theta$。\n(a) 求圖 (a) 中的 $\\theta$。\n(b) 求圖 (b) 中的 $\\theta$。\n(c) 求圖 (c) 中的 $\\theta$。"
+                    ans_txt = "(a) $-325^\\circ$\n(b) $225^\\circ$\n(c) $405^\\circ$"
                 # Single-part marking scheme where publisher labeled 2 solution steps `(a)` / `(b)`
                 if cand_id == "caq_caq_23_04":
                     ans_txt = "$x = 42^\\circ、138^\\circ、222^\\circ$ 或 $318^\\circ$"
@@ -2820,11 +3560,41 @@ def main():
                 if mod_key == "qb":
                     a_key = sol_entry["key"] if sol_entry else q_key
                     sol_key = a_entry["key"] if a_entry else sol_key
-                q_page = verified_page_override or (base.locate_page(page_idx, q_key, orig_qn, stem_txt, fallback=1) if has_pdf else 1)
-                a_page = base.locate_page(page_idx, a_key, orig_qn, (ans_txt or stem_txt), fallback=None) if has_pdf else None
-                sol_page = base.locate_page(page_idx, sol_key, orig_qn, (sol_txt or ans_txt or stem_txt), fallback=None) if (has_pdf and sol_key) else None
+                q_e = page_idx["by_key"].get(q_key) if has_pdf else None
+                a_e = page_idx["by_key"].get(a_key) if (has_pdf and a_key) else None
+                s_e = page_idx["by_key"].get(sol_key) if (has_pdf and sol_key) else None
+                q_fb = int(q_e["start_page"]) if q_e else 1
+                a_fb = int(a_e["start_page"]) if a_e else None
+                s_fb = int(s_e["start_page"]) if s_e else None
+                q_page = verified_page_override or (base.locate_page(page_idx, q_key, orig_qn, stem_txt, fallback=q_fb) if has_pdf else 1)
+                if q_e and not verified_page_override and not (int(q_e["start_page"]) <= (q_page or 0) <= int(q_e["end_page"])):
+                    q_page = q_fb
+                a_page = base.locate_page(page_idx, a_key, orig_qn, (ans_txt or stem_txt), fallback=a_fb) if has_pdf else None
+                sol_page = base.locate_page(page_idx, sol_key, orig_qn, (sol_txt or ans_txt or stem_txt), fallback=s_fb) if (has_pdf and sol_key) else None
                 if has_pdf and a_key == sol_key and sol_page:
                     a_page = sol_page
+
+                # Per-subpart analysis & figure distribution (keeps [[IMG:...]] bound to exact subpart!)
+                ana_arg = sol_txt if sol_txt else None
+                ana_fig_arg = sol_figs if sol_figs else None
+                if qtype == "short_answer":
+                    _, _cur_stem_parts = split_parts(stem_txt)
+                    if len(_cur_stem_parts) >= 2:
+                        _raw_sol_for_split = raw_sol
+                        _ov_ana = answer_overrides.get(cand_id)
+                        if isinstance(_ov_ana, dict) and "analysis" in _ov_ana:
+                            _raw_sol_for_split = _ov_ana["analysis"]
+                        _ana_d, _ana_fd = _split_sol_with_figs_4b_cn(
+                            _raw_sol_for_split,
+                            _cur_stem_parts,
+                            _nested_display,
+                            mod_fig_dir,
+                            doc_extents,
+                            stats,
+                        )
+                        if _ana_d is not None:
+                            ana_arg = _ana_d
+                            ana_fig_arg = _ana_fd if _ana_fd else None
 
                 cb.add(
                     section_key=sec_key, node_name=node_name, qnum=q_seq, page=q_page or 1, level=1,
@@ -2832,10 +3602,126 @@ def main():
                     figure=figs if figs else None,
                     option_figures=opt_figs if (opt_figs and any(opt_figs)) else None,
                     title_num=f"#{q_seq:02d}", flags=sorted(set(flags)), answer_page=a_page,
-                    analysis=sol_txt if sol_txt else None,
-                    analysis_figure=sol_figs if sol_figs else None,
+                    analysis=ana_arg,
+                    analysis_figure=ana_fig_arg,
                 )
                 it = cb.items[-1]
+                # Apply per-subquestion AI-verified overrides (`sq_stems`, `sq_answers`, `sq_analyses`, `correct`, `drop_*`, `move_ana_imgs`)
+                _ov_post = answer_overrides.get(cand_id)
+                if isinstance(_ov_post, dict):
+                    _il_list = it["exercise"].get("item_list", [])
+                    if isinstance(_ov_post.get("correct"), int) and _il_list and _il_list[0].get("options"):
+                        _cidx = _ov_post["correct"]
+                        for _oi, _opt in enumerate(_il_list[0]["options"], 1):
+                            _opt["is_right"] = (_oi == _cidx)
+                    if isinstance(_ov_post.get("drop_stem_imgs"), list):
+                        _drop_set = set(_ov_post["drop_stem_imgs"])
+                        def _filter_imgs(blks):
+                            if not isinstance(blks, list): return blks
+                            return [
+                                b for b in blks
+                                if not (
+                                    isinstance(b, dict)
+                                    and any(c.get("_type") == "image" and os.path.basename(str(c.get("src") or "")) in _drop_set for c in (b.get("children") or []))
+                                )
+                            ]
+                        it["content"] = _filter_imgs(it.get("content"))
+                        for _sq in _il_list:
+                            _sq["text"] = _filter_imgs(_sq.get("text"))
+                    if isinstance(_ov_post.get("sq_stems"), dict):
+                        _sq_st_ov = _ov_post["sq_stems"]
+                        for _sq in _il_list:
+                            _skey = str(_sq.get("sort"))
+                            if _skey in _sq_st_ov:
+                                _keep_imgs = [
+                                    b for b in (_sq.get("text") or [])
+                                    if isinstance(b, dict) and any(c.get("_type") == "image" for c in (b.get("children") or []))
+                                ]
+                                _new_st = text_to_pt(
+                                    _sq_st_ov[_skey],
+                                    f"{it['id']}_st_ov{_skey}",
+                                    fig_url_prefix=cb.fig_url_prefix,
+                                )
+                                _sq["text"] = _new_st + _keep_imgs
+                                _plain_new = re.sub(r"\[\[TBL:[^\]]+\]\]", "", _sq_st_ov[_skey]).replace("$", "").strip()
+                                _sq["plain_text"] = _plain_new
+                                _sq["search_text"] = _plain_new
+                    if isinstance(_ov_post.get("sq_answers"), dict):
+                        _sq_ov = _ov_post["sq_answers"]
+                        for _sq in _il_list:
+                            _skey = str(_sq.get("sort"))
+                            if _skey in _sq_ov:
+                                _sq["answer"] = text_to_pt(
+                                    _sq_ov[_skey],
+                                    f"{it['id']}_ans_ov{_skey}",
+                                    fig_url_prefix=cb.fig_url_prefix,
+                                )
+                    _drop_ana_imgs = _ov_post.get("drop_ana_imgs") or {}
+                    if isinstance(_ov_post.get("sq_analyses"), dict):
+                        _sq_al_ov = _ov_post["sq_analyses"]
+                        for _sq in _il_list:
+                            _skey = str(_sq.get("sort"))
+                            if _skey in _sq_al_ov:
+                                _keep_imgs = [] if _drop_ana_imgs.get(_skey) else [
+                                    b for b in (_sq.get("analysis") or [])
+                                    if isinstance(b, dict) and any(c.get("_type") == "image" for c in (b.get("children") or []))
+                                ]
+                                _new_al = text_to_pt(
+                                    _sq_al_ov[_skey],
+                                    f"{it['id']}_ana_ov{_skey}",
+                                    fig_url_prefix=cb.fig_url_prefix,
+                                )
+                                _sq["analysis"] = _new_al + _keep_imgs
+                    if isinstance(_ov_post.get("move_ana_imgs"), list):
+                        for _mv in _ov_post["move_ana_imgs"]:
+                            _fi, _ti = int(_mv["from"]) - 1, int(_mv["to"]) - 1
+                            if 0 <= _fi < len(_il_list) and 0 <= _ti < len(_il_list):
+                                _f_blks = _il_list[_fi].get("analysis") or []
+                                _mv_imgs = [b for b in _f_blks if isinstance(b, dict) and any(c.get("_type") == "image" for c in (b.get("children") or []))]
+                                if _mv_imgs:
+                                    if not _mv.get("copy"):
+                                        _il_list[_fi]["analysis"] = [b for b in _f_blks if b not in _mv_imgs]
+                                    _il_list[_ti]["analysis"] = list(_il_list[_ti].get("analysis") or []) + [json.loads(json.dumps(b)) for b in _mv_imgs]
+                    if _ov_post.get("distribute_content_imgs"):
+                        _dist = _ov_post["distribute_content_imgs"]
+                        _c_blks = it.get("content") or []
+                        _c_img_blks = [b for b in _c_blks if isinstance(b, dict) and any(c.get("_type") == "image" for c in (b.get("children") or []))]
+                        if _dist == "1-to-1" and len(_c_img_blks) == len(_il_list):
+                            it["content"] = [b for b in _c_blks if b not in _c_img_blks]
+                            for _sq_t, _ib in zip(_il_list, _c_img_blks):
+                                _sq_t["text"] = list(_sq_t.get("text") or []) + [_ib]
+                        elif isinstance(_dist, list):
+                            _moved_set = set()
+                            for _img_idx, _sq_sort in _dist:
+                                _ti = int(_sq_sort) - 1
+                                if 0 <= _img_idx < len(_c_img_blks) and 0 <= _ti < len(_il_list):
+                                    _ib = _c_img_blks[_img_idx]
+                                    _il_list[_ti]["text"] = list(_il_list[_ti].get("text") or []) + [_ib]
+                                    _moved_set.add(id(_ib))
+                            it["content"] = [b for b in _c_blks if id(b) not in _moved_set]
+                apply_reviewed_arev(it, _ov_post)
+                # Promote completed drawing image(s) from analysis directly into `answer` for pure/hybrid drawing sub-questions
+                if qtype == "short_answer":
+                    for _sq in it["exercise"].get("item_list", []):
+                        _ans_blks = _sq.get("answer") or []
+                        _ans_has_img = any(
+                            isinstance(b, dict) and any(c.get("_type") == "image" for c in (b.get("children") or []))
+                            for b in _ans_blks
+                        )
+                        if _ans_has_img:
+                            continue
+                        _ans_plain = "".join(
+                            c.get("text", "") for b in _ans_blks if isinstance(b, dict)
+                            for c in (b.get("children") or []) if c.get("_type") == "span"
+                        ).strip()
+                        _al_img_blks = [
+                            b for b in (_sq.get("analysis") or [])
+                            if isinstance(b, dict) and any(c.get("_type") == "image" for c in (b.get("children") or []))
+                        ]
+                        if _al_img_blks and _ans_plain in ("見題解圖像", "見題解圖", "圖像見題解"):
+                            _sq["answer"] = [json.loads(json.dumps(b)) for b in _al_img_blks]
+                        elif _al_img_blks and re.search(r"圖像見題解$", _ans_plain):
+                            _sq["answer"] = list(_ans_blks) + [json.loads(json.dumps(b)) for b in _al_img_blks]
                 # Relabel flattened nested roman sub-questions back to original `(a) (i)` / `(a) (ii)` display labels
                 if _nested_display and len(_nested_display) == len(it["exercise"].get("item_list", [])):
                     for _sq, _orig_lbl in zip(it["exercise"]["item_list"], _nested_display):
@@ -2848,6 +3734,14 @@ def main():
                                 break
                 _sanitize_pt_node(it.get("content"))
                 _sanitize_pt_node(it.get("exercise"))
+                expand_native_tables(it)
+                _merge_wrapped_pt_paragraphs(it)
+                if (
+                    qtype == "short_answer"
+                    and len(it["exercise"].get("item_list") or []) == 1
+                    and any(b.get("_type") == "table" for b in (it["exercise"]["item_list"][0].get("text") or []))
+                ):
+                    it["_meta"]["allow_unsplit_subparts"] = True
                 if cand_id == "final_exam_final_exam_04_04":
                     it["_meta"]["allow_dup_options"] = True
                 it["exercise"]["title"] = f"{mod_full_title} · {seg_title} #{q_seq:02d}"
@@ -2870,6 +3764,8 @@ def main():
                 if has_pdf:
                     m["total_pages"] = mod_total_pages
                     m["analysis_page"] = sol_page
+                    if _ov_post and _ov_post.get("verified_arev"):
+                        m["page"], m["answer_page"], m["analysis_page"] = _ov_post["verified_arev"]["pages"]
                     q_e = page_idx["by_key"].get(q_key)
                     a_e = page_idx["by_key"].get(a_key) if a_key else None
                     s_e = page_idx["by_key"].get(sol_key) if sol_key else None

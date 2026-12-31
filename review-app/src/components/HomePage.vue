@@ -1,64 +1,90 @@
 <template>
   <div class="home-shell">
-    <!-- Top Header Bar -->
-    <header class="home-header">
-      <div class="hh-inner">
-        <div class="hh-brand">
-          <div class="hh-logo">题库</div>
-          <div>
-            <h1 class="hh-title">威学题库 · 录题与核对首页</h1>
-            <p class="hh-sub">每录入一份文档自动生成一个独立入口，点击进入「原题 / 答案 / 章节」三栏联动核对台</p>
+    <div class="home-sticky-top">
+      <!-- Top Header Bar -->
+      <header class="home-header">
+        <div class="hh-inner">
+          <div class="hh-brand">
+            <div class="hh-logo">题库</div>
+            <div>
+              <h1 class="hh-title">威学题库 · 录题与核对首页</h1>
+              <p class="hh-sub">每录入一份文档自动生成一个独立入口，点击进入「原题 / 答案 / 章节」三栏联动核对台</p>
+            </div>
+          </div>
+          <div class="hh-kpis">
+            <div class="kpi-box">
+              <span class="kpi-num">{{ countedDocs.length }}</span>
+              <span class="kpi-label">已录文档</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-num">{{ totalQuestions }}</span>
+              <span class="kpi-label">累计题数</span>
+            </div>
+            <div class="kpi-box ok">
+              <span class="kpi-num">{{ totalOnline }}</span>
+              <span class="kpi-label">已入库</span>
+            </div>
+            <div class="kpi-box muted">
+              <span class="kpi-num">{{ pendingGroups.length }}</span>
+              <span class="kpi-label">待录目录</span>
+            </div>
           </div>
         </div>
-        <div class="hh-kpis">
-          <div class="kpi-box">
-            <span class="kpi-num">{{ documentList.length }}</span>
-            <span class="kpi-label">已录文档</span>
+      </header>
+
+      <!-- Search & Filter Bar -->
+      <div class="home-toolbar-bar">
+        <div class="home-toolbar">
+          <div class="ht-left">
+            <h2 class="sec-heading">已录文档入口（{{ filteredDocs.length }}）</h2>
+            <div v-if="categories.length > 1 || versionOptions.length" class="cat-pills">
+              <button
+                v-for="cat in ['全部', ...categories]"
+                :key="cat"
+                type="button"
+                class="cat-pill"
+                :class="{ active: fCategory === cat && (cat !== '全部' || !versionFilter) }"
+                @click="selectCategory(cat)"
+              >
+                {{ cat }}
+              </button>
+              <button
+                v-for="version in versionOptions"
+                :key="version"
+                type="button"
+                class="cat-pill version-pill"
+                :class="{ active: versionFilter === version }"
+                :aria-pressed="versionFilter === version"
+                @click="versionFilter = versionFilter === version ? '' : version"
+              >{{ version }}</button>
+            </div>
           </div>
-          <div class="kpi-box">
-            <span class="kpi-num">{{ totalQuestions }}</span>
-            <span class="kpi-label">累计题数</span>
-          </div>
-          <div class="kpi-box ok">
-            <span class="kpi-num">{{ totalOnline }}</span>
-            <span class="kpi-label">已入库</span>
-          </div>
-          <div class="kpi-box muted">
-            <span class="kpi-num">{{ pendingGroups.length }}</span>
-            <span class="kpi-label">待录目录</span>
+          <div class="ht-right">
+            <div class="online-jump-box">
+              <el-input
+                v-model="onlineIdInput"
+                clearable
+                style="width: 190px"
+                placeholder="输入线上ID快速定位..."
+                @keyup.enter="locateByOnlineId"
+              />
+              <el-button type="success" plain :loading="locatingOnlineId" @click="locateByOnlineId">
+                定位题目
+              </el-button>
+            </div>
+            <el-input
+              v-model="search"
+              clearable
+              style="width: 240px"
+              placeholder="搜索教材/试卷名称、学科、系列..."
+            />
+            <el-button @click="emit('reload')">刷新清单</el-button>
           </div>
         </div>
       </div>
-    </header>
+    </div>
 
     <main class="home-main">
-      <!-- Search & Filter Bar -->
-      <div class="home-toolbar">
-        <div class="ht-left">
-          <h2 class="sec-heading">已录文档入口（{{ filteredDocs.length }}）</h2>
-          <div v-if="categories.length > 1" class="cat-pills">
-            <button
-              v-for="cat in ['全部', ...categories]"
-              :key="cat"
-              type="button"
-              class="cat-pill"
-              :class="{ active: fCategory === cat }"
-              @click="fCategory = cat"
-            >
-              {{ cat }}
-            </button>
-          </div>
-        </div>
-        <div class="ht-right">
-          <el-input
-            v-model="search"
-            clearable
-            style="width: 280px"
-            placeholder="搜索教材/试卷名称、学科、系列..."
-          />
-          <el-button @click="emit('reload')">刷新清单</el-button>
-        </div>
-      </div>
 
       <!-- Recorded Document Cards Grid -->
       <div v-if="filteredDocs.length" class="doc-grid">
@@ -70,7 +96,7 @@
               :alt="doc.title"
               @error="($event.target as HTMLImageElement).style.display = 'none'"
             />
-            <span class="cover-badge">{{ doc.id }}</span>
+            <span class="cover-badge">{{ doc.sourceBookId || doc.id }}</span>
           </div>
 
           <div class="doc-info">
@@ -89,6 +115,7 @@
                 部分同步 {{ doc.onlineCount }}/{{ doc.questionCount }}
               </el-tag>
               <el-tag v-else size="small" type="warning" effect="plain">本地待同步线上</el-tag>
+              <el-tag v-if="doc.versionLabel" size="small" :type="doc.versionLabel === '仅调整简答题字段' ? 'primary' : 'success'" effect="light">{{ doc.versionLabel }}</el-tag>
             </div>
 
             <h3 class="doc-title" @click="emit('open', doc.defaultDatasetId)">{{ doc.title }}</h3>
@@ -152,6 +179,7 @@
           </div>
         </article>
       </div>
+      <el-empty v-else-if="documentList.length" description="没有符合当前筛选条件的文档，请调整筛选条件或搜索词。" />
       <el-empty v-else description="暂无已录题文档入口。请向 Agent 发送「开始录题 docs/xxx.pdf」" />
 
       <!-- Pending docs/ inventory (grouped & collapsed by default to avoid DOM bloat) -->
@@ -234,12 +262,20 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
-  (e: 'open', datasetId: string): void
+  (e: 'open', datasetId: string, query?: string): void
   (e: 'reload'): void
 }>()
 
 const search = ref('')
+const onlineIdInput = ref('')
+const locatingOnlineId = ref(false)
 const fCategory = ref('全部')
+const versionFilter = ref('')
+
+function selectCategory(cat: string) {
+  fCategory.value = cat
+  if (cat === '全部') versionFilter.value = ''
+}
 const docsInventory = ref<Array<{ relPath: string; name: string; folder: string; sizeBytes: number }>>([])
 const reviewProgress = ref<Record<string, { approved: number; total: number }>>({})
 const showPendingSection = ref(false)
@@ -273,23 +309,26 @@ const categories = computed(() => {
   return Array.from(set)
 })
 
+const versionOptions = computed(() => [...new Set<string>(documentList.value.map(d => d.versionLabel).filter(Boolean))])
 const filteredDocs = computed(() => {
   const kw = search.value.trim().toLowerCase()
   return documentList.value.filter((d) => {
     if (fCategory.value !== '全部' && d.category !== fCategory.value) return false
+    if (versionFilter.value && d.versionLabel !== versionFilter.value) return false
     if (kw) {
-      const hay = `${d.id} ${d.title} ${d.subject} ${d.series} ${d.sourcePdf}`.toLowerCase()
+      const hay = `${d.id} ${d.title} ${d.subject} ${d.series} ${d.sourcePdf} ${d.versionLabel || ''}`.toLowerCase()
       if (!hay.includes(kw)) return false
     }
     return true
   })
 })
 
+const countedDocs = computed(() => documentList.value.filter(d => !d.sourceBookId))
 const totalQuestions = computed(() =>
-  documentList.value.reduce((acc, d) => acc + (typeof d.questionCount === 'number' ? d.questionCount : 0), 0)
+  countedDocs.value.reduce((acc, d) => acc + (typeof d.questionCount === 'number' ? d.questionCount : 0), 0)
 )
 const totalOnline = computed(() =>
-  documentList.value.reduce((acc, d) => acc + (typeof d.onlineCount === 'number' ? d.onlineCount : 0), 0)
+  countedDocs.value.reduce((acc, d) => acc + (typeof d.onlineCount === 'number' ? d.onlineCount : 0), 0)
 )
 
 const recordedSources = computed(() =>
@@ -373,6 +412,31 @@ function formatSize(bytes: number) {
   return mb >= 1 ? `${mb.toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`
 }
 
+async function locateByOnlineId() {
+  const raw = onlineIdInput.value.trim()
+  if (!raw) {
+    ElMessage.warning('请输入要定位的线上题目 ID')
+    return
+  }
+  locatingOnlineId.value = true
+  try {
+    const resp = await fetch(`/api/find-online-id?id=${encodeURIComponent(raw)}&t=${Date.now()}`)
+    const data = await resp.json()
+    const matches = data?.matches || []
+    if (!matches.length) {
+      ElMessage.warning(`未在本地缓存中找到线上ID ${raw}（请确认该书已同步并已执行 ID 反绑）`)
+      return
+    }
+    const hit = matches[0]
+    ElMessage.success(`已定位：${hit.bookId} · ${hit.localId}（线上ID ${hit.onlineId}）`)
+    emit('open', hit.datasetId, String(hit.onlineId))
+  } catch {
+    ElMessage.error('查询本地缓存失败，请确认 review-app 服务正常')
+  } finally {
+    locatingOnlineId.value = false
+  }
+}
+
 async function copyCommand(relPath: string) {
   const cmd = `开始录题 ${relPath}`
   try {
@@ -390,6 +454,13 @@ async function copyCommand(relPath: string) {
   background: #f4f6f9;
   display: flex;
   flex-direction: column;
+}
+.home-sticky-top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #f4f6f9;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
 }
 .home-header {
   background: #fff;
@@ -471,19 +542,26 @@ async function copyCommand(relPath: string) {
   margin-top: 2px;
 }
 
+.home-toolbar-bar {
+  background: rgba(244, 246, 249, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #e5e7eb;
+  padding: 14px 28px;
+}
 .home-main {
   max-width: 1360px;
   width: 100%;
   margin: 0 auto;
-  padding: 22px 28px 40px;
+  padding: 18px 28px 40px;
 }
 .home-toolbar {
+  max-width: 1360px;
+  margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  margin-bottom: 18px;
 }
 .ht-left {
   display: flex;
@@ -495,6 +573,12 @@ async function copyCommand(relPath: string) {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-wrap: wrap;
+}
+.online-jump-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 .sec-heading {
   margin: 0;
@@ -504,6 +588,7 @@ async function copyCommand(relPath: string) {
 }
 .cat-pills {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
 .cat-pill {
@@ -520,6 +605,11 @@ async function copyCommand(relPath: string) {
   border-color: #2563eb;
   color: #fff;
   font-weight: 600;
+}
+
+.version-pill.active {
+  background: #15803d;
+  border-color: #15803d;
 }
 
 .doc-grid {

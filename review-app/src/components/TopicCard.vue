@@ -17,6 +17,7 @@
         <span class="header-left_index">{{ order }}</span>
         <el-tag size="small" type="danger" effect="plain" round>{{ typeLabel }}</el-tag>
         <el-tag size="small" class="ml-10">ID: {{ item.id }}</el-tag>
+        <el-tag v-if="meta.online_id" size="small" type="success" effect="plain" class="ml-8">线上ID: {{ meta.online_id }}</el-tag>
         <span class="sep">|</span>
         <span class="meta-label">业务标题：</span>
         <span class="meta-val">{{ businessTitle }}</span>
@@ -159,13 +160,14 @@
       </div>
 
       <div class="topic-info-list">
-        <div class="topic-info-total">下属小问 (共 {{ itemList.length }} 问)</div>
-        <div v-for="(sub, subidx) in itemList" :key="sub.id ?? subidx" class="topic-info-block short-sub">
+        <div class="topic-info-total">下属小问 (共 {{ gradedCount }} 问)</div>
+        <div v-for="(sub, subidx) in itemList" :key="subidx" class="topic-info-block short-sub"
+             :style="itemIndent(sub)">
           <div class="sub-head">
-            <el-tag size="small" type="info" effect="plain">第 ({{ Number(subidx) + 1 }}) 问</el-tag>
+            <el-tag size="small" :type="isContainer(sub) ? 'primary' : 'info'" effect="plain">{{ itemLabel(sub, Number(subidx)) }}</el-tag>
           </div>
           <div v-if="(sub.text || []).length" class="topic-info-section">
-            <div class="topic-info_label">【小问题干】</div>
+            <div v-if="!isContainer(sub)" class="topic-info_label">【小问题干】</div>
             <div class="topic-info-content">
               <WeixueRenderVue :model-value="sub.text || []" />
             </div>
@@ -224,7 +226,8 @@
     <div class="topic-footer">
       <span>原书页码：{{ meta.page ? `p.${meta.page}` : meta.source_ready === false ? '原页未就绪' : '待定位' }}</span>
       <span>难度分级：{{ meta.level }}</span>
-      <span>题目标题：<code>{{ exercise.title }}</code></span>
+      <span v-if="meta.online_id">线上ID：<code>{{ meta.online_id }}</code><template v-if="meta.online_cv_id">（cv {{ meta.online_cv_id }}）</template></span>
+      <span>题目标题：<code>{{ exercise.title || meta.review_title }}</code></span>
     </div>
 
     <div v-if="showPreview && inlineDraft" class="real-preview-panel" @click.stop>
@@ -271,14 +274,16 @@
             <div class="sm-label">1. 公共题干 / 背景材料</div>
             <WeixueEditor v-model="inlineDraft.content" :enabled-tools="['latexFormula', 'paragraphNumber']" />
           </div>
-          <div v-for="(sq, sidx) in inlineDraft.exercise.item_list" :key="`ils-${sidx}`" class="sm-sub-box">
-            <div class="sm-sub-title">第 ({{ Number(sidx) + 1 }}) 问</div>
+          <div v-for="(sq, sidx) in inlineDraft.exercise.item_list" :key="`ils-${sidx}`" class="sm-sub-box" :style="itemIndent(sq)">
+            <div class="sm-sub-title">{{ itemLabel(sq, Number(sidx)) }}</div>
             <div class="sm-label">小问题干</div>
             <WeixueEditor v-model="sq.text" :enabled-tools="['latexFormula', 'paragraphNumber']" />
+            <template v-if="!isContainer(sq)">
             <div class="sm-label" style="margin-top:10px;"><span style="color:#ef4444">*</span> 参考答案</div>
             <WeixueEditor v-model="sq.answer" :enabled-tools="['latexFormula']" />
             <div class="sm-label" style="margin-top:10px;">题目解析（选填）</div>
             <WeixueEditor v-model="sq.analysis" :enabled-tools="['latexFormula']" />
+            </template>
           </div>
         </template>
       </div>
@@ -328,6 +333,7 @@ function toggleAuthoringPreview() {
     if (!Array.isArray(inlineDraft.value.content)) inlineDraft.value.content = []
     for (const sq of inlineDraft.value.exercise?.item_list || []) {
       if (!Array.isArray(sq.text)) sq.text = []
+      if (isContainer(sq)) continue
       if (!Array.isArray(sq.answer)) sq.answer = []
       if (!Array.isArray(sq.analysis)) sq.analysis = []
     }
@@ -343,6 +349,7 @@ function setInlineRadio(sq: any, rightIdx: number) {
 function saveInline() {
   if (!inlineDraft.value) return
   for (const sq of inlineDraft.value.exercise?.item_list || []) {
+    if (isContainer(sq)) continue
     if (Array.isArray(sq.options)) {
       for (const opt of sq.options) opt.text_json = opt.text
     }
@@ -358,11 +365,36 @@ function saveInline() {
 const exercise = computed(() => props.item.exercise || {})
 const meta = computed(() => props.item._meta || {})
 const itemList = computed(() => exercise.value.item_list || [])
+const isContainer = (sq: any) => ['question_stem', 'material'].includes(sq.type_code)
+const gradedCount = computed(() => itemList.value.filter((sq: any) => !isContainer(sq)).length)
+function ancestors(sq: any) {
+  const parents: any[] = []
+  let key = sq.parent_key
+  while (key && parents.length < 2) {
+    const parent = itemList.value.find((s: any) => s.item_key === key)
+    if (!parent || parents.includes(parent)) break
+    parents.unshift(parent)
+    key = parent.parent_key
+  }
+  return parents
+}
+function itemIndent(sq: any) {
+  const depth = ancestors(sq).length
+  return depth ? { marginLeft: `${depth * 22}px`, borderLeft: '3px solid #c5dbf5' } : {}
+}
+function itemLabel(sq: any, idx: number) {
+  if (sq.type_code === 'material') return '共享素材'
+  const prefix = ancestors(sq).map(p => p.label || '').join('')
+  if (sq.type_code === 'question_stem') return prefix + (sq.label || '') + ' 分组题干'
+  const number = itemList.value.slice(0, idx).filter((i: any) => !isContainer(i)).length + 1
+  return prefix + (sq.label || '第 (' + number + ') 问')
+}
 const isChoice = computed(() => props.item.type === 'single_choice' || props.item.type === 'multiple_choice')
 
 const typeLabel = computed(() => {
   if (props.item.type === 'single_choice') return '单选题'
   if (props.item.type === 'multiple_choice') return '多选题'
+  if (props.item.type === 'structured') return '结构题'
   return '简答题'
 })
 

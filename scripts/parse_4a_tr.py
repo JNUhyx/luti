@@ -39,6 +39,7 @@ import fitz
 import parse_1a_tr as base
 import parse_1b_tr as p1b
 from weixue_builder import ChapterBuilder, escape_hkd_currency_safe, register_book_manifest, split_parts
+from reviewed_4a_parts import apply_reviewed_parts
 
 BOOK_ID = "4A_TR"
 BOOK_NAME = "培生 高中數學與生活【教师资源 英文版】 4A"
@@ -2975,6 +2976,7 @@ def process_item(cb, ctx, page_idx, mod_key, mod_fig_dir, path_to_meta,
     it = cb.items[-1]
     if it["id"] != qid:
         raise ValueError(f"item id {it['id']} differs from expected {qid}")
+    apply_reviewed_parts(it, ov)
     it["exercise"]["title"] = f"{cb.ch_title} · {leaf_title} #{q_seq:02d}"
     for sq in it["exercise"].get("item_list", []):
         sq["relationTags"] = [

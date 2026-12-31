@@ -1,0 +1,4 @@
+interface:
+  display_name: "仅调整简答题字段"
+  short_description: "仅调整简答题题面字段，保留本地小问、编号、答案与解析，生成可核对的独立副本"
+  default_prompt: "使用 $weixue-short-answer-fields 仅调整简答题字段，保留本地小问和题型，验证内容不变。"

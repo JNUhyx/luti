@@ -1,0 +1,4 @@
+interface:
+  display_name: "威学结构版上线"
+  short_description: "仅上线已审核的结构转换版，回读核验全册与模块 ID 并更新同一份 Excel 台账"
+  default_prompt: "使用 $weixue-structured-publish 上线已审核的结构版，核验 ID 回写并更新上线台账。"

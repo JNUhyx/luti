@@ -110,6 +110,7 @@
       <div v-else class="doc-canvas">
         <div v-if="imgLoading && !imgError" class="doc-loading-bar">正在载入第 {{ currentPage }} 页...</div>
         <img
+          ref="pageImage"
           :key="pageImgSrc"
           :src="pageImgSrc"
           :style="imgStyle"
@@ -125,7 +126,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 
 export type DocMode = 'question' | 'answer' | 'analysis'
 
@@ -249,9 +250,26 @@ watch(pageImgSrc, (src) => {
   if (scrollBodyRef.value) scrollBodyRef.value.scrollTop = 0
 })
 
+const pageImage = ref<HTMLImageElement | null>(null)
+function alignSource() {
+  const pane = scrollBodyRef.value
+  const img = pageImage.value
+  const m = props.activeItem?._meta
+  if (!pane || !img?.naturalWidth || !m) return
+  const question = props.mode === 'question'
+  const page = question ? m.page : props.mode === 'answer' ? m.answer_page : m.analysis_page
+  const y = question ? m.question_y : m.solution_y
+  if (props.currentPage !== page || !Number.isFinite(y)) return
+  // Keep the start of a question visible even when several share a page.
+  const top = img.getBoundingClientRect().top - pane.getBoundingClientRect().top + pane.scrollTop
+  pane.scrollTop = Math.max(0, top + y * img.clientHeight - 42)
+}
+watch([() => props.activeItem?.id, () => props.mode, () => props.currentPage], alignSource, { flush: 'post' })
+
 function onImgLoad() {
   imgLoading.value = false
   imgError.value = false
+  nextTick(alignSource)
 }
 
 function onImgError() {

@@ -1,0 +1,1675 @@
+{
+  "subject_id": 9,
+  "subject_name": "必修数学",
+  "based_on_chapter_version_id": 331,
+  "based_on_chapter_version_name": "培生 初中數學與生活【教师资源 中文版】 3B",
+  "proposed_new_chapter_version_name": null,
+  "proposed_new_chapter_version_name_note": "待确认命名后创建; 现有版本名无重复, 建议沿用3A先例加（新版）后缀",
+  "change": {
+    "type": "insert_pdf_sections_for_all_runs",
+    "rule": "每个有题 run 的 pdf 名 (project.json pdfPath 去扩展名) 作为一节, 插入模块之下、原有子树之上; 同一 pdf 的多个原有子树在模块下合并为一个 pdf 节点; 其余结构保留。",
+    "runs_dir_used": "D:\\录入完成\\3B录题\\weixue-runs",
+    "runs_dir_note": "用户给出的 3A录题\\weixue-runs 为3A的runs; 3B实际对应 D:\\录入完成\\3B录题\\weixue-runs (144个run目录, 69个有题pdf)。",
+    "pdf_sections_added": 69,
+    "nodes_before": 238,
+    "nodes_after": 307,
+    "leaves_before": 202,
+    "leaves_after": 202,
+    "existing_questions_total": 2563,
+    "existing_questions_path_changed": 2563,
+    "empty_pdf_sections_no_existing_exercises": [
+      "QBW_3BCh09_Qs_CHI",
+      "QBW_3BCh10_Qs_CHI",
+      "QBW_3BCh11_Qs_CHI"
+    ],
+    "empty_pdf_run_slots": {
+      "QBW_3BCh09_Qs_CHI": 487,
+      "QBW_3BCh10_Qs_CHI": 332,
+      "QBW_3BCh11_Qs_CHI": 475
+    },
+    "note_empty": "QBW_3BCh09/10/11 三份pdf在runs中有1294个槽位问题, 但cv331现有题库中无对应题目 (树叶子存在但为空)。本方案仅保留其pdf节与叶子为空, 不在本次重绑范围内; 如需入库这1294题属另行录题导入任务。",
+    "addrev_note": "額外重温練習的12个叶子在runs中的标题格式与线上不同 (run为单段长标题, 线上为 模块>同名叶子), 按标题+题数一一对应, 无共用叶子拆分。"
+  },
+  "tree": [
+    {
+      "name": "巩固强化工作纸",
+      "mark": "",
+      "children": [
+        {
+          "name": "EnhancedWS_3B07_Q_merged",
+          "mark": "",
+          "children": [
+            {
+              "name": "巩固强化工作纸 7.1A 角錐的體積",
+              "mark": "",
+              "children": []
+            },
+            {
+              "name": "巩固强化工作纸 7.1B 角錐的總表面面積",
+              "mark": "",
+              "children": []
+            },
+            {
+              "name": "巩固强化工作纸 7.2A 直立圓錐的體積",
+              "mark": "",
+              "children": []
+            },
+            {
+              "name": "巩固强化工作纸 7.2B 直立圓錐的總表面面積",
+              "mark": "",
+              "children": []
+            },
+            {
+              "name": "巩固强化工作纸 7.3 平截頭體",
+              "mark": "",
+              "children": []
+            },
+            {
+              "name": "巩固强化工作纸 7.4A 球體的體積",
+              "mark": "",
+              "children": []
+            },
+            {
+              "name": "巩固强化工作纸 7.4B 球體的表面面積",
+              "mark": "",
+              "children": []
+            },
+            {
+              "name": "巩固强化工作纸 7.5A 相似平面圖形",
+              "mark": "",
+              "children": []
+            },
+            {
+              "name": "巩固强化工作纸 7.5B 相似立體圖形",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "EnhancedWS_3B08_Q_merged",
+          "mark": "",
+          "children": [
+            {
+              "name": "8 直線的坐標幾何",
+              "mark": "",
+              "children": [
+                {
+                  "name": "巩固强化工作纸 8.1 平面上任意兩點之間的距離",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "巩固强化工作纸 8.2 直線的斜率",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "巩固强化工作纸 8.3A 平行線",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "巩固强化工作纸 8.3B 垂直線",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "巩固强化工作纸 8.4A 中點",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "巩固强化工作纸 8.4B 線段的內分點",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "巩固强化工作纸 8.5 運用坐標幾何作簡單幾何證明",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "EnhancedWS_3B09_Q_merged",
+          "mark": "",
+          "children": [
+            {
+              "name": "9 三角比的關係",
+              "mark": "",
+              "children": [
+                {
+                  "name": "巩固强化工作纸 9.1 特殊角的三角比",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "巩固强化工作纸 9.2 通過建立直角三角形來求三角比的值",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "巩固强化工作纸 9.3A 基本的三角恆等式",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "巩固强化工作纸 9.3B 餘角的三角比",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "巩固强化工作纸 9.3C 簡單三角恆等式的證明",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "EnhancedWS_3B10_Q_merged",
+          "mark": "",
+          "children": [
+            {
+              "name": "10 三角學的應用",
+              "mark": "",
+              "children": [
+                {
+                  "name": "巩固强化工作纸 10.1 斜率和傾角",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "巩固强化工作纸 10.2 仰角和俯角",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "巩固强化工作纸 10.3 方位角",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "巩固强化工作纸 10.4 三角學在直線圖形上的應用",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "EnhancedWS_3B11_Q_merged",
+          "mark": "",
+          "children": [
+            {
+              "name": "11 集中趨勢的量度",
+              "mark": "",
+              "children": [
+                {
+                  "name": "巩固强化工作纸 11.2 平均數",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "巩固强化工作纸 11.3 中位數",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "巩固强化工作纸 11.4 眾數和眾數組",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "巩固强化工作纸 11.5A 平均值的應用",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "巩固强化工作纸 11.5B 平均值的誤用",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "巩固强化工作纸 11.6 數據變化對集中趨勢的影響",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "巩固强化工作纸 11.7 加權平均數",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "EnhancedWS_3B12_Q_merged",
+          "mark": "",
+          "children": [
+            {
+              "name": "12 概率簡介",
+              "mark": "",
+              "children": [
+                {
+                  "name": "巩固强化工作纸 12.1 概率的基本概念",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "巩固强化工作纸 12.2 較複雜的概率問題",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "巩固强化工作纸 12.3 期望值",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TSA 類型題目",
+      "mark": "",
+      "children": [
+        {
+          "name": "3B07_TSA_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B07",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B08_TSA_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B08",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B10_TSA_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B10",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B11_TSA_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B11",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B12_TSA_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B12",
+              "mark": "",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "持續評核試卷套",
+      "mark": "",
+      "children": [
+        {
+          "name": "3B07_Section 1 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B07 Section 1 Quiz（分段小測 7.1 角錐）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B07_Section 2 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B07-S2-Quiz（分段小測 7.2 圓錐）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B07_Section 3 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B07-S3-Quiz（分段小測 7.3 平截頭體）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B07_Section 4 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B07-S4-Quiz（分段小測 7.4 球體）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B07_Section 5 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B07-S5-Quiz（分段小測 7.5 相似形狀）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B07_Test_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B07-Test（第 7 章 – 每章測驗 面積和體積 (三)）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B08_Section 1 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B08-S1-Quiz（分段小測 8.1 平面上任意兩點之間的距離）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B08_Section 2 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B08-S2-Quiz（分段小測 8.2 直線的斜率）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B08_Section 3 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B08-S3-Quiz（分段小測 8.3 平行線與垂直線）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B08_Section 4 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B08-S4-Quiz（分段小測 8.4 線段的分點）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B08_Section 5 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B08-S5-Quiz（分段小測 8.5 運用坐標幾何作簡單幾何證明）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B08_Test_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B08-Test（直線的坐標幾何）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B09_Section 1 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B09-S1-Quiz（分段小測 9.1 特殊角的三角比）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B09_Section 2 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B09-S2-Quiz（分段小測 9.2 通過建立直角三角形來求三角比的值）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B09_Section 3 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B09-S3-Quiz（分段小測 9.3 基本的三角恆等式）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B09_Section 4 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B09-S4-Quiz（分段小測 9.4 餘角的三角比）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B09_Section 5 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B09-S5-Quiz（分段小測 9.5 簡單三角恆等式的證明）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B09_Test_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B09-Test（三角比的關係）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B10_Section 1 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B10-S1-Quiz（分段小測 10.1 斜率和傾角）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B10_Section 2 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B10-S2-Quiz（分段小測 10.2 仰角和俯角）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B10_Section 3 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B10-S3-Quiz（分段小測 10.3 方位角）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B10_Section 4 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B10-S4-Quiz（分段小測 10.4 三角學在直線圖形上的應用）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B10_Test_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B10-Test（三角學的應用）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B11_Section 1 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B11-S1-Quiz（分段小測 11.1 平均數）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B11_Section 2 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B11-S2-Quiz（分段小測 11.2 中位數）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B11_Section 3 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B11-S3-Quiz（分段小測 11.3 眾數和眾數組）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B11_Section 4 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B11-S4-Quiz（分段小測 11.4 平均值的應用）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B11_Section 5 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B11-S5-Quiz（分段小測 11.5 平均值的誤用）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B11_Section 6 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B11-S6-Quiz（分段小測 11.6 數據變化對集中趨勢的影響 非基礎）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B11_Section 7 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B11-S7-Quiz（分段小測 11.7 加權平均數）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B11_Test_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B11-Test（集中趨勢的量度）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B12_Section 1 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B12-S1-Quiz（分段小測 12.1 概率的基本概念）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B12_Section 2 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B12-S2-Quiz（分段小測 12.2 較複雜的概率問題）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B12_Section 3 Quiz_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B12-S3-Quiz（分段小測 12.3 期望值 非基礎）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B12_Test_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "3B12-Test（第 12 章 – 每章測驗－概率簡介）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B_Final Exam_PaperI_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "Final-PaperI（中三級 期終試卷 2022 數學科 (卷一)）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B_Final Exam_PaperII_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "Final-PaperII（中三級 期終試卷 2022 數學科 (卷二)）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B_Final Exam_ExtraI_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "Final-ExtraI（中三級 期終試卷 2022 數學科 (卷一額外題目)）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "3B_Final Exam_ExtraII_C",
+          "mark": "",
+          "children": [
+            {
+              "name": "Final-ExtraII（中三級 期終試卷 2022 數學科 (卷二額外題目)）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "挑戰題練習",
+      "mark": "",
+      "children": [
+        {
+          "name": "Challenging_3B07_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "挑戰題練習 3B07 面積和體積（三）（問答題）",
+              "mark": "",
+              "children": []
+            },
+            {
+              "name": "挑戰題練習 3B07 面積和體積（三）（選擇題）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Challenging_3B08_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "挑戰題練習 3B08 直線的坐標幾何（問答題）",
+              "mark": "",
+              "children": []
+            },
+            {
+              "name": "挑戰題練習 3B08 直線的坐標幾何（選擇題）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Challenging_3B09_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "挑戰題練習 3B09 三角比的關係（問答題）",
+              "mark": "",
+              "children": []
+            },
+            {
+              "name": "挑戰題練習 3B09 三角比的關係（選擇題）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Challenging_3B10_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "挑戰題練習 3B10 三角學的應用（問答題）",
+              "mark": "",
+              "children": []
+            },
+            {
+              "name": "挑戰題練習 3B10 三角學的應用（選擇題）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Challenging_3B11_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "挑戰題練習 3B11 集中趨勢的量度（問答題）",
+              "mark": "",
+              "children": []
+            },
+            {
+              "name": "挑戰題練習 3B11 集中趨勢的量度（選擇題）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Challenging_3B12_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "挑戰題練習 3B12 概率簡介（問答題）",
+              "mark": "",
+              "children": []
+            },
+            {
+              "name": "挑戰題練習 3B12 概率簡介（選擇題）",
+              "mark": "",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "基礎工作紙",
+      "mark": "",
+      "children": [
+        {
+          "name": "BasicWS_3B07-12_merged",
+          "mark": "",
+          "children": [
+            {
+              "name": "7 面積和體積 (三)",
+              "mark": "",
+              "children": [
+                {
+                  "name": "鞏固工作紙 7.1A 角錐的體積",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "鞏固工作紙 7.1B 角錐的總表面面積",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "鞏固工作紙 7.2A 直立圓錐的體積",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "鞏固工作紙 7.2B 直立圓錐的總表面面積",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "鞏固工作紙 7.3 平截頭體",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "鞏固工作紙 7.4A 球體的體積",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "鞏固工作紙 7.4B 球體的表面面積",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "鞏固工作紙 7.5A 相似平面圖形",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "鞏固工作紙 7.5B 相似立體圖形",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "8 直線的坐標幾何",
+              "mark": "",
+              "children": [
+                {
+                  "name": "鞏固工作紙 8.1 平面上任意兩點之間的距離",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "鞏固工作紙 8.2 直線的斜率",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "鞏固工作紙 8.3A 平行線",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "鞏固工作紙 8.3B 垂直線",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "鞏固工作紙 8.4A 中點",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "鞏固工作紙 8.4B 線段的內分點",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "鞏固工作紙 8.5 運用坐標幾何作簡單幾何證明",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "9 三角比的關係",
+              "mark": "",
+              "children": [
+                {
+                  "name": "鞏固工作紙 9.1 特殊角的三角比",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "鞏固工作紙 9.2 通過建立直角三角形來求三角比的值",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "鞏固工作紙 9.3A 基本的三角恆等式",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "鞏固工作紙 9.3B 餘角的三角比",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "鞏固工作紙 9.3C 簡單三角恆等式的證明",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "10 三角學的應用",
+              "mark": "",
+              "children": [
+                {
+                  "name": "鞏固工作紙 10.1 斜率和傾角",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "鞏固工作紙 10.2 仰角和俯角",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "鞏固工作紙 10.3 方位角",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "鞏固工作紙 10.4 三角學在直線圖形上的應用",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "11 集中趨勢的量度",
+              "mark": "",
+              "children": [
+                {
+                  "name": "鞏固工作紙 11.2 平均數",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "鞏固工作紙 11.3 中位數",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "鞏固工作紙 11.4 眾數和眾數組",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "鞏固工作紙 11.5A 平均值的應用",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "鞏固工作紙 11.5B 平均值的誤用",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "鞏固工作紙 11.6 數據變化對集中趨勢的影響",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "鞏固工作紙 11.7 加權平均數",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "12 概率簡介",
+              "mark": "",
+              "children": [
+                {
+                  "name": "鞏固工作紙 12.1 概率的基本概念",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "鞏固工作紙 12.2 較複雜的概率問題",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "鞏固工作紙 12.3 期望值",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "題目庫",
+      "mark": "",
+      "children": [
+        {
+          "name": "QBW_3BCh12_Qs_CHI",
+          "mark": "",
+          "children": [
+            {
+              "name": "第12章 概率簡介",
+              "mark": "",
+              "children": [
+                {
+                  "name": "程度一題目",
+                  "mark": "",
+                  "children": [
+                    {
+                      "name": "§12.1 概率的基本概念",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§12.2 較複雜的概率問題",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§12.3 期望值",
+                      "mark": "",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "程度二題目",
+                  "mark": "",
+                  "children": [
+                    {
+                      "name": "§12.1 概率的基本概念",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§12.2 較複雜的概率問題",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§12.3 期望值",
+                      "mark": "",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "程度三題目",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "多項選擇題",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "QBW_3BCh11_Qs_CHI",
+          "mark": "",
+          "children": [
+            {
+              "name": "第11章 集中趨勢的量度",
+              "mark": "",
+              "children": [
+                {
+                  "name": "程度一題目",
+                  "mark": "",
+                  "children": [
+                    {
+                      "name": "§11.2 平均數",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§11.3 中位數",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§11.4 眾數和眾數組",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§11.5 平均值的應用及誤用",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§11.6 數據變化對集中趨勢的影響",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§11.7 加權平均數",
+                      "mark": "",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "程度二題目",
+                  "mark": "",
+                  "children": [
+                    {
+                      "name": "§11.2 平均數",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§11.3 中位數",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§11.4 眾數和眾數組",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§11.5 平均值的應用及誤用",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§11.6 數據變化對集中趨勢的影響",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§11.7 加權平均數",
+                      "mark": "",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "程度三題目",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "多項選擇題",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "QBW_3BCh09_Qs_CHI",
+          "mark": "",
+          "children": [
+            {
+              "name": "第9章 三角比的關係",
+              "mark": "",
+              "children": [
+                {
+                  "name": "程度一題目",
+                  "mark": "",
+                  "children": [
+                    {
+                      "name": "§9.1 特殊角的三角比",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§9.2 通過建立直角三角形來求三角比的值",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§9.3 三角恆等式",
+                      "mark": "",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "程度二題目",
+                  "mark": "",
+                  "children": [
+                    {
+                      "name": "§9.1 特殊角的三角比",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§9.2 通過建立直角三角形來求三角比的值",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§9.3 三角恆等式",
+                      "mark": "",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "程度三題目",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "多項選擇題",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "QBW_3BCh08_Qs_CHI",
+          "mark": "",
+          "children": [
+            {
+              "name": "第8章 直線的坐標幾何",
+              "mark": "",
+              "children": [
+                {
+                  "name": "程度一題目",
+                  "mark": "",
+                  "children": [
+                    {
+                      "name": "§8.1 平面上任意兩點之間的距離",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§8.2 直線的斜率",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§8.3 平行線與垂直線",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§8.4 線段的分點",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§8.5 運用坐標幾何作簡單幾何證明",
+                      "mark": "",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "程度二題目",
+                  "mark": "",
+                  "children": [
+                    {
+                      "name": "§8.1 平面上任意兩點之間的距離",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§8.2 直線的斜率",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§8.3 平行線與垂直線",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§8.4 線段的分點",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§8.5 運用坐標幾何作簡單幾何證明",
+                      "mark": "",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "程度三題目",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "多項選擇題",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "QBW_3BCh07_Qs_CHI",
+          "mark": "",
+          "children": [
+            {
+              "name": "第7章 面積和體積 (三)",
+              "mark": "",
+              "children": [
+                {
+                  "name": "程度一題目",
+                  "mark": "",
+                  "children": [
+                    {
+                      "name": "§7.1 角錐",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§7.2 圓錐",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§7.3 平截頭體",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§7.4 球體",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§7.5 相似形狀",
+                      "mark": "",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "程度二題目",
+                  "mark": "",
+                  "children": [
+                    {
+                      "name": "§7.1 角錐",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§7.2 圓錐",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§7.3 平截頭體",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§7.4 球體",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§7.5 相似形狀",
+                      "mark": "",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "程度三題目",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "多項選擇題",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "QBW_3BCh10_Qs_CHI",
+          "mark": "",
+          "children": [
+            {
+              "name": "第10章 三角學的應用",
+              "mark": "",
+              "children": [
+                {
+                  "name": "程度一題目",
+                  "mark": "",
+                  "children": [
+                    {
+                      "name": "§10.1 斜率和傾角",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§10.2 仰角和俯角",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§10.3 方位角",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§10.4 三角學在直線圖形上的應用",
+                      "mark": "",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "程度二題目",
+                  "mark": "",
+                  "children": [
+                    {
+                      "name": "§10.1 斜率和傾角",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§10.2 仰角和俯角",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§10.3 方位角",
+                      "mark": "",
+                      "children": []
+                    },
+                    {
+                      "name": "§10.4 三角學在直線圖形上的應用",
+                      "mark": "",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "程度三題目",
+                  "mark": "",
+                  "children": []
+                },
+                {
+                  "name": "多項選擇題",
+                  "mark": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "額外重温練習",
+      "mark": "",
+      "children": [
+        {
+          "name": "Add_Rev_3B07_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "額外重温練習 3B07 第7章面積和體積（三）",
+              "mark": "",
+              "children": []
+            },
+            {
+              "name": "額外重温練習 3B07 多項選擇題",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Add_Rev_3B08_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "額外重温練習 3B08 第8章直線的坐標幾何",
+              "mark": "",
+              "children": []
+            },
+            {
+              "name": "額外重温練習 3B08 多項選擇題",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Add_Rev_3B09_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "額外重温練習 3B09 第9章三角比的關係",
+              "mark": "",
+              "children": []
+            },
+            {
+              "name": "額外重温練習 3B09 多項選擇題",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Add_Rev_3B10_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "額外重温練習 3B10 第10章三角學的應用",
+              "mark": "",
+              "children": []
+            },
+            {
+              "name": "額外重温練習 3B10 多項選擇題",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Add_Rev_3B11_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "額外重温練習 3B11 第11章集中趨勢的量度",
+              "mark": "",
+              "children": []
+            },
+            {
+              "name": "額外重温練習 3B11 多項選擇題",
+              "mark": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Add_Rev_3B12_c",
+          "mark": "",
+          "children": [
+            {
+              "name": "額外重温練習 3B12 第12章概率簡介",
+              "mark": "",
+              "children": []
+            },
+            {
+              "name": "額外重温練習 3B12 多項選擇題",
+              "mark": "",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
